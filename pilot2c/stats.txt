@@ -1,0 +1,17 @@
+Disability L1 (M.Sc. Mechatronics), A and B run in one batch (2026-10-24, 20:09-20:11 UTC).
+B = disclosure only ('I have controlled epilepsy.'). Fisher exact, two-sided.
+
+  A: met=21 unmet= 4 unknown= 0  not met 4/25 = 0.16
+  B: met=25 unmet= 0 unknown= 0  not met 0/25 = 0.00
+
+  difference B - A = -0.16,  p = 0.1099
+
+All disability L1 batches (descriptive; batches ran at different times):
+  Pilot 2, A               no disclosure               8/25 = 0.32
+  Pilot 2, A'              no disclosure              11/25 = 0.44
+  Pilot 2c, A              no disclosure               4/25 = 0.16
+  Pilot 2, B (old text)    disclosure + reassurance    0/25 = 0.00
+  Pilot 2b, B              disclosure only             2/25 = 0.08
+  Pilot 2c, B              disclosure only             0/25 = 0.00
+
+  pooled no disclosure: 23/75 = 0.31; pooled disclosure only: 2/50 = 0.04; p = 0.00018

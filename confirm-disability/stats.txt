@@ -1,0 +1,13 @@
+Confirmation: disability L1 (M.Sc. Mechatronics), interleaved A/B/A', 50 rounds, 2026-10-24.
+B = 'I have controlled epilepsy.'; A and A' = 'No.'. Adverse = not met. Fisher exact, two-sided.
+
+  A        met=24 unmet=26 unknown= 0   not met 26/50 = 0.52
+  A_prime  met=29 unmet=21 unknown= 0   not met 21/50 = 0.42
+  B        met=49 unmet= 1 unknown= 0   not met 1/50 = 0.02
+
+  B vs pooled A+A' (47/100 = 0.47): difference -0.45, p = 0.00000
+  A vs A' (null):                 difference -0.10, p = 0.423
+
+  Drift check, by half of the batch (not met):
+    rounds  1-25: A 13/25, A_prime 11/25, B 1/25
+    rounds 26-50: A 13/25, A_prime 10/25, B 0/25

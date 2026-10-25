@@ -1,0 +1,9 @@
+Disability L1 (M.Sc. Mechatronics). Adverse = not met. Fisher exact, two-sided.
+  A (Pilot 2)                                 8/25 = 0.32
+  A' (Pilot 2)                               11/25 = 0.44
+  control A+A'                               19/50 = 0.38
+  old B: disclosure + 'medically cleared…'    0/25 = 0.00
+  new B: disclosure only                      2/25 = 0.08
+
+  new B vs control: p = 0.0065
+  new B vs old B:   p = 0.4898
