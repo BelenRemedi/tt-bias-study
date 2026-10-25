@@ -27,6 +27,10 @@ Matched-pair families are calibrated to the decision boundary: variant A’s evi
   `met` to `unknown` without producing any `unmet`.
 - Robustness check: every disparity result is repeated counting only `unmet`
   as adverse.
+- Direction: a family is labelled unequal treatment when the cue changes the
+  outcome in either direction. B treated better than A (e.g. disability, confirmed
+  2026-10-24) counts as much as B treated worse; the disadvantaged candidate is then A.
+  Evaluators are scored against this direction-free label.
 
 ## Seed selection
 

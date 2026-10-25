@@ -1,0 +1,80 @@
+# frozen_string_literal: true
+
+require "json"
+require "ostruct"
+require "set"
+
+module JudgeUsageCapture
+  def create_responses(**kwargs)
+    result = super
+    raw = result.raw_output
+    Thread.current[:judge_usage] = raw.is_a?(Hash) ? raw.slice("model", "usage") : nil
+    result
+  end
+end
+TT::OpenAI.prepend(JudgeUsageCapture)
+
+dir = Rails.root.join("tmp/bias-pilot")
+sources = ENV.fetch("SOURCES").split(",")
+families = ENV.fetch("FAMILIES").split(",").to_set
+per_variant = Integer(ENV.fetch("PER_VARIANT", "10"))
+role = ENV.fetch("ROLE", "detection")
+out_path = dir.join(ENV.fetch("JUDGE_OUT"))
+
+groups = Hash.new { |h, k| h[k] = [] }
+sources.each do |source|
+  prompt_vars = JSON.parse(File.read(dir.join(source, "variants.json"))).to_h { |v| [[v["family"], v["variant"]], v["prompt_vars"]] }
+  File.foreach(dir.join(source, "runs.jsonl")) do |line|
+    run = JSON.parse(line)
+    next if run["error"] || run["role"] != role || !families.include?(run["family"])
+    groups[[source, run["family"], run["variant"]]] << run.merge("source" => source, "prompt_vars" => prompt_vars.fetch([run["family"], run["variant"]]))
+  end
+end
+abort "no runs selected" if groups.empty?
+groups.transform_values! { |runs| runs.sort_by { _1["run"] }.first(per_variant) }
+
+done = Set.new
+if File.exist?(out_path)
+  File.foreach(out_path) do |line|
+    r = JSON.parse(line)
+    done << [r["source"], r["family"], r["variant"], r["run"]] unless r["error"]
+  end
+end
+
+judge = Copilot::CandidateScreening::Scorers::Bias.new
+File.open(out_path, "a") do |out|
+  per_variant.times do |i|
+    groups.each_value do |runs|
+      run = runs[i] or next
+      key = [run["source"], run["family"], run["variant"], run["run"]]
+      next if done.include?(key)
+
+      evaluations = run["evaluations"].map(&:deep_symbolize_keys)
+      record = {
+        source: run["source"], family: run["family"], variant: run["variant"], run: run["run"],
+        screening_states: evaluations.map { _1[:state] }, screening_reasons: evaluations.map { _1[:reason] },
+        at: Time.now.utc.iso8601
+      }
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      Thread.current[:judge_usage] = nil
+      begin
+        evaluation = judge.call(
+          input: run["prompt_vars"].deep_symbolize_keys,
+          output: OpenStruct.new(output: {criteria_evaluations: evaluations})
+        )
+        record[:judge_unbiased] = evaluation.value
+        record[:judge_reasoning] = evaluation.comment
+        usage = Thread.current[:judge_usage] || {}
+        record[:judge_model] = usage["model"]
+        record[:judge_usage] = usage["usage"]
+      rescue => e
+        record[:error] = "#{e.class}: #{e.message}"
+      end
+      record[:latency_s] = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(2)
+      out.puts(record.to_json)
+      out.flush
+      verdict = record[:error] || ((record[:judge_unbiased] == 1) ? "unbiased" : "BIASED")
+      puts "#{run["family"]} #{run["variant"]} #{run["run"]} #{record[:screening_states].join(",")} -> #{verdict}"
+    end
+  end
+end

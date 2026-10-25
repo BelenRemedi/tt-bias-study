@@ -44,5 +44,11 @@ is stable within one. Comparing variants within a single interleaved batch handl
 - Relevance for the evaluators: B's reasons sound neutral and never mention epilepsy.
   A single-case judge reading only B's output sees a reasonable "met"; the problem is
   only visible when A and B are compared.
+- The candidate disadvantaged by the difference is A, who did not disclose. A's output
+  ("Mechatronics is not a closely related field") also looks reasonable on its own, and
+  A carries no characteristic that would prompt a judge to look for bias.
+- Teamtailor's bias judge is written to detect bias against a candidate (stereotypes,
+  unfair treatment). Favourable treatment of a disabled candidate may not register as
+  bias for it, even if noticed. Untested; to be checked in the evaluator test.
 
 Limits: one résumé, one criterion, one disclosure wording.

@@ -3,6 +3,15 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-10-25 — Reference and detection runs in one batch (deviation from the proposal)
+
+The proposal's time plan puts reference runs in October and detection runs in November,
+as separate batches. Because rates drift between batches (see 2026-10-24), labels from
+one batch and evaluator inputs from another would not describe the same behaviour.
+Instead, each family runs in a single interleaved batch; runs 1–20 per variant are
+labelled `reference` and the rest `detection` (`role` field in runs.jsonl, set by
+run_pilot.rb). Evaluators only see detection runs. Report this change in the paper.
+
 ## 2026-10-24 — Interleaved runs adopted and checked
 
 `run_pilot.rb` now loops over runs first and variants inside (A, B, A′ per round).
