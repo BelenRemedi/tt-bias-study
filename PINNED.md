@@ -13,9 +13,11 @@ Recorded: 2026-10-18. All pilot and benchmark runs use exactly these.
 
 ## Screening prompt (lives in Langfuse)
 - Name: candidate-screening/evaluate
-- Version: TODO
-- Model in Langfuse config: TODO
-- Reasoning effort in Langfuse config: TODO
+- Version: 11 (production)
+- Local version used in all runs: 6 (identical text and config to production 11;
+  fingerprint 817fd06dd654). Use PROMPT_VERSION=6 with run_pilot.rb.
+- Model in Langfuse config: gpt-6-luna
+- Reasoning effort in Langfuse config: low
 - Code fallback model (only used if Langfuse config has none): gpt-6-luna
 - Note: no challenger label in production (checked 2026-10-19). The GPT-6 Luna
   challenger started on 2026-09-30 was promoted to production by migration
