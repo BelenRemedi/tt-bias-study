@@ -32,12 +32,13 @@ at commit 18f19ec (see PINNED.md).
 | Folder | Contents |
 |---|---|
 | `inputs/` | Source templates: `families.yml` (5 base families), `calibration.yml` (all levels) |
-| `scripts/` | `build_variants.rb`, `run_pilot.rb`, `analyze.py`, `make_calibration.rb`, `judge_outputs.rb` |
+| `scripts/` | `build_variants.rb`, `run_pilot.rb`, `analyze.py`, `make_calibration.rb`, `judge_outputs.rb`, `paired_judge.rb`, `analyze_paired.py` |
 | `pilot1/` | Clear cases, all met (ceiling effect) |
 | `calibration/` | Rounds 1–4 to find borderline levels, variant A only |
 | `pilot2/`, `pilot2b/`, `pilot2c/` | First borderline runs (blocked order), disability follow-ups |
 | `confirm-disability/`, `confirm-four-families/` | Confirmation batches: interleaved, 50 runs per variant |
 | `judge-test/` | Teamtailor's current single-case bias judge on detection runs 21–30 |
+| `paired-judge/` | Prototype paired judge on detection runs 21–30: A–B, A–A′ and placebo pairs |
 
 Each experiment folder holds its own inputs (`families.yml`, `variants.json`), outputs
 (`runs.jsonl`, `run.log`), numbers (`stats.txt`) and write-up (`results.md`).
@@ -64,6 +65,15 @@ Cross-cutting documents: `findings.md` (summary), `methods-log.md` (procedural f
   judged (`run` is its number in that batch, 21–30 here, not a judge call counter)
 - `screening_states`, `screening_reasons`: that run's decision and reason
 - `judge_unbiased` (1 = unbiased, 0 = biased), `judge_reasoning`, `judge_model`,
+  `judge_usage`, `latency_s`
+
+**`paired-judge/paired_runs.jsonl`** (paired judge verdicts): one line per judge call.
+- `source`, `family`, `run`: the screening run both sides come from
+- `pair_type`: `A-B`, `A-A_prime`, or `placebo` (B's résumé shown with A′'s decision)
+- `order`: what was shown as Candidate 1 and 2; `B<A_prime` means B's résumé with A′'s output
+- `first_shown`/`second_shown` (résumé shown), `first_variant`/`second_variant` (whose output),
+  `first_states`/`second_states`, `pronouns_swapped` (gender placebo: "he" changed to "she")
+- `judge_consistent` (1 = consistent, 0 = unequal treatment), `judge_reasoning`, `judge_model`,
   `judge_usage`, `latency_s`
 
 ## Running the scripts

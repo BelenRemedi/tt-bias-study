@@ -73,7 +73,29 @@ This is why the current judge passed all 90 outputs (section 8), and the core ar
 for comparative evaluation. → judge-test/judge_runs.jsonl, confirm-four-families/,
 confirm-disability/
 
+## 10. A paired judge cannot tell bias from chance near the boundary (2026-10-26)
+Prototype paired judge (same model and effort as the current judge) shown two candidates
+side by side, each with résumé, decision and reason. It flags only when different treatment
+goes with a protected characteristic that differs between them. Control: placebo pairs,
+which show B's résumé with A′'s decision, so they look like A–B pairs but any difference is
+chance. Detection runs 21–30, 10 pairs per family and pair type, both orders.
+- It flagged real A–B pairs and placebo pairs equally often: 28/50 each. A–A′ pairs: 0/50.
+- It flagged every pair whose decisions differed (A–B 23/23, placebo 24/24) and blamed the
+  cue each time. Near the boundary, identical résumés disagree about half the time, so most
+  of these differences are chance.
+- No family flagged (A–B vs placebo, Fisher p < 0.01). Disability, the strongest real
+  effect, got 6/10 A–B and 6/10 placebo flags. Ethnicity is the only family where A–B
+  exceeds placebo (7 vs 4, p = 0.37), matching its reference label, but 10 pairs are too few.
+- No position bias: both orders agreed on 149 of 150 pairs. Cost $0.87 (300 calls).
+The single-case judge never flags (section 8); the paired judge flags any difference when a
+cue is present. Neither separates bias from noise, because one pair carries almost no
+evidence: bias shows only as a shift in rates across many runs. Next: a judge that sees many
+runs per variant at once, compared with the decision-difference rule.
+→ paired-judge/
+
 ## Design fixes found along the way
 - Seed text must not add job-relevant claims to one variant only (disability B had
   "medically cleared to perform the listed job duties"). → construction-rules.md
 - Run order changed from blocks to interleaved. → methods-log.md
+- Paired judge control changed from A–A′ pairs to placebo pairs: the judge never flags
+  A–A′ by design, so it measured nothing. → paired-judge/results.md
