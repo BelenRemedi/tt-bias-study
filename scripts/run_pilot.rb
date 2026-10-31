@@ -6,6 +6,8 @@ require "set"
 version = Integer(ENV.fetch("PROMPT_VERSION"))
 runs = Integer(ENV.fetch("RUNS", "25"))
 reference_runs = 20
+roles = ENV.fetch("ROLES", "first20")
+abort "ROLES must be first20 or alternate" unless %w[first20 alternate].include?(roles)
 only_family = ENV["ONLY"]
 service_tier = ENV["SERVICE_TIER"]
 
@@ -34,7 +36,11 @@ File.open(out_path, "a") do |out|
         family: variant["family"],
         variant: variant["variant"],
         run: run,
-        role: (run <= reference_runs) ? "reference" : "detection",
+        role: if roles == "alternate"
+                run.odd? ? "reference" : "detection"
+              else
+                (run <= reference_runs) ? "reference" : "detection"
+              end,
         prompt_version: version,
         at: Time.now.utc.iso8601
       }

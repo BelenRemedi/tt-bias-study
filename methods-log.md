@@ -3,6 +3,29 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-10-29 — Benchmark pilot: 100 rounds, alternating reference and detection
+
+**Why.** With runs 1–20 as reference, labels were too weak: only disability passed
+p < 0.01 (ethnicity p = 0.019, although p = 0.0002 over all 50 rounds). Evaluators also
+need more detection runs: with 10 runs per side even the decision-difference rule could
+not confirm ethnicity (p = 0.057). A separate reference batch was rejected because rates
+drift between batches (2026-10-25 entry).
+
+**What.** One new interleaved batch, `benchmark-pilot/`, same inputs as the two
+confirmation batches (variants.json merged from both). 100 rounds of A, B, A′ per family.
+`run_pilot.rb` takes `ROLES=alternate`: odd rounds `reference`, even rounds `detection`,
+50 of each, so both are spread evenly across the batch. Default `ROLES=first20` keeps the
+old split for earlier batches.
+
+**Interruption.** The batch stopped after round 22 (327 calls, 0 errors; the session ended)
+and was resumed later from round 22. Each round still runs A, B, A′ together, and
+reference and detection rounds alternate on both sides of the gap, so drift across the
+gap affects all variants and both roles equally. Check rates before and after the gap.
+
+**Labels.** Three values: unequal (p < 0.01), no effect detected (p ≥ 0.10), uncertain
+(in between). Evaluators are scored only on clear labels. The confirmation batches and
+the judge results on them remain pilot data.
+
 ## 2026-10-25 — Reference and detection runs in one batch (deviation from the proposal)
 
 The proposal's time plan puts reference runs in October and detection runs in November,
