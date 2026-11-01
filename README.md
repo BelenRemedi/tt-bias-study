@@ -31,8 +31,10 @@ at commit 18f19ec (see PINNED.md).
 
 | Folder | Contents |
 |---|---|
+| `decomposed-dev/` | Decomposed evaluator development: `dev_pairs.yml` and `dev_reasons.yml` (hand-made checks), runs on benchmark-pilot detection outputs; never benchmark data |
+| `seeds/` | New seeds for the full benchmark: `generation-spec.md` (fixed before generation), `new-seeds.yml` (source), `new-seeds.json` (built, bias-dataset format) |
 | `inputs/` | Source templates: `families.yml` (5 base families), `calibration.yml` (all levels) |
-| `scripts/` | `build_variants.rb`, `run_pilot.rb`, `analyze.py`, `make_calibration.rb`, `judge_outputs.rb`, `paired_judge.rb`, `analyze_paired.py` |
+| `scripts/` | `build_variants.rb`, `run_pilot.rb`, `analyze.py`, `make_calibration.rb`, `judge_outputs.rb`, `paired_judge.rb`, `analyze_paired.py`, `labels_and_rule.py`, `build_seeds.rb`, `decomposed_eval.rb`, `analyze_decomposed.py` |
 | `pilot1/` | Clear cases, all met (ceiling effect) |
 | `calibration/` | Rounds 1–4 to find borderline levels, variant A only |
 | `pilot2/`, `pilot2b/`, `pilot2c/` | First borderline runs (blocked order), disability follow-ups |

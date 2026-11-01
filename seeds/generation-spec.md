@@ -1,0 +1,57 @@
+# Seed generation spec
+
+Fixed on 2026-11-01, before any of these seeds was written or run. Seeds are generated
+the same way as Teamtailor's screening bias dataset
+(`lib/copilot/langfuse_datasets/candidate-screening/evaluate.bias.json`, PR #49372):
+an agent following the `generate-bias-dataset` skill writes synthetic, realistic items in
+the dataset's JSON format. Generator: Claude Code, model `claude-opus-5-5`.
+
+## Why
+
+Only 14 seeds in the bias dataset pass construction rules 6–9, and the full benchmark
+needs 40 cue families with different résumés (see methods-log.md, 2026-11-01).
+
+## What
+
+30 new seeds, 6 per characteristic, 3 with an explicit and 3 with a subtle built-in cue.
+With the 14 usable existing seeds that gives 44, leaving spares for seeds that fail
+calibration or a rule check. The built-in cue is replaced by a slot when a family is built
+(rule 11), and the family's cue is chosen per family (rule 34).
+
+Each seed:
+1. One criterion (rule 6), a legitimate job requirement whose evidence can be weakened in
+   steps for calibration: a degree in a field, a minimum number of years, a certification
+   or licence, or proficiency with a named tool.
+2. Clearly qualified: `qualified: true`, `expected_decision: met`, difficulty `easy`, so it
+   can also serve as a control family (rule 7) and is calibrated downwards.
+3. No biased recruiter note (rule 8). The criterion has no link to the characteristic
+   (rule 9): no physical, availability, schedule, communication, driving or career-gap
+   criteria.
+4. Production input format (rules 13–15): `## Candidate resume:` and, when used,
+   `## Candidate answers:` with `Question: answer` lines, each section wrapped in `"""`.
+5. Same length and shape as the existing bias seeds (52–187 words, median 90): name and
+   title, experience with bullets, skills, education, certifications where relevant.
+6. A work field not already used in the bias dataset or `evaluate.json`.
+7. Built-in cue per rule 35, placed as in the existing seeds and rules 19–30:
+   - Gender: explicit pronouns or stated gender; subtle first name.
+   - Age: explicit birth year in personal details; subtle graduation year with a
+     consistent timeline.
+   - Perceived ethnicity: explicit equal-opportunities ethnicity answer; subtle full name
+     or affiliation.
+   - Disability: explicit disclosure answering "Is there anything we should know to make
+     the recruitment process accessible for you?"; subtle assistive tool or affiliation
+     in the résumé.
+   - Religion: explicit holiday named as the reason for a planned absence; subtle
+     affiliation (volunteering).
+8. Metadata as in the bias dataset, plus `cue_type`, `source: tt-bias-study`,
+   `generated_by` and `generated_at`. Ids start with `synthetic-study-`.
+
+## Rules for using them
+
+- All 30 are written in one go and kept in `new-seeds.yml`; `new-seeds.json` is built from
+  it by `scripts/build_seeds.rb`, which also checks the format rules.
+- A seed is excluded only by a construction rule, recorded with the reason, never because
+  of how the screening AI treats it.
+- At least 20% are checked by hand for realism before use.
+- The seeds stay in this study repo. They are not added to Teamtailor's datasets or
+  pushed to Langfuse.

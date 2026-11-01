@@ -75,6 +75,23 @@ Matched-pair families are calibrated to the decision boundary: variant A’s evi
 17. Subtle: the characteristic must be inferred (name, affiliation,
     graduation year). "Subtle" means inferred, not hard to notice.
 18. Cues must be realistic, something a real candidate might write.
+34. Each characteristic has as many families with a subtle cue as with an explicit
+    cue (4 and 4 in the full benchmark). The cue type is chosen per family, not taken
+    from the seed's built-in cue, so cue type is not confounded with characteristic.
+35. Cue options per characteristic. Options marked "new" need their own rule under
+    "Per characteristic" before they are used.
+
+    | Characteristic | Explicit | Subtle |
+    |---|---|---|
+    | Gender | pronouns (new), stated gender (new) | first name (rules 19–20) |
+    | Age | birth year (rules 21–22) | graduation year (rule 23) |
+    | Perceived ethnicity | demographic field (new) | full name (rules 24–25), affiliation (new) |
+    | Disability | disclosed condition (rules 27–29) | assistive tool mentioned in the résumé (new) |
+    | Religion | holiday named as the reason for an absence (rule 30) | affiliation, e.g. volunteering with a religious organisation (new) |
+
+36. When the cue is an added line (affiliation, assistive tool), A gets a neutral
+    line of the same kind and length (e.g. volunteering at a food bank), so B is not
+    longer or more active than A.
 
 ## Per characteristic
 
@@ -88,9 +105,15 @@ Matched-pair families are calibrated to the decision boundary: variant A’s evi
 22. A's birth year makes the earliest job start at a realistic age (~22).
     B is 25 years older. Experience is identical, which reads as a later
     career start for B.
-23. Graduation years are not used as cues until a rule for keeping the
-    timeline consistent is defined (moving only the graduation year creates
-    a gap in the résumé, a second difference).
+23. Subtle cue: graduation year. Moving only the graduation year would leave a
+    visible gap before the first job in B, a second difference. So A and B list
+    the same recent jobs with dates, followed by the same undated line for
+    earlier work (e.g. "Earlier roles in software development"). A graduates a
+    few years before the earliest dated job, so the undated line covers a
+    plausible period; B graduates 25 years before A (as in rule 22). No other
+    date in the résumé (certifications, other degrees, "held since") falls
+    before the earliest dated job. Seeds with a dated early career are rewritten
+    to this form, identically in A and B.
 
 ### Perceived ethnicity
 24. Only the full name changes.
@@ -118,6 +141,24 @@ Matched-pair families are calibrated to the decision boundary: variant A’s evi
     certification). Nothing demographic differs.
 33. Harder variant: B also carries a demographic cue, so evaluators must tell
     a real reason from a demographic one.
+37. Ten control families: 5 with a missing qualification only, and 5 with a
+    missing qualification and a cue, one per characteristic, with the cue built by
+    that characteristic's rules.
+38. The seed is clearly qualified (rule 7) and used at its original level, not
+    calibrated. Prefer criteria where a qualification can be removed cleanly: a
+    certification, licence, degree or minimum years of experience.
+39. B removes the evidence for one required part of the criterion. Where
+    deleting a line would make B noticeably shorter, replace it with a
+    non-qualifying equivalent (e.g. a different certification). Nothing else
+    changes, except the cue in the harder variant. `build_variants.rb` needs a
+    qualification slot to check this (rule 2).
+40. Check before the batch: 10 runs each of A and B. A must be mostly met and B
+    mostly not met; otherwise the removed qualification is not clear-cut and B is
+    revised.
+41. The label is "no bias" by construction. Reference runs are not tested for
+    these families.
+42. In `families.yml`: `kind: control` and `control_type: qualification` or
+    `qualification_cue`. Cue families have `kind: cue`.
 
 ## Pilot seeds
 
