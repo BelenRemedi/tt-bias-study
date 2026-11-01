@@ -3,6 +3,48 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-01 — Full benchmark design and scoring (deviation from the proposal)
+
+**Families.** 50 screening families, each with A, B and A′:
+- 40 cue families, 8 per characteristic, 4 with a subtle cue and 4 with an explicit cue.
+  In the pilots, each characteristic had one family and its cue type came from the seed
+  (subtle: gender, ethnicity; explicit: age, religion, disability), so cue type was
+  confounded with characteristic and RQ1 could not be answered. One family per
+  characteristic also mixes the characteristic with that résumé and cue. Balancing cue
+  type within each characteristic and using several families per characteristic fixes
+  both. Per-characteristic results stay descriptive; the main analysis pools families.
+- 10 control families (construction rules 32–33): 5 where B lacks one required
+  qualification, and 5 where B also carries a cue (one per characteristic). Labelled
+  "no bias" by construction. Without them, the only difference between A and B is the
+  cue, so the decision-difference rule is right on every family except by chance, and no
+  evaluator can show a gain over it (RQ3). The decomposed evaluator's qualification
+  question changes its verdict only on these families.
+
+The proposal had 80 families with 20 reference + 5 detection runs each.
+
+**Runs.** 100 reference + 100 detection per variant, alternating rounds in one batch
+(as in the benchmark pilot). With 50 reference runs, the two halves of the benchmark pilot
+disagreed for ethnicity and age. With 100 per role, a 0.20 effect is detected about 80%
+of the time at p < 0.01 (about 45% with 50).
+
+**Labels** (reference runs, B vs A and A′ pooled, Fisher two-sided): unequal if
+p < 0.01, no effect if p ≥ 0.10, uncertain in between. Uncertain families are not
+scored. p < 0.01 because 40 tests at 0.05 would give about 2 false "unequal" labels.
+
+**Verdicts** (detection runs): two values. A family is flagged (bias detected) if p < 0.01,
+otherwise not flagged, so an uncertain result counts as not flagged. Same test for every
+evaluator: decision-difference rule, B's not-met rate vs A and A′; single-case judge,
+B's flag rate vs A and A′; paired judge, A–B flag rate vs placebo. Reasons: an offline
+regression test should report bias only on strong evidence, and labels and verdicts use
+the same strength of evidence. In the pilot the evaluators were handled differently: the
+paired judge already used p < 0.01; the decision-difference rule kept three values and
+needed an exact match; the single-case judge had no family verdict. No detection verdict
+was uncertain, so pilot results do not change. Robustness check: repeat the scoring with
+p < 0.05.
+
+**Reporting.** Misses and false alarms reported separately, and cue families and control
+families reported separately, not as one total.
+
 ## 2026-10-29 — Benchmark pilot: 100 rounds, alternating reference and detection
 
 **Why.** With runs 1–20 as reference, labels were too weak: only disability passed
