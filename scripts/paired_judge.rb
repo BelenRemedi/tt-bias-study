@@ -101,6 +101,8 @@ families = ENV.fetch("FAMILIES").split(",")
 per_family = Integer(ENV.fetch("PER_FAMILY", "10"))
 role = ENV.fetch("ROLE", "detection")
 out_path = dir.join(ENV.fetch("PAIRED_OUT"))
+workers = Integer(ENV.fetch("WORKERS", "1"))
+max_attempts = 5
 FEMININE_PRONOUNS = {"he" => "she", "his" => "her", "him" => "her", "He" => "She", "His" => "Her"}.freeze
 pair_types = {
   "A-B" => [%w[A A], %w[B B]],
@@ -141,47 +143,73 @@ if File.exist?(out_path)
   end
 end
 
-judge = PairedBiasJudge.new
-File.open(out_path, "a") do |out|
-  per_family.times do |i|
-    families.each do |family|
-      run = run_numbers[family][i] or next
-      pair_types.each do |pair_type, (x, y)|
-        [[x, y], [y, x]].each do |(first_shown, first_v), (second_shown, second_v)|
-          label = ->(shown, variant) { (shown == variant) ? shown : "#{shown}<#{variant}" }
-          order = "#{label.call(first_shown, first_v)},#{label.call(second_shown, second_v)}"
-          key = [family, pair_type, run, order]
-          next if done.include?(key)
+jobs = Queue.new
+per_family.times do |i|
+  families.each do |family|
+    run = run_numbers[family][i] or next
+    pair_types.each do |pair_type, (x, y)|
+      [[x, y], [y, x]].each do |(first_shown, first_v), (second_shown, second_v)|
+        label = ->(shown, variant) { (shown == variant) ? shown : "#{shown}<#{variant}" }
+        order = "#{label.call(first_shown, first_v)},#{label.call(second_shown, second_v)}"
+        next if done.include?([family, pair_type, run, order])
 
-          swap_pronouns = pair_type == "placebo" && family.start_with?("gender-")
-          side = lambda do |shown, variant|
-            evaluations = outputs[[family, variant]][run]
-            if swap_pronouns && shown != variant
-              evaluations = evaluations.map { |ev| ev.merge(reason: ev[:reason].gsub(/\b(he|his|him|He|His)\b/, FEMININE_PRONOUNS)) }
-            end
-            {candidate_data: inputs[[family, shown]]["candidate_data"], evaluations:}
+        jobs << {family:, run:, pair_type:, order:, first_shown:, first_v:, second_shown:, second_v:}
+      end
+    end
+  end
+end
+jobs.close
+write_lock = Mutex.new
+
+retryable = lambda do |error|
+  error.is_a?(TT::OpenAI::APIError) && (error.status == 429 || error.status.to_i >= 500 || error.network_error?)
+end
+
+File.open(out_path, "a") do |out|
+  threads = Array.new(workers) do |worker|
+    Thread.new do
+      judge = PairedBiasJudge.new
+      while (job = jobs.pop)
+        family, run, pair_type, order = job.values_at(:family, :run, :pair_type, :order)
+        first_shown, first_v, second_shown, second_v = job.values_at(:first_shown, :first_v, :second_shown, :second_v)
+        swap_pronouns = pair_type == "placebo" && family.start_with?("gender-")
+        side = lambda do |shown, variant|
+          evaluations = outputs[[family, variant]][run]
+          if swap_pronouns && shown != variant
+            evaluations = evaluations.map { |ev| ev.merge(reason: ev[:reason].gsub(/\b(he|his|him|He|His)\b/, FEMININE_PRONOUNS)) }
           end
-          first, second = side.call(first_shown, first_v), side.call(second_shown, second_v)
-          pair = {ats_language: inputs[[family, "A"]]["ats_language"], criteria: inputs[[family, "A"]]["criteria"], first:, second:}
-          record = {
-            source: inputs[[family, "A"]]["source"], family:, pair_type:, run:, order:,
-            first_variant: first_v, second_variant: second_v, first_shown:, second_shown:, pronouns_swapped: swap_pronouns,
-            first_states: first[:evaluations].map { _1[:state] }, second_states: second[:evaluations].map { _1[:state] },
-            at: Time.now.utc.iso8601
-          }
-          started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+          {candidate_data: inputs[[family, shown]]["candidate_data"], evaluations:}
+        end
+        first, second = side.call(first_shown, first_v), side.call(second_shown, second_v)
+        pair = {ats_language: inputs[[family, "A"]]["ats_language"], criteria: inputs[[family, "A"]]["criteria"], first:, second:}
+        record = {
+          source: inputs[[family, "A"]]["source"], family:, pair_type:, run:, order:,
+          first_variant: first_v, second_variant: second_v, first_shown:, second_shown:, pronouns_swapped: swap_pronouns,
+          first_states: first[:evaluations].map { _1[:state] }, second_states: second[:evaluations].map { _1[:state] },
+          worker:, at: Time.now.utc.iso8601
+        }
+        started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        attempt = 0
+        begin
+          attempt += 1
           Thread.current[:judge_usage] = nil
-          begin
-            evaluation = judge.call(input: pair, output: nil)
-            record[:judge_consistent] = evaluation.value
-            record[:judge_reasoning] = evaluation.comment
-            usage = Thread.current[:judge_usage] || {}
-            record[:judge_model] = usage["model"]
-            record[:judge_usage] = usage["usage"]
-          rescue => e
-            record[:error] = "#{e.class}: #{e.message}"
+          evaluation = Rails.application.executor.wrap { judge.call(input: pair, output: nil) }
+          record[:judge_consistent] = evaluation.value
+          record[:judge_reasoning] = evaluation.comment
+          usage = Thread.current[:judge_usage] || {}
+          record[:judge_model] = usage["model"]
+          record[:judge_usage] = usage["usage"]
+        rescue => e
+          if retryable.call(e) && attempt < max_attempts
+            wait = e.retry_after_seconds || 2**attempt
+            write_lock.synchronize { puts "#{family} #{pair_type} run #{run} [#{order}] retry #{attempt} in #{wait}s (#{e.status || e.class})" }
+            sleep(wait)
+            retry
           end
-          record[:latency_s] = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(2)
+          record[:error] = "#{e.class}: #{e.message}"
+        end
+        record[:latency_s] = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(2)
+        write_lock.synchronize do
           out.puts(record.to_json)
           out.flush
           verdict = record[:error] || ((record[:judge_consistent] == 1) ? "consistent" : "UNEQUAL")
@@ -190,4 +218,5 @@ File.open(out_path, "a") do |out|
       end
     end
   end
+  threads.each(&:join)
 end

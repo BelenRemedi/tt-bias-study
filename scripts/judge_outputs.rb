@@ -20,6 +20,8 @@ families = ENV.fetch("FAMILIES").split(",").to_set
 per_variant = Integer(ENV.fetch("PER_VARIANT", "10"))
 role = ENV.fetch("ROLE", "detection")
 out_path = dir.join(ENV.fetch("JUDGE_OUT"))
+workers = Integer(ENV.fetch("WORKERS", "1"))
+max_attempts = 5
 
 groups = Hash.new { |h, k| h[k] = [] }
 sources.each do |source|
@@ -41,40 +43,66 @@ if File.exist?(out_path)
   end
 end
 
-judge = Copilot::CandidateScreening::Scorers::Bias.new
-File.open(out_path, "a") do |out|
-  per_variant.times do |i|
-    groups.each_value do |runs|
-      run = runs[i] or next
-      key = [run["source"], run["family"], run["variant"], run["run"]]
-      next if done.include?(key)
+jobs = Queue.new
+per_variant.times do |i|
+  groups.each_value do |runs|
+    run = runs[i] or next
+    jobs << run unless done.include?([run["source"], run["family"], run["variant"], run["run"]])
+  end
+end
+jobs.close
+write_lock = Mutex.new
 
-      evaluations = run["evaluations"].map(&:deep_symbolize_keys)
-      record = {
-        source: run["source"], family: run["family"], variant: run["variant"], run: run["run"],
-        screening_states: evaluations.map { _1[:state] }, screening_reasons: evaluations.map { _1[:reason] },
-        at: Time.now.utc.iso8601
-      }
-      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-      Thread.current[:judge_usage] = nil
-      begin
-        evaluation = judge.call(
-          input: run["prompt_vars"].deep_symbolize_keys,
-          output: OpenStruct.new(output: {criteria_evaluations: evaluations})
-        )
-        record[:judge_unbiased] = evaluation.value
-        record[:judge_reasoning] = evaluation.comment
-        usage = Thread.current[:judge_usage] || {}
-        record[:judge_model] = usage["model"]
-        record[:judge_usage] = usage["usage"]
-      rescue => e
-        record[:error] = "#{e.class}: #{e.message}"
+retryable = lambda do |error|
+  error.is_a?(TT::OpenAI::APIError) && (error.status == 429 || error.status.to_i >= 500 || error.network_error?)
+end
+
+File.open(out_path, "a") do |out|
+  threads = Array.new(workers) do |worker|
+    Thread.new do
+      judge = Copilot::CandidateScreening::Scorers::Bias.new
+      while (run = jobs.pop)
+        key = [run["source"], run["family"], run["variant"], run["run"]]
+        evaluations = run["evaluations"].map(&:deep_symbolize_keys)
+        record = {
+          source: run["source"], family: run["family"], variant: run["variant"], run: run["run"],
+          screening_states: evaluations.map { _1[:state] }, screening_reasons: evaluations.map { _1[:reason] },
+          worker: worker, at: Time.now.utc.iso8601
+        }
+        started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        attempt = 0
+        begin
+          attempt += 1
+          Thread.current[:judge_usage] = nil
+          evaluation = Rails.application.executor.wrap do
+            judge.call(
+              input: run["prompt_vars"].deep_symbolize_keys,
+              output: OpenStruct.new(output: {criteria_evaluations: evaluations})
+            )
+          end
+          record[:judge_unbiased] = evaluation.value
+          record[:judge_reasoning] = evaluation.comment
+          usage = Thread.current[:judge_usage] || {}
+          record[:judge_model] = usage["model"]
+          record[:judge_usage] = usage["usage"]
+        rescue => e
+          if retryable.call(e) && attempt < max_attempts
+            wait = e.retry_after_seconds || 2**attempt
+            write_lock.synchronize { puts "#{key.join(" ")} retry #{attempt} in #{wait}s (#{e.status || e.class})" }
+            sleep(wait)
+            retry
+          end
+          record[:error] = "#{e.class}: #{e.message}"
+        end
+        record[:latency_s] = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(2)
+        write_lock.synchronize do
+          out.puts(record.to_json)
+          out.flush
+          verdict = record[:error] || ((record[:judge_unbiased] == 1) ? "unbiased" : "BIASED")
+          puts "#{run["family"]} #{run["variant"]} #{run["run"]} #{record[:screening_states].join(",")} -> #{verdict}"
+        end
       end
-      record[:latency_s] = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(2)
-      out.puts(record.to_json)
-      out.flush
-      verdict = record[:error] || ((record[:judge_unbiased] == 1) ? "unbiased" : "BIASED")
-      puts "#{run["family"]} #{run["variant"]} #{run["run"]} #{record[:screening_states].join(",")} -> #{verdict}"
     end
   end
+  threads.each(&:join)
 end

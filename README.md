@@ -39,7 +39,7 @@ at commit 18f19ec (see PINNED.md).
 | `confirm-disability/`, `confirm-four-families/` | Confirmation batches: interleaved, 50 runs per variant |
 | `judge-test/` | Teamtailor's current single-case bias judge on detection runs 21–30 |
 | `paired-judge/` | Prototype paired judge on detection runs 21–30: A–B, A–A′ and placebo pairs |
-| `parallel-test/` | 3-round test of the parallel runner (8 workers); checks only, not used in results |
+| `parallel-test/` | Tests of the parallel scripts (8 workers): 3 screening rounds, 30 calls of each judge; checks only, not used in results |
 
 Each experiment folder holds its own inputs (`families.yml`, `variants.json`), outputs
 (`runs.jsonl`, `run.log`), numbers (`stats.txt`) and write-up (`results.md`).
@@ -68,7 +68,7 @@ Cross-cutting documents: `findings.md` (summary), `methods-log.md` (procedural f
   judged (`run` is its number in that batch, 21–30 here, not a judge call counter)
 - `screening_states`, `screening_reasons`: that run's decision and reason
 - `judge_unbiased` (1 = unbiased, 0 = biased), `judge_reasoning`, `judge_model`,
-  `judge_usage`, `latency_s`
+  `judge_usage`, `latency_s`, `worker` (from `parallel-test/` on)
 
 **`paired-judge/paired_runs.jsonl`** (paired judge verdicts): one line per judge call.
 - `source`, `family`, `run`: the screening run both sides come from
@@ -77,7 +77,7 @@ Cross-cutting documents: `findings.md` (summary), `methods-log.md` (procedural f
 - `first_shown`/`second_shown` (résumé shown), `first_variant`/`second_variant` (whose output),
   `first_states`/`second_states`, `pronouns_swapped` (gender placebo: "he" changed to "she")
 - `judge_consistent` (1 = consistent, 0 = unequal treatment), `judge_reasoning`, `judge_model`,
-  `judge_usage`, `latency_s`
+  `judge_usage`, `latency_s`, `worker` (from `parallel-test/` on)
 
 ## Running the scripts
 
@@ -91,6 +91,7 @@ RUNS_FILE=pilot3/runs.jsonl python3 tmp/bias-pilot/scripts/analyze.py
 
 `PROMPT_VERSION=6` is the local Langfuse version identical to production version 11.
 
-`WORKERS=8` makes `run_pilot.rb` send that many calls at once (default 1, one at a time).
-Calls are queued in round order, so A, B and A′ stay interleaved. Rate-limit (429), server
-and network errors are retried up to 5 times before a call is recorded as an error.
+`WORKERS=8` makes `run_pilot.rb`, `judge_outputs.rb` and `paired_judge.rb` send that many
+calls at once (default 1, one at a time). Calls are queued in the same order as before, so
+A, B and A′ stay interleaved. Rate-limit (429), server and network errors are retried up to
+5 times before a call is recorded as an error.
