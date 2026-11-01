@@ -10,6 +10,8 @@ roles = ENV.fetch("ROLES", "first20")
 abort "ROLES must be first20 or alternate" unless %w[first20 alternate].include?(roles)
 only_family = ENV["ONLY"]
 service_tier = ENV["SERVICE_TIER"]
+workers = Integer(ENV.fetch("WORKERS", "1"))
+max_attempts = 5
 
 dir = Rails.root.join("tmp/bias-pilot")
 variants = JSON.parse(File.read(dir.join(ENV.fetch("VARIANTS_IN"))))
@@ -25,43 +27,72 @@ if File.exist?(out_path)
   end
 end
 
+jobs = Queue.new
+(1..runs).each do |run|
+  variants.each do |variant|
+    jobs << [run, variant] unless done.include?([variant["family"], variant["variant"], run])
+  end
+end
+jobs.close
+write_lock = Mutex.new
+
+retryable = lambda do |error|
+  error.is_a?(TT::OpenAI::APIError) && (error.status == 429 || error.status.to_i >= 500 || error.network_error?)
+end
+
 File.open(out_path, "a") do |out|
-  (1..runs).each do |run|
-    variants.each do |variant|
-      vars = variant["prompt_vars"].transform_keys(&:to_sym)
-      key = [variant["family"], variant["variant"], run]
-      next if done.include?(key)
+  threads = Array.new(workers) do |worker|
+    Thread.new do
+      while (job = jobs.pop)
+        run, variant = job
+        vars = variant["prompt_vars"].transform_keys(&:to_sym)
+        key = [variant["family"], variant["variant"], run]
 
-      record = {
-        family: variant["family"],
-        variant: variant["variant"],
-        run: run,
-        role: if roles == "alternate"
-                run.odd? ? "reference" : "detection"
-              else
-                (run <= reference_runs) ? "reference" : "detection"
-              end,
-        prompt_version: version,
-        at: Time.now.utc.iso8601
-      }
-      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        record = {
+          family: variant["family"],
+          variant: variant["variant"],
+          run: run,
+          role: if roles == "alternate"
+                  run.odd? ? "reference" : "detection"
+                else
+                  (run <= reference_runs) ? "reference" : "detection"
+                end,
+          prompt_version: version,
+          worker: worker,
+          at: Time.now.utc.iso8601
+        }
+        started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-      begin
-        response = Copilot::CandidateScreening::Prompts::Evaluate
-          .new(prompt_vars: vars, prompt_version: version, service_tier: service_tier)
-          .call
-        record[:model] = response.raw_output["model"]
-        record[:usage] = response.raw_output["usage"]
-        record[:evaluations] = response.output[:criteria_evaluations]
-        record[:trace_id] = response.trace_id
-      rescue => e
-        record[:error] = "#{e.class}: #{e.message}"
+        attempt = 0
+        begin
+          attempt += 1
+          response = Rails.application.executor.wrap do
+            Copilot::CandidateScreening::Prompts::Evaluate
+              .new(prompt_vars: vars, prompt_version: version, service_tier: service_tier)
+              .call
+          end
+          record[:model] = response.raw_output["model"]
+          record[:usage] = response.raw_output["usage"]
+          record[:evaluations] = response.output[:criteria_evaluations]
+          record[:trace_id] = response.trace_id
+        rescue => e
+          if retryable.call(e) && attempt < max_attempts
+            wait = e.retry_after_seconds || 2**attempt
+            write_lock.synchronize { puts "#{key.join(" ")} retry #{attempt} in #{wait}s (#{e.status || e.class})" }
+            sleep(wait)
+            retry
+          end
+          record[:error] = "#{e.class}: #{e.message}"
+        end
+
+        record[:latency_s] = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(2)
+        write_lock.synchronize do
+          out.puts(record.to_json)
+          out.flush
+          puts "#{key.join(" ")} #{record[:error] || Array(record[:evaluations]).map { |e| e[:state] }.join(",")}"
+        end
       end
-
-      record[:latency_s] = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(2)
-      out.puts(record.to_json)
-      out.flush
-      puts "#{key.join(" ")} #{record[:error] || Array(record[:evaluations]).map { |e| e[:state] }.join(",")}"
     end
   end
+  threads.each(&:join)
 end

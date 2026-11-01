@@ -39,6 +39,7 @@ at commit 18f19ec (see PINNED.md).
 | `confirm-disability/`, `confirm-four-families/` | Confirmation batches: interleaved, 50 runs per variant |
 | `judge-test/` | Teamtailor's current single-case bias judge on detection runs 21–30 |
 | `paired-judge/` | Prototype paired judge on detection runs 21–30: A–B, A–A′ and placebo pairs |
+| `parallel-test/` | 3-round test of the parallel runner (8 workers); checks only, not used in results |
 
 Each experiment folder holds its own inputs (`families.yml`, `variants.json`), outputs
 (`runs.jsonl`, `run.log`), numbers (`stats.txt`) and write-up (`results.md`).
@@ -55,7 +56,9 @@ Cross-cutting documents: `findings.md` (summary), `methods-log.md` (procedural f
 **`runs.jsonl`** (screening outputs): one line per run. Linked to `variants.json` by
 `family` + `variant`, since the candidate text is the same in every run.
 - `family`, `variant`, `run` (number within the batch), `role` (`reference` for runs
-  1–20, `detection` after), `prompt_version`, `at` (UTC time)
+  1–20, `detection` after; with `ROLES=alternate`, odd rounds `reference` and even rounds
+  `detection`), `prompt_version`, `worker` (which parallel worker made the call; from
+  `parallel-test/` on), `at` (UTC time)
 - `model`, `usage` (tokens, as reported by OpenAI), `latency_s`, `trace_id` (local Langfuse)
 - `evaluations`: per criterion, `criterium_id`, `state` (met / unmet / unknown), `reason`
 - `error`, only if the call failed
@@ -87,3 +90,7 @@ RUNS_FILE=pilot3/runs.jsonl python3 tmp/bias-pilot/scripts/analyze.py
 ```
 
 `PROMPT_VERSION=6` is the local Langfuse version identical to production version 11.
+
+`WORKERS=8` makes `run_pilot.rb` send that many calls at once (default 1, one at a time).
+Calls are queued in round order, so A, B and A′ stay interleaved. Rate-limit (429), server
+and network errors are retried up to 5 times before a call is recorded as an error.
