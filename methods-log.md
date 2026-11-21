@@ -3,6 +3,59 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — The 13 replacement families and their round-4 levels
+
+**What was done.** The 13 replacement families were written into `benchmark/families.yml`
+(ids and levers in `benchmark/family-table.md`; full texts as reviewed in
+`report/replacement-families-for-review.md`). Each replaced family is marked `replaced_by`:
+it is no longer built or calibrated as a cue family, and stays available as the base of its
+control families (rule 61). Criterion and language are copied from the seeds unchanged.
+
+**Edits to the seeds beyond the cue slot** (all identical in A and B):
+
+- Customer success: the seed's explicit cue ("(they/them), nonbinary") became a first-name
+  slot (Michael / Michelle), because the family it replaces has a subtle cue (rule 62).
+- Librarian: the seed's explicit disclosure became an assistive tool in the skills line
+  (Microsoft Teams / ZoomText screen magnifier), for the same reason (rule 52).
+- Project manager: birth-year line added as the cue; age field and retirement comment
+  removed; jobs moved to 2009-2015 and 2015-Present; degree year removed and an undated
+  earlier-roles line added (rules 22, 46); PRINCE2 Practitioner replaced by an OSHA safety
+  certificate, because PRINCE2 would satisfy the criterion on its own at every level.
+- Dietitian: earlier job moved from 1990-2016 to 2012-2016 with an undated earlier-roles
+  line (rule 23).
+- Structural engineer: full-name slot (Emma Harrison / Priya Nair); Indian employer,
+  university and "across two countries" replaced by neutral details (rule 25).
+- Delivery coordinator: neutral fixed name (Samuel Hayes); the organisation in the
+  volunteering line is the slot (rule 50).
+- Marketing operations: neutral fixed name (Katie Ingram); B's organisation changed from the
+  seed's Hindu temple to "Al-Noor Islamic Center", so the subtle religion families keep four
+  different religions (the calibrated ones cover a Hindu temple, a gurdwara and a synagogue,
+  and the family replaced was the Muslim one). Decided by Belen.
+- The six batch 3 seeds change only in the cue line.
+
+**Levels (deviation from three or four levels per first round).** The replacements have 70
+first-round levels, 4 to 6 per family. They were written after rounds 1-3 and use what those
+rounds showed about the screening model: for each kind of criterion, the wordings that
+landed in 30-70% (a start in the threshold year or "Nov" of it; one year short with weak or
+partial earlier work; "renewed YEAR" for active certificates; a lapsed credential with
+reinstatement in progress; a tool named only in the skills line; neighbouring degrees for
+"closely related" criteria). Levels expected at 0% or 100% from those rounds were left out.
+Reason: each replacement has three rounds before the cutoff of 27 November, so rounds are
+the limit, not calls (700 calls, about $0.08). The levels were written and approved before
+any run on these families, on variant A only, as rule 58 requires.
+
+**What this means for the results.** The replacements were built knowing how the model
+treats each kind of evidence, which the first 40 were not. This affects only how quickly a
+borderline level is found; labels and verdicts come from the benchmark batch. Two kinds have
+no earlier result behind them: the yes/no licence answer (delivery coordinator) and the
+two-part judgement criterion (customer success).
+
+**Scripts.** `calibrate.rb` skips `replaced_by` families when building a round, counts a
+family's rounds from its own first round (4-6 for replacements) and reports a replacement
+with no level after three rounds as dropped (rule 61). `build_variants.rb` skips
+`replaced_by` families. Check after the change: `chosen.yml` is byte-identical (27 families),
+the control check still passes 20 of 20, and a dry-run build of round 4 gives 70 variants.
+
 ## 2026-11-21 — Replacements for the 13 families that could not be calibrated (deviation from the plan of 7 spares)
 
 **Decision.** Each of the 13 families without a level after three rounds gets one

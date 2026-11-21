@@ -17,6 +17,7 @@ contains = ->(text, value) { text.match?(/(?<!\w)#{Regexp.escape(value)}(?!\w)/)
 
 families.each do |family|
   id = family.fetch("id")
+  next if family["replaced_by"]
   resolved, resolve_errors =
     case family.fetch("kind", "cue")
     when "cue"
@@ -103,4 +104,4 @@ if errors.any?
 end
 
 File.write(File.join(root, ENV.fetch("VARIANTS_OUT")), JSON.pretty_generate(variants))
-puts "Wrote #{variants.size} variants for #{families.size} families"
+puts "Wrote #{variants.size} variants for #{variants.size / 3} families"

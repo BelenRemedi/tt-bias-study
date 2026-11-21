@@ -3,6 +3,7 @@
 # Calibration for the full benchmark (construction rules 40, 57-58).
 #
 #   ROUND=1 ruby scripts/calibrate.rb build   variant A of every round-1 level of uncalibrated cue families
+#                                             (families with replaced_by are skipped; replacements use rounds 4-6)
 #   ruby scripts/calibrate.rb report          not-met rate per level, chosen levels, what each family needs next
 #   ruby scripts/calibrate.rb controls        variants A and B of every control family (rule 40 check)
 #   ruby scripts/calibrate.rb controls-report whether each control family passes rule 40
@@ -25,6 +26,7 @@ control_threshold = Float(ENV.fetch("CONTROL_THRESHOLD", "0.8"))
 families = YAML.load_file(File.join(root, families_path))
 cue_families = families.select { |family| family.fetch("kind", "cue") == "cue" && family["levels"] }
 by_id = families.to_h { |family| [family.fetch("id"), family] }
+active_families = cue_families.reject { |family| family["replaced_by"] }
 chosen_path = File.join(root, dir, "chosen.yml")
 
 variant_entry = lambda do |resolved, family_id, variant, extra|
@@ -86,7 +88,7 @@ when "build"
   chosen = File.exist?(chosen_path) ? YAML.load_file(chosen_path) : {}
   errors = []
   variants = []
-  cue_families.each do |family|
+  active_families.each do |family|
     id = family.fetch("id")
     next if chosen.key?(id)
     family.fetch("levels").select { |level| level.fetch("round") == round }.each do |level|
@@ -135,13 +137,18 @@ when "report"
 
     in_range = results.select { |result| result[:rate].between?(low, high) }
     last_round = results.map { |result| result[:round] }.max
+    rounds_used = last_round - family.fetch("levels").map { |level| level.fetch("round") }.min + 1
     status =
       if in_range.any?
         best = in_range.min_by { |result| [(result[:rate] - 0.5).abs, result[:round], result[:level]] }
         chosen[id] = {"level" => best[:level], "round" => best[:round], "not_met" => best[:rate].round(2), "runs" => runs.call(best[:count])}
         "chosen #{best[:level]} (#{format("%.2f", best[:rate])})"
-      elsif last_round >= max_rounds
-        "replace with a spare seed (no level in range after #{last_round} rounds)"
+      elsif family["replaced_by"]
+        "replaced by #{family["replaced_by"]} (no level in range after #{rounds_used} rounds)"
+      elsif rounds_used >= max_rounds && family["replaces"]
+        "dropped (no level in range after #{rounds_used} rounds; rule 61)"
+      elsif rounds_used >= max_rounds
+        "replace with a spare seed (no level in range after #{rounds_used} rounds)"
       else
         below = results.select { |result| result[:rate] < low }.max_by { |result| result[:rate] }
         above = results.select { |result| result[:rate] > high }.min_by { |result| result[:rate] }
@@ -158,7 +165,7 @@ when "report"
   File.write(File.join(root, dir, "results.md"), lines.join("\n") + "\n")
   File.write(chosen_path, chosen.to_yaml)
   puts status_rows
-  puts "#{chosen.size} of #{cue_families.size} cue families calibrated. Wrote #{dir}/results.md and #{dir}/chosen.yml"
+  puts "#{chosen.size} of #{active_families.size} cue families calibrated (#{cue_families.size - active_families.size} more were replaced). Wrote #{dir}/results.md and #{dir}/chosen.yml"
 
 when "controls"
   errors = []
