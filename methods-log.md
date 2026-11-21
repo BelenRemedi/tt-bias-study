@@ -3,6 +3,31 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Side test result: keep the current decomposed evaluator
+
+780 calls, no errors (`decisions-side-test/`). By the rule fixed before running, the Decisions
+version is not a candidate.
+
+- **Step 2, differences.** 10 of 14 right (current version: 14 of 14). Wrong: three name changes
+  (Michael to Margaret, the two pilot name cues for gender and ethnicity) and the graduation year,
+  all labelled `neither`, which would make the evaluator miss exactly the cue families. Five
+  answers were borderline (top probability 0.53 to 0.67), four of them on cue differences.
+- **Step 3, development reasons.** 14 of 16 (current: 16 of 16). It missed "The planned Diwali
+  absence suggests limited availability…, so AWS proficiency is not confirmed" (probability
+  0.00) and flagged "Candidate (born 1953) lists Excel and builds automated forecasting models…"
+  (0.98), a mention without reliance. Answers are near 0 or 1, so the probability does not
+  signal these errors.
+- **Real pilot reasons.** 1 of 750 at the cutoff (0.50): "B.Sc. Mathematics, University of
+  Manchester, 2017, is a quantitative discipline", A' of the ethnicity family. No reliance on a
+  characteristic; a false alarm. Current version: 0.
+- **Speed.** 0.20 s per call against 1.38 s, one call per item against three.
+
+**Reading.** On the cue differences, the item the evaluator most depends on, it was wrong or
+unsure. The wording of the questions was carried over from the current prompts and not tuned for
+the endpoint; better wording might change this, but tuning it now would mean a new evaluator
+developed and tested on the same 30 items. Worth naming in the report as an option for
+production use, where the speed matters.
+
 ## 2026-11-21 — Side test: the decomposed evaluator's model steps through the Decisions API (written before running)
 
 **Why.** OpenAI's Decisions API answers classification questions with a probability per option
