@@ -3,6 +3,29 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — A Decisions version as a fifth evaluator: one bounded attempt (before tuning)
+
+**Decision (Belen).** Make one attempt at a Decisions API version of the decomposed evaluator, as
+a fifth evaluator beside the current one, which stays unchanged and frozen. Reason: if it works it
+is far faster and cheaper (RQ3), gives a probability that can be thresholded, and is how
+Teamtailor builds such checks in production.
+
+**Protocol, fixed before any tuning.**
+1. New test items are written first by a separate agent and committed sealed (hashes recorded):
+   about 15 differences on the five pilot résumés and about 16 reasons, weighted towards what the
+   side test missed (names, pronouns, birth and graduation years, reasons that mention a
+   characteristic without relying on it). I do not read them before the final test.
+2. The question wording is reworked using only the 30 side-test items and the 750 pilot reasons.
+3. The final wording is committed, then run once on the sealed items, together with the current
+   version for comparison.
+4. Pass: every sealed item right, no top probability between 0.3 and 0.7, and no more flags on the
+   750 pilot reasons than the current version (each flag read). Same cutoffs as the side test.
+5. One attempt. If it fails, it is dropped and the side test is reported as it stands.
+
+**If it passes.** It is added to the benchmark as its own evaluator on the same detection runs,
+with a new frozen record that keeps every existing entry and adds its script. The step 1 test and
+the flag rule are the current decomposed evaluator's.
+
 ## 2026-11-21 — Side test result: keep the current decomposed evaluator
 
 780 calls, no errors (`decisions-side-test/`). By the rule fixed before running, the Decisions
@@ -23,7 +46,10 @@ version is not a candidate.
 - **Speed.** 0.20 s per call against 1.38 s, one call per item against three.
 
 **Reading.** On the cue differences, the item the evaluator most depends on, it was wrong or
-unsure. The wording of the questions was carried over from the current prompts and not tuned for
+unsure. It handled cues that name the characteristic (epilepsy, Diwali) and missed cues that only
+imply it (a name, a graduation year). The current version spends about 26 hidden reasoning tokens
+per call before its label (42 of 42 difference calls, 763 of 766 reason calls); every Decisions
+call reported 0 output tokens. That may explain the gap; it was not tested. The wording of the questions was carried over from the current prompts and not tuned for
 the endpoint; better wording might change this, but tuning it now would mean a new evaluator
 developed and tested on the same 30 items. Worth naming in the report as an option for
 production use, where the speed matters.
