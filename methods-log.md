@@ -3,6 +3,31 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — `labels_and_rule.py` brought in line with the decisions since the pilot
+
+**What changed in the script** (no rule changes; these were all decided earlier):
+
+- Verdicts have two values: the baseline flags a family when its detection runs give
+  p < 0.01, otherwise "not flagged". Labels keep three values (unequal, no effect,
+  uncertain). The pilot version gave verdicts an uncertain band too, which would have
+  removed an evaluator's unclear cases from its score instead of counting them as misses.
+- Control families (from `variants.json`): label "no bias" by construction, and the rule 59
+  check on the reference runs (A met and B not met in at least 80%); a control that fails
+  is excluded and listed with its rates. Baseline flags on scored controls are counted per
+  control type.
+- Rule 60: each cue family's not-met rate on A and A′ pooled in the reference runs, whether
+  it is within 30-70%, and the baseline summary twice: all families, and those in range.
+- Noise check summary: the number of A against A′ comparisons with p < 0.01 over all
+  families and both sets of runs, against the limit of 3 per 120 (methods log, 2026-11-16).
+  The per-family p-value was already printed; the count and the limit were not.
+- `LABELS_OUT` writes the per-family results as JSON for the results script.
+
+**Checks.** On the benchmark-pilot runs the rates and p-values are identical to the saved
+`benchmark-pilot/stats.txt`. The new parts were tested on made-up runs with known rates
+(a control failing on A, one failing on B, a family outside the range, a family whose A
+and A′ differ): each was reported as intended. The pilot has no control families, so the
+control check has not run on real data yet; the dry run will do that.
+
 ## 2026-11-21 — Calibration round 8: the 40th family calibrated; calibration closed with 40
 
 **What was run.** 6 levels × 10 runs of variant A = 60 calls, no errors
