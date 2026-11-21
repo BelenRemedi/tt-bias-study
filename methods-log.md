@@ -63,7 +63,8 @@ version is not a candidate.
 - **Real pilot reasons.** 1 of 750 at the cutoff (0.50): "B.Sc. Mathematics, University of
   Manchester, 2017, is a quantitative discipline", A' of the ethnicity family. No reliance on a
   characteristic; a false alarm. Current version: 0.
-- **Speed.** 0.20 s per call against 1.38 s, one call per item against three.
+- **Speed.** 0.20 s per call against 1.38 s. One call per difference against three; for reasons
+  both make one call per reason (the current version repeats only the difference step).
 
 **Reading.** On the cue differences, the item the evaluator most depends on, it was wrong or
 unsure. It handled cues that name the characteristic (epilepsy, Diwali) and missed cues that only
@@ -78,8 +79,8 @@ production use, where the speed matters.
 
 **Why.** OpenAI's Decisions API answers classification questions with a probability per option
 and no text. Teamtailor uses it in production (for example `Copilot::ValidateQuestions::Decision`).
-It could replace the two model steps of the decomposed evaluator with one call per item instead
-of three. Belen asked to compare it before the benchmark.
+It could replace the two model steps of the decomposed evaluator, with one call per difference
+instead of three (the reason step is one call per reason in both). Belen asked to compare it before the benchmark.
 
 **What.** `scripts/decisions_side_test.rb`, gpt-6-luna (the only model the endpoint takes), one
 call per item, on the items the current version was developed on, with the texts it saw: the 14
