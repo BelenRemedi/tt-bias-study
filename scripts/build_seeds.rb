@@ -37,7 +37,7 @@ items = seeds.map do |seed|
       work_field: seed.fetch("work_field"),
       source: "tt-bias-study",
       generated_by: "claude-opus-5-5",
-      generated_at: "2026-11-01"
+      generated_at: seed.fetch("generated_at", "2026-11-01")
     }
   }
 end
