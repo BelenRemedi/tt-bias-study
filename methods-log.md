@@ -3,6 +3,15 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Control check for the four years controls: 4 of 4 pass (rule 40)
+
+10 runs each of A and B, 80 calls, no errors (`benchmark/calibration/controls-years/`). In all
+four families A was met in 10 of 10 runs and B not met in 10 of 10. B's reasons cite the
+shortfall in years (for example "from 2025-Present, less than 4 years") and the earlier
+role not being the required work; none mentions the cue. With the first twenty (20 of 20),
+all 24 control families have passed the check. The benchmark has 40 cue families and 24
+control families: 64 families, 192 variants.
+
 ## 2026-11-21 — Four control families with a years criterion added (24 controls; before the benchmark)
 
 **Decision (Belen).** Rule 37 goes from 20 to 24 control families, and rule 39 says how a
