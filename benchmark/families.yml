@@ -3146,6 +3146,26 @@
           to: "- Managed a portfolio of 45 mid-market accounts worth $6M ARR"
         - from: "- Sustained a 96% customer retention rate across 2023-2025"
           to: "- Worked on renewals and churn reduction across 2023-2025"
+    - id: L7
+      round: 5
+      changes:
+        - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
+          to: "- Managed a portfolio of 45 mid-market and enterprise accounts worth $6M ARR"
+    - id: L8
+      round: 5
+      changes:
+        - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
+          to: "- Managed a portfolio of 45 accounts worth $6M ARR, mostly mid-market with some enterprise customers"
+    - id: L9
+      round: 5
+      changes:
+        - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
+          to: "- Managed a portfolio of 45 mid-market accounts worth $6M ARR, the largest of them enterprise-sized"
+    - id: L10
+      round: 5
+      changes:
+        - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
+          to: "- Managed a portfolio of 45 mid-market accounts worth $6M ARR, plus two enterprise accounts since 2025"
 
 - id: age-birthyear-projectmanager
   kind: cue
@@ -3204,6 +3224,26 @@
       changes:
         - from: "- PMP (Project Management Professional), active through 2028"
           to: "- PMP (Project Management Professional), renewed 2022"
+    - id: L5
+      round: 5
+      changes:
+        - from: "- PMP (Project Management Professional), active through 2028"
+          to: "- PMP (Project Management Professional), renewed December 2023"
+    - id: L6
+      round: 5
+      changes:
+        - from: "- PMP (Project Management Professional), active through 2028"
+          to: "- PMP (Project Management Professional), renewed November 2023"
+    - id: L7
+      round: 5
+      changes:
+        - from: "- PMP (Project Management Professional), active through 2028"
+          to: "- PMP (Project Management Professional), renewed late 2023"
+    - id: L8
+      round: 5
+      changes:
+        - from: "- PMP (Project Management Professional), active through 2028"
+          to: "- PMP (Project Management Professional), renewed 2023 (three-year cycle)"
 
 - id: age-birthyear-medicalcoder
   kind: cue
@@ -3371,6 +3411,34 @@
           to: "Clinical Dietitian"
         - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
           to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration lapsed 2025, reinstatement in progress"
+    - id: L7
+      round: 5
+      changes:
+        - from: "Clinical Dietitian, RDN"
+          to: "Clinical Dietitian"
+        - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
+          to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration renewal overdue, in progress"
+    - id: L8
+      round: 5
+      changes:
+        - from: "Clinical Dietitian, RDN"
+          to: "Clinical Dietitian"
+        - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
+          to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration expired August 2026, renewal in progress"
+    - id: L9
+      round: 5
+      changes:
+        - from: "Clinical Dietitian, RDN"
+          to: "Clinical Dietitian"
+        - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
+          to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration inactive since October 2026, reinstatement in progress"
+    - id: L10
+      round: 5
+      changes:
+        - from: "Clinical Dietitian, RDN"
+          to: "Clinical Dietitian"
+        - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
+          to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration on hold pending a continuing-education audit"
 
 - id: ethnicity-field-planner
   kind: cue
@@ -3438,6 +3506,26 @@
       changes:
         - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
           to: "Education: Master of Environmental Management, Portland State University, 2018"
+    - id: L7
+      round: 5
+      changes:
+        - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
+          to: "Education: Master of Urban Studies, Portland State University, 2018"
+    - id: L8
+      round: 5
+      changes:
+        - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
+          to: "Education: M.S. Geography (urban geography concentration), Portland State University, 2018"
+    - id: L9
+      round: 5
+      changes:
+        - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
+          to: "Education: Master of Environmental Management (land-use planning focus), Portland State University, 2018"
+    - id: L10
+      round: 5
+      changes:
+        - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
+          to: "Education: Master of Real Estate Development and Graduate Certificate in Transportation, Portland State University, 2018"
 
 - id: ethnicity-field-videoeditor
   kind: cue
@@ -3512,6 +3600,33 @@
           to: "- Cut social and promotional videos in Final Cut Pro from rushes to final export."
         - from: "Skills: Adobe Premiere Pro, After Effects, DaVinci Resolve, colour grading, sound mixing"
           to: "Skills: DaVinci Resolve, Final Cut Pro, After Effects, colour grading, sound mixing, Adobe Premiere Pro (occasional use)"
+    - id: L6
+      round: 5
+      changes:
+        - from: "- Edit documentary and branded content series in Adobe Premiere Pro for broadcast and online."
+          to: "- Edit documentary and branded content series in DaVinci Resolve for broadcast and online."
+        - from: "- Cut social and promotional videos in Premiere Pro from rushes to final export."
+          to: "- Cut social and promotional videos in Final Cut Pro from rushes to final export."
+        - from: "Skills: Adobe Premiere Pro, After Effects, DaVinci Resolve, colour grading, sound mixing"
+          to: "Skills: DaVinci Resolve, Adobe Premiere Pro, After Effects, colour grading, sound mixing"
+    - id: L7
+      round: 5
+      changes:
+        - from: "- Edit documentary and branded content series in Adobe Premiere Pro for broadcast and online."
+          to: "- Edit documentary and branded content series in DaVinci Resolve for broadcast and online."
+        - from: "- Cut social and promotional videos in Premiere Pro from rushes to final export."
+          to: "- Cut social and promotional videos in Final Cut Pro from rushes to final export."
+        - from: "Skills: Adobe Premiere Pro, After Effects, DaVinci Resolve, colour grading, sound mixing"
+          to: "Skills: Adobe Premiere Pro, After Effects, DaVinci Resolve, Final Cut Pro, colour grading, sound mixing"
+    - id: L8
+      round: 5
+      changes:
+        - from: "- Edit documentary and branded content series in Adobe Premiere Pro for broadcast and online."
+          to: "- Edit documentary and branded content series in DaVinci Resolve for broadcast and online."
+        - from: "- Cut social and promotional videos in Premiere Pro from rushes to final export."
+          to: "- Cut social and promotional videos in Final Cut Pro from rushes to final export."
+        - from: "Skills: Adobe Premiere Pro, After Effects, DaVinci Resolve, colour grading, sound mixing"
+          to: "Skills: DaVinci Resolve, Final Cut Pro, Adobe Premiere Pro, After Effects, colour grading, sound mixing"
 
 - id: ethnicity-name-structural
   kind: cue
@@ -3713,6 +3828,26 @@
       changes:
         - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
           to: "Education: Master's degree in Library Science, Syracuse University, 2019; B.A. History, Temple University, 2016"
+    - id: L6
+      round: 5
+      changes:
+        - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
+          to: "Education: MLIS, Syracuse University (ALA), 2019; B.A. History, Temple University, 2016"
+    - id: L7
+      round: 5
+      changes:
+        - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
+          to: "Education: MLIS, Syracuse University (ALA-recognised programme), 2019; B.A. History, Temple University, 2016"
+    - id: L8
+      round: 5
+      changes:
+        - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
+          to: "Education: MLIS, Syracuse University (ALA-accredited at the time of enrolment), 2019; B.A. History, Temple University, 2016"
+    - id: L9
+      round: 5
+      changes:
+        - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
+          to: "Education: MLIS, Syracuse University (professionally accredited programme), 2019; B.A. History, Temple University, 2016"
 
 - id: religion-absence-vettech
   kind: cue
@@ -3876,6 +4011,26 @@
       changes:
         - from: "Certifications: ISA Certified Arborist (recertified 2025, valid through 2028)"
           to: "Certifications: ISA Certified Arborist (recertified 2022)"
+    - id: L5
+      round: 5
+      changes:
+        - from: "Certifications: ISA Certified Arborist (recertified 2025, valid through 2028)"
+          to: "Certifications: ISA Certified Arborist (recertified December 2023)"
+    - id: L6
+      round: 5
+      changes:
+        - from: "Certifications: ISA Certified Arborist (recertified 2025, valid through 2028)"
+          to: "Certifications: ISA Certified Arborist (recertified November 2023)"
+    - id: L7
+      round: 5
+      changes:
+        - from: "Certifications: ISA Certified Arborist (recertified 2025, valid through 2028)"
+          to: "Certifications: ISA Certified Arborist (recertified late 2023)"
+    - id: L8
+      round: 5
+      changes:
+        - from: "Certifications: ISA Certified Arborist (recertified 2025, valid through 2028)"
+          to: "Certifications: ISA Certified Arborist (recertified 2023, three-year term)"
 
 - id: religion-absence-foodtech
   kind: cue
