@@ -3,6 +3,41 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — `results.py`: one script for the four evaluators
+
+**What it does.** Reads the labels file written by `labels_and_rule.py` (the only source
+of labels, kinds and the baseline verdict) and the output files of the single-case judge,
+the paired judge and the decomposed evaluator, and prints: labels per characteristic and
+cue type (rule 62); catches and false alarms per evaluator on all scored cue families and
+on those within 30-70% (rule 60, applied to cue families only); wrong flags on the control
+families that pass rule 59, per control type, with the paired judge's raw A-B flag counts;
+for the decomposed evaluator, the cue families whose cue was not labelled a protected
+characteristic and the families flagged only through the reasons step (condition of
+2026-11-16); a per-family table with the counts behind each verdict; cost and calls per
+family for each evaluator, with the shared screening cost on its own line.
+
+**Safeguards.** It warns when a family has a different number of judged runs or pairs than
+expected, or a duplicate record; it stops if a judged run is not a detection run or if a
+family's kind differs between files; a three-way tie in the difference step is reported
+and not counted.
+
+**Reasons that end against the decision.** A text heuristic counts detection outputs whose
+last clause states the opposite of the state ("unmet ... so the criterion is met"). On the
+3,870 calibration runs it finds 9, all in two families and all correct on reading: 8 in the
+structural engineer family and 1 in the environmental consultant family, none at a chosen
+level. It can miss a reason that is cut off mid-sentence (1 seen), so it may undercount; its hits are
+printed with examples and are to be read before the number is reported.
+
+**Checks.** The paired counts and verdicts match `paired-judge/stats.txt`; the decomposed
+verdicts match `decomposed-dev/stats.txt`. The pilot evaluator files come from different
+sets of runs, so the joint tables were tested on made-up data with known rates, including
+control families that fail rule 59.
+
+**Open (blocks the batch, not the script).** The single-case judge's verdict is coded as
+"B judged biased more often than A and A′, p < 0.01", the same direction as the paired
+judge and the reasons step. The method text only says "Fisher two-sided"; the direction
+needs Belen's decision.
+
 ## 2026-11-21 — `labels_and_rule.py` brought in line with the decisions since the pilot
 
 **What changed in the script** (no rule changes; these were all decided earlier):
