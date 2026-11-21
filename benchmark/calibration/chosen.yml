@@ -194,3 +194,8 @@ religion-affiliation-marketingops:
   round: 4
   not_met: 0.5
   runs: 10
+disability-tool-loanofficer:
+  level: L8
+  round: 8
+  not_met: 0.4
+  runs: 10

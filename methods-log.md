@@ -3,6 +3,28 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Calibration round 8: the 40th family calibrated; calibration closed with 40
+
+**What was run.** 6 levels × 10 runs of variant A = 60 calls, no errors
+(`benchmark/calibration/round8/`; levels in `benchmark/calibration/round8-levels.md`,
+approved before the round was built).
+
+**Result.** `disability-tool-loanofficer` is calibrated at L8 (0.40): loan officer since
+2023, earlier job as loan processor with "in the final year as a loan officer trainee, took
+applications under supervision". Other levels, not met of 10: part-time trainee year 2,
+final six months as trainee 8, shadowing 10, refinance loans alongside processing 0, for
+part of the final year 10. Its third round (rule 63) is not used.
+
+**Final set: 40 cue families and 20 control families.** 4 explicit and 4 subtle per
+characteristic. Of the 40: 27 from the original set, 12 first replacements (6 spare seeds and
+the 6 batch 3 seeds), and 1 second replacement under rule 63 (the batch 4 seed). The full
+build gives 180 variants for 60 families. Calibration used 8 rounds and 3,870 runs of
+variant A, plus the control check, all on 21 November, before the cutoff of rule 61.
+
+**For the report.** The 40th family (disability, subtle cue) comes from a second
+replacement outside the original rules 58 and 61 (rule 63, decided after calibration had
+ended with 39). The sensitivity analysis of rule 60 can also be read without it.
+
 ## 2026-11-21 — Calibration round 7 (first round of the loan officer family)
 
 **What was run.** 7 levels × 10 runs of variant A = 70 calls, no errors

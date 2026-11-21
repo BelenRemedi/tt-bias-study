@@ -116,8 +116,10 @@ control families can still use its résumé; it is not run as a cue family. Repl
 Seven use the spare seeds below, six use the batch 3 seeds (criteria 139-144).
 
 Outcome after rounds 4-6: 12 calibrated; `disability-tool-librarian` (R9) had no level in range
-and is dropped (rule 61). The benchmark has 39 cue families: 4 explicit and 4 subtle per
-characteristic, except disability with 4 explicit and 3 subtle.
+and was dropped (rule 61). It was then replaced once more under rule 63 by
+`disability-tool-loanofficer` (batch 4 seed, criterion 145: at least 4 years as a mortgage loan
+officer; Microsoft Teams → ZoomText screen magnifier), which calibrated in round 8. The
+benchmark has 40 cue families: 4 explicit and 4 subtle per characteristic.
 
 | # | Family | Replaces | Type | A → B | Criterion | Calibration lever (round 4) |
 |---|---|---|---|---|---|---|
