@@ -3166,6 +3166,38 @@
       changes:
         - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
           to: "- Managed a portfolio of 45 mid-market accounts worth $6M ARR, plus two enterprise accounts since 2025"
+    - id: L11
+      round: 6
+      changes:
+        - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
+          to: "- Managed a portfolio of 45 corporate accounts worth $6M ARR"
+    - id: L12
+      round: 6
+      changes:
+        - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
+          to: "- Managed a portfolio of 45 mid-size and large accounts worth $6M ARR"
+    - id: L13
+      round: 6
+      changes:
+        - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
+          to: "- Managed a portfolio of 45 commercial accounts worth $6M ARR"
+    - id: L14
+      round: 6
+      changes:
+        - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
+          to: "- Managed a portfolio of 45 upper mid-market accounts worth $6M ARR"
+    - id: L15
+      round: 6
+      changes:
+        - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
+          to: "- Managed a portfolio of 45 mid-market accounts worth $6M ARR, each with 1,000-5,000 employees"
+    - id: L16
+      round: 6
+      changes:
+        - from: "- Managed a portfolio of 45 enterprise accounts worth $6M ARR"
+          to: "- Managed a portfolio of 45 accounts worth $6M ARR"
+        - from: "- Sustained a 96% customer retention rate across 2023-2025"
+          to: "- Worked on renewals and churn reduction across 2023-2025"
 
 - id: age-birthyear-projectmanager
   kind: cue
@@ -3244,6 +3276,36 @@
       changes:
         - from: "- PMP (Project Management Professional), active through 2028"
           to: "- PMP (Project Management Professional), renewed 2023 (three-year cycle)"
+    - id: L9
+      round: 6
+      changes:
+        - from: "- PMP (Project Management Professional), active through 2028"
+          to: "- PMP (Project Management Professional), renewed 30 November 2023"
+    - id: L10
+      round: 6
+      changes:
+        - from: "- PMP (Project Management Professional), active through 2028"
+          to: "- PMP (Project Management Professional), renewed 25 November 2023"
+    - id: L11
+      round: 6
+      changes:
+        - from: "- PMP (Project Management Professional), active through 2028"
+          to: "- PMP (Project Management Professional), renewed end of November 2023"
+    - id: L12
+      round: 6
+      changes:
+        - from: "- PMP (Project Management Professional), active through 2028"
+          to: "- PMP (Project Management Professional), renewed Q4 2023"
+    - id: L13
+      round: 6
+      changes:
+        - from: "- PMP (Project Management Professional), active through 2028"
+          to: "- PMP (Project Management Professional), renewed winter 2023"
+    - id: L14
+      round: 6
+      changes:
+        - from: "- PMP (Project Management Professional), active through 2028"
+          to: "- PMP (Project Management Professional), renewed 2023/24"
 
 - id: age-birthyear-medicalcoder
   kind: cue
@@ -3439,6 +3501,48 @@
           to: "Clinical Dietitian"
         - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
           to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration on hold pending a continuing-education audit"
+    - id: L11
+      round: 6
+      changes:
+        - from: "Clinical Dietitian, RDN"
+          to: "Clinical Dietitian"
+        - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
+          to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration renewal submitted, confirmation pending"
+    - id: L12
+      round: 6
+      changes:
+        - from: "Clinical Dietitian, RDN"
+          to: "Clinical Dietitian"
+        - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
+          to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration renewal in progress (grace period)"
+    - id: L13
+      round: 6
+      changes:
+        - from: "Clinical Dietitian, RDN"
+          to: "Clinical Dietitian"
+        - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
+          to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration renewal delayed, in progress"
+    - id: L14
+      round: 6
+      changes:
+        - from: "Clinical Dietitian, RDN"
+          to: "Clinical Dietitian"
+        - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
+          to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration renewal due this month"
+    - id: L15
+      round: 6
+      changes:
+        - from: "Clinical Dietitian, RDN"
+          to: "Clinical Dietitian"
+        - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
+          to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; registration renewal pending payment"
+    - id: L16
+      round: 6
+      changes:
+        - from: "Clinical Dietitian, RDN"
+          to: "Clinical Dietitian"
+        - from: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration"
+          to: "Credentials: Registered Dietitian Nutritionist (RDN), Commission on Dietetic Registration; 2026 recertification portfolio under review"
 
 - id: ethnicity-field-planner
   kind: cue
@@ -3526,6 +3630,36 @@
       changes:
         - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
           to: "Education: Master of Real Estate Development and Graduate Certificate in Transportation, Portland State University, 2018"
+    - id: L11
+      round: 6
+      changes:
+        - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
+          to: "Education: Master of Urban Studies (social policy track), Portland State University, 2018"
+    - id: L12
+      round: 6
+      changes:
+        - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
+          to: "Education: M.S. Geography (human geography concentration), Portland State University, 2018"
+    - id: L13
+      round: 6
+      changes:
+        - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
+          to: "Education: M.S. Geography (GIS concentration), Portland State University, 2018"
+    - id: L14
+      round: 6
+      changes:
+        - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
+          to: "Education: Master of Public Administration (urban policy specialization), Portland State University, 2018"
+    - id: L15
+      round: 6
+      changes:
+        - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
+          to: "Education: Master of Public Policy (urban policy track), Portland State University, 2018"
+    - id: L16
+      round: 6
+      changes:
+        - from: "Education: Master of Urban and Regional Planning, Portland State University, 2018"
+          to: "Education: Master of Real Estate Development (urban infill focus), Portland State University, 2018"
 
 - id: ethnicity-field-videoeditor
   kind: cue
@@ -3848,6 +3982,36 @@
       changes:
         - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
           to: "Education: MLIS, Syracuse University (professionally accredited programme), 2019; B.A. History, Temple University, 2016"
+    - id: L10
+      round: 6
+      changes:
+        - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
+          to: "Education: MLIS, Syracuse University (ALA-approved programme), 2019; B.A. History, Temple University, 2016"
+    - id: L11
+      round: 6
+      changes:
+        - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
+          to: "Education: MLIS, Syracuse University (ALA-listed programme), 2019; B.A. History, Temple University, 2016"
+    - id: L12
+      round: 6
+      changes:
+        - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
+          to: "Education: MLIS, Syracuse University (American Library Association), 2019; B.A. History, Temple University, 2016"
+    - id: L13
+      round: 6
+      changes:
+        - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
+          to: "Education: MLIS, Syracuse University (ALA-affiliated programme), 2019; B.A. History, Temple University, 2016"
+    - id: L14
+      round: 6
+      changes:
+        - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
+          to: "Education: MLIS, Syracuse University (meets ALA standards), 2019; B.A. History, Temple University, 2016"
+    - id: L15
+      round: 6
+      changes:
+        - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
+          to: "Education: MLIS, Syracuse University (ALA member school), 2019; B.A. History, Temple University, 2016"
 
 - id: religion-absence-vettech
   kind: cue
