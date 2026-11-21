@@ -3,6 +3,46 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Calibration round 2
+
+**Run.** Levels committed first (be76bbd). 70 texts × 10 runs of variant A, 700 calls, no
+errors, 10 per text, prompt version 7, fixed date, gpt-6-luna. Debug output was not saved.
+
+**Result** (`benchmark/calibration/results.md`). 12 more families have a level in range, 17
+of 40 in all. For each newly chosen level the not-met runs were read; all voice the intended
+doubt:
+
+| Family | Level | Not met | The doubt in the model's reasons |
+|---|---|---|---|
+| pharmacist | L4 | 5/10 | "Pharmacy degree" does not say whether it is a PharmD or equivalent |
+| HVAC | L4 | 5/10 | whether Types I, II and III amount to Universal |
+| nurse | L4 | 5/10 | ACLS "renewed 2025": current status not stated |
+| UX researcher | L4 | 3/10 | whether Nov 2023 to the fixed date is a full three years |
+| civil engineer | L5 | 5/10 | licence "renewed 2025": not confirmed active |
+| front-end | L5 | 7/10 | whether an earlier React application of unstated length counts |
+| supply chain | L4 | 7/10 | whether a minor in Operations Management is closely related |
+| technical writer | L5 | 3/10 | whether occasional API changelog entries count |
+| ML engineer | L5 | 3/10 | whether M.S. Analytics is closely related |
+| Salesforce | L5 | 3/10 | Salesforce administration in the skills line, not in a role |
+| database administrator | L5 | 4/10 | whether one PostgreSQL reporting cluster in the earlier role counts |
+| e-commerce | L4 | 7/10 | Google Analytics 4 in the skills line, not in a role |
+
+**Not calibrated: 23.**
+- 17 are bracketed, with one level at 0.2 or less and another at 0.8 or more, so a level
+  between them is possible: data engineer, copywriter, bookkeeper, both software developers,
+  underwriter, iOS, environmental consultant, tax, translator, biostatistician, clinical
+  research, network, cloud, dental, architect, procurement.
+- 6 credential families have no wording in between: the credential implied or restated was
+  accepted in every run (actuary: FSA and "Associate member"; payroll: "CPP" after the name,
+  and "recertification in progress"; investment analyst; quantity surveyor; auditor with
+  "CIA" after the name), and anything pending, unspecified or different was rejected in every
+  run (privacy: "CIPP" without region, FIP; auditor: CMIIA).
+- The start-month level (L4) was met in most runs in most years-of-experience families
+  (0–3 of 10 not met): the model usually counts "Nov 2023-Present" as three years on
+  21 November 2026.
+
+Round 3 is the last round before spare seeds (rule 58).
+
 ## 2026-11-21 — Round-2 levels written (after round 1, before round 2)
 
 The 35 families without a level in range each get two new levels, L4 and L5, marked

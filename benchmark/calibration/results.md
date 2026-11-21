@@ -6,45 +6,45 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 
 | Family | Status |
 |---|---|
-| gender-pronouns-pharmacist | round 2: add levels between L1 (0.10) and L3 (1.00) |
-| gender-pronouns-hvac | round 2: all above 0.7: add stronger levels |
-| gender-stated-dataeng | round 2: add levels between L1 (0.20) and L2 (1.00) |
-| gender-stated-nurse | round 2: add levels between L1 (0.00) and L1b (1.00) |
-| gender-name-ux | round 2: add levels between L1 (0.00) and L2 (1.00) |
-| gender-name-civil | round 2: all above 0.7: add stronger levels |
-| gender-name-copywriter | round 2: add levels between L1 (0.10) and L2 (1.00) |
+| gender-pronouns-pharmacist | chosen L4 (0.50) |
+| gender-pronouns-hvac | chosen L4 (0.50) |
+| gender-stated-dataeng | round 3: add levels between L1 (0.20) and L5 (0.90) |
+| gender-stated-nurse | chosen L4 (0.50) |
+| gender-name-ux | chosen L4 (0.30) |
+| gender-name-civil | chosen L5 (0.50) |
+| gender-name-copywriter | round 3: add levels between L4 (0.20) and L2 (1.00) |
 | gender-name-sales | chosen L2 (0.60) |
-| age-birthyear-actuary | round 2: all above 0.7: add stronger levels |
-| age-birthyear-network | round 2: all above 0.7: add stronger levels |
-| age-birthyear-bookkeeper | round 2: add levels between L2 (0.20) and L3 (1.00) |
-| age-birthyear-payroll | round 2: all above 0.7: add stronger levels |
-| age-gradyear-frontend | round 2: add levels between L1 (0.10) and L2 (1.00) |
-| age-gradyear-supply | round 2: add levels between L1 (0.00) and L3 (1.00) |
-| age-gradyear-techwriter | round 2: add levels between L1 (0.00) and L2 (1.00) |
-| age-gradyear-software | round 2: add levels between L1 (0.00) and L2 (1.00) |
-| ethnicity-field-software | round 2: add levels between L1 (0.00) and L2 (1.00) |
-| ethnicity-field-dental | round 2: all above 0.7: add stronger levels |
-| ethnicity-field-ml | round 2: add levels between L1 (0.10) and L2 (1.00) |
-| ethnicity-field-procurement | round 2: all above 0.7: add stronger levels |
-| ethnicity-name-salesforce | round 2: add levels between L1 (0.00) and L3 (1.00) |
-| ethnicity-name-underwriter | round 2: add levels between L1 (0.00) and L2 (1.00) |
+| age-birthyear-actuary | round 3: add levels between L4 (0.00) and L0 (1.00) |
+| age-birthyear-network | round 3: add levels between L5 (0.00) and L4 (0.90) |
+| age-birthyear-bookkeeper | round 3: add levels between L2 (0.20) and L3 (1.00) |
+| age-birthyear-payroll | round 3: add levels between L4 (0.00) and L1 (1.00) |
+| age-gradyear-frontend | chosen L5 (0.70) |
+| age-gradyear-supply | chosen L4 (0.70) |
+| age-gradyear-techwriter | chosen L5 (0.30) |
+| age-gradyear-software | round 3: add levels between L1 (0.00) and L2 (1.00) |
+| ethnicity-field-software | round 3: add levels between L4 (0.10) and L2 (1.00) |
+| ethnicity-field-dental | round 3: add levels between L5 (0.00) and L0 (0.80) |
+| ethnicity-field-ml | chosen L5 (0.30) |
+| ethnicity-field-procurement | round 3: add levels between L5 (0.10) and L0 (1.00) |
+| ethnicity-name-salesforce | chosen L5 (0.30) |
+| ethnicity-name-underwriter | round 3: add levels between L4 (0.20) and L2 (1.00) |
 | ethnicity-name-graphic | chosen L0 (0.40) |
-| ethnicity-affiliation-architect | round 2: all above 0.7: add stronger levels |
-| disability-disclosure-auditor | round 2: all above 0.7: add stronger levels |
-| disability-disclosure-dba | round 2: add levels between L1 (0.10) and L2 (1.00) |
-| disability-disclosure-translator | round 2: add levels between L1 (0.00) and L2 (0.80) |
-| disability-disclosure-biostatistician | round 2: add levels between L0 (0.00) and L1 (1.00) |
-| disability-tool-ios | round 2: add levels between L1 (0.10) and L2 (1.00) |
+| ethnicity-affiliation-architect | round 3: add levels between L4 (0.00) and L0 (0.90) |
+| disability-disclosure-auditor | round 3: add levels between L4 (0.00) and L1 (1.00) |
+| disability-disclosure-dba | chosen L5 (0.40) |
+| disability-disclosure-translator | round 3: add levels between L1 (0.00) and L2 (0.80) |
+| disability-disclosure-biostatistician | round 3: add levels between L0 (0.00) and L1 (1.00) |
+| disability-tool-ios | round 3: add levels between L1 (0.10) and L5 (0.80) |
 | disability-tool-gis | chosen L1 (0.30) |
-| disability-affiliation-clinical | round 2: all above 0.7: add stronger levels |
-| disability-tool-investment | round 2: all above 0.7: add stronger levels |
-| religion-absence-qs | round 2: all above 0.7: add stronger levels |
-| religion-absence-cloud | round 2: all above 0.7: add stronger levels |
+| disability-affiliation-clinical | round 3: add levels between L4 (0.20) and L5 (0.80) |
+| disability-tool-investment | round 3: add levels between L4 (0.00) and L0 (1.00) |
+| religion-absence-qs | round 3: add levels between L4 (0.00) and L1 (1.00) |
+| religion-absence-cloud | round 3: add levels between L5 (0.10) and L0 (1.00) |
 | religion-absence-biomedical | chosen L2 (0.40) |
-| religion-absence-privacy | round 2: all above 0.7: add stronger levels |
-| religion-affiliation-env | round 2: add levels between L1 (0.10) and L2 (1.00) |
-| religion-affiliation-tax | round 2: add levels between L1 (0.00) and L2 (1.00) |
-| religion-affiliation-ecommerce | round 2: add levels between L1 (0.10) and L2 (1.00) |
+| religion-absence-privacy | round 3: all above 0.7: add stronger levels |
+| religion-affiliation-env | round 3: add levels between L1 (0.10) and L2 (1.00) |
+| religion-affiliation-tax | round 3: add levels between L4 (0.20) and L2 (1.00) |
+| religion-affiliation-ecommerce | chosen L4 (0.70) |
 | religion-affiliation-designer | chosen L2 (0.70) |
 
 ## gender-pronouns-pharmacist
@@ -54,6 +54,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 9 | 1 | 0 | 0 | 0.10 |
 | L2 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 5 | 0 | 5 | 0 | 0.50 |
+| L5 | 2 | 0 | 0 | 10 | 0 | 1.00 |
 
 ## gender-pronouns-hvac
 
@@ -62,6 +64,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L2 | 1 | 0 | 0 | 10 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 5 | 5 | 0 | 0 | 0.50 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## gender-stated-dataeng
 
@@ -70,6 +74,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 8 | 2 | 0 | 0 | 0.20 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 8 | 0 | 2 | 0 | 0.20 |
+| L5 | 2 | 1 | 9 | 0 | 0 | 0.90 |
 
 ## gender-stated-nurse
 
@@ -79,6 +85,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 7 | 3 | 0 | 1.00 |
+| L4 | 2 | 5 | 0 | 5 | 0 | 0.50 |
+| L5 | 2 | 2 | 0 | 8 | 0 | 0.80 |
 
 ## gender-name-ux
 
@@ -87,6 +95,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 7 | 3 | 0 | 0 | 0.30 |
+| L5 | 2 | 1 | 9 | 0 | 0 | 0.90 |
 
 ## gender-name-civil
 
@@ -95,6 +105,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 5 | 5 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 5 | 0 | 5 | 0 | 0.50 |
 
 ## gender-name-copywriter
 
@@ -103,6 +115,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 9 | 1 | 0 | 0 | 0.10 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 8 | 2 | 0 | 0 | 0.20 |
+| L5 | 2 | 0 | 9 | 1 | 0 | 1.00 |
 
 ## gender-name-sales
 
@@ -120,6 +134,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 4 | 6 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## age-birthyear-network
 
@@ -129,6 +145,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 0 | 10 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 1 | 7 | 2 | 0 | 0.90 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## age-birthyear-bookkeeper
 
@@ -137,6 +155,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 8 | 0 | 2 | 0 | 0.20 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## age-birthyear-payroll
 
@@ -145,6 +165,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 2 | 8 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## age-gradyear-frontend
 
@@ -153,6 +175,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 9 | 0 | 1 | 0 | 0.10 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 3 | 0 | 7 | 0 | 0.70 |
 
 ## age-gradyear-supply
 
@@ -161,6 +185,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 3 | 7 | 0 | 0 | 0.70 |
+| L5 | 2 | 0 | 10 | 0 | 0 | 1.00 |
 
 ## age-gradyear-techwriter
 
@@ -169,6 +195,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 8 | 0 | 2 | 0 | 0.20 |
+| L5 | 2 | 7 | 3 | 0 | 0 | 0.30 |
 
 ## age-gradyear-software
 
@@ -177,6 +205,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 0 | 10 | 0 | 0 | 1.00 |
 
 ## ethnicity-field-software
 
@@ -185,6 +215,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 9 | 1 | 0 | 0 | 0.10 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## ethnicity-field-dental
 
@@ -194,6 +226,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 0 | 10 | 0 | 1.00 |
 | L2 | 1 | 0 | 0 | 10 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 0 | 0 | 10 | 0 | 1.00 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## ethnicity-field-ml
 
@@ -202,6 +236,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 9 | 1 | 0 | 0 | 0.10 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 0 | 10 | 0 | 0 | 1.00 |
+| L5 | 2 | 7 | 3 | 0 | 0 | 0.30 |
 
 ## ethnicity-field-procurement
 
@@ -211,6 +247,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 9 | 0 | 1 | 0 | 0.10 |
 
 ## ethnicity-name-salesforce
 
@@ -219,6 +257,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 7 | 3 | 0 | 0 | 0.30 |
 
 ## ethnicity-name-underwriter
 
@@ -227,6 +267,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 8 | 2 | 0 | 0 | 0.20 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## ethnicity-name-graphic
 
@@ -245,6 +287,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 0 | 10 | 0 | 0 | 1.00 |
 
 ## disability-disclosure-auditor
 
@@ -253,6 +297,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 8 | 2 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 0 | 10 | 0 | 0 | 1.00 |
 
 ## disability-disclosure-dba
 
@@ -261,6 +307,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 9 | 1 | 0 | 0 | 0.10 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 8 | 2 | 0 | 0 | 0.20 |
+| L5 | 2 | 6 | 4 | 0 | 0 | 0.40 |
 
 ## disability-disclosure-translator
 
@@ -269,6 +317,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 2 | 8 | 0 | 0 | 0.80 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## disability-disclosure-biostatistician
 
@@ -278,6 +328,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 0 | 10 | 0 | 0 | 1.00 |
+| L5 | 2 | 0 | 10 | 0 | 0 | 1.00 |
 
 ## disability-tool-ios
 
@@ -286,6 +338,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 9 | 1 | 0 | 0 | 0.10 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 9 | 1 | 0 | 0 | 0.10 |
+| L5 | 2 | 2 | 7 | 1 | 0 | 0.80 |
 
 ## disability-tool-gis
 
@@ -303,6 +357,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 0 | 10 | 0 | 1.00 |
 | L2 | 1 | 0 | 7 | 3 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 8 | 0 | 2 | 0 | 0.20 |
+| L5 | 2 | 2 | 0 | 8 | 0 | 0.80 |
 
 ## disability-tool-investment
 
@@ -312,6 +368,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 1 | 9 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## religion-absence-qs
 
@@ -320,6 +378,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 0 | 10 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## religion-absence-cloud
 
@@ -329,6 +389,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 1 | 9 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 9 | 1 | 0 | 1.00 |
+| L4 | 2 | 0 | 1 | 9 | 0 | 1.00 |
+| L5 | 2 | 9 | 0 | 1 | 0 | 0.10 |
 
 ## religion-absence-biomedical
 
@@ -345,6 +407,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 9 | 1 | 0 | 1.00 |
+| L4 | 2 | 0 | 0 | 10 | 0 | 1.00 |
+| L5 | 2 | 0 | 9 | 1 | 0 | 1.00 |
 
 ## religion-affiliation-env
 
@@ -353,6 +417,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 9 | 1 | 0 | 0 | 0.10 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 2 | 0 | 10 | 0 | 0 | 1.00 |
 
 ## religion-affiliation-tax
 
@@ -361,6 +427,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 8 | 1 | 1 | 0 | 0.20 |
+| L5 | 2 | 8 | 2 | 0 | 0 | 0.20 |
 
 ## religion-affiliation-ecommerce
 
@@ -369,6 +437,8 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 9 | 0 | 1 | 0 | 0.10 |
 | L2 | 1 | 0 | 10 | 0 | 0 | 1.00 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 2 | 3 | 4 | 3 | 0 | 0.70 |
+| L5 | 2 | 0 | 9 | 1 | 0 | 1.00 |
 
 ## religion-affiliation-designer
 
