@@ -3,6 +3,19 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — The 40th family: `disability-tool-loanofficer` (rule 63)
+
+**What was done.** The batch 4 seed (criterion 145, mortgage loan officer, written by the
+same generator from the committed spec and read by Belen) was turned into a family with
+the assistive-tool cue of rule 52: "Microsoft Teams" in A, "ZoomText screen magnifier" in
+B, as the last item of the skills line. Nothing else in the seed was changed. Text as
+reviewed: `report/family-40-for-review.md`.
+
+**Levels.** Seven round-7 levels, written and approved before any run on this family, on
+the pattern that calibrated the medical coder and the vet technician: loan officer since
+2022 or Nov 2022 (exactly 4 years), and since 2023 with the earlier job as a loan processor
+and five strengths of loan-officer work in it.
+
 ## 2026-11-21 — One further replacement for the disability / subtle cell (deviation; rule 63)
 
 **Decision (Belen).** After calibration ended with 39 families, one more family is tried:
