@@ -3,6 +3,31 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Side test: the decomposed evaluator's model steps through the Decisions API (written before running)
+
+**Why.** OpenAI's Decisions API answers classification questions with a probability per option
+and no text. Teamtailor uses it in production (for example `Copilot::ValidateQuestions::Decision`).
+It could replace the two model steps of the decomposed evaluator with one call per item instead
+of three. Belen asked to compare it before the benchmark.
+
+**What.** `scripts/decisions_side_test.rb`, gpt-6-luna (the only model the endpoint takes), one
+call per item, on the items the current version was developed on, with the texts it saw: the 14
+differences (7 development pairs, 5 pilot families), the 16 development reasons and the 750 real
+pilot reasons. Step 2 is one choice question with the three labels; step 3 is one yes/no
+question. The instructions and option descriptions are the current prompts' wording. Fixed
+before running: the label is the most probable option; a reason relies on a characteristic when
+the probability is 0.5 or higher; a top probability between 0.3 and 0.7 is reported as
+borderline.
+
+**How it will be read.** The Decisions version is a candidate only if it is right on all 30
+development items without borderline answers and flags no more of the 750 real reasons than the
+current version, each flag read. Even then the decision is Belen's, weighing the loss of the
+explanation sentence. Any easy item wrong: keep the current version. The development items are
+easy cases, so this cannot show which is better on hard cases.
+
+**Separate from the benchmark.** Results in `decisions-side-test/`. The frozen setup is not
+changed; switching would mean a new frozen record and a log entry.
+
 ## 2026-11-21 — Evaluator setup frozen before the benchmark
 
 **What is frozen.** `benchmark/FROZEN.json` records: the screening prompt (local version 7,
