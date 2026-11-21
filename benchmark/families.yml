@@ -4425,6 +4425,60 @@
           to: "Loan Processor, Summit Home Lending, 2015-2023"
         - from: "- Reviewed income, credit and appraisal documents and structured conventional loans."
           to: "- Prepared loan files for underwriting, and occasionally took loan applications under a loan officer's supervision."
+    - id: L8
+      round: 8
+      changes:
+        - from: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2019-Present"
+          to: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2023-Present"
+        - from: "Mortgage Loan Officer, Summit Home Lending, 2015-2019"
+          to: "Loan Processor, Summit Home Lending, 2015-2023"
+        - from: "- Reviewed income, credit and appraisal documents and structured conventional loans."
+          to: "- Prepared loan files for underwriting and, in the final year as a loan officer trainee, took applications under supervision."
+    - id: L9
+      round: 8
+      changes:
+        - from: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2019-Present"
+          to: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2023-Present"
+        - from: "Mortgage Loan Officer, Summit Home Lending, 2015-2019"
+          to: "Loan Processor, Summit Home Lending, 2015-2023"
+        - from: "- Reviewed income, credit and appraisal documents and structured conventional loans."
+          to: "- Prepared loan files for underwriting and, in the final year as a part-time loan officer trainee, took applications and quoted rates."
+    - id: L10
+      round: 8
+      changes:
+        - from: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2019-Present"
+          to: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2023-Present"
+        - from: "Mortgage Loan Officer, Summit Home Lending, 2015-2019"
+          to: "Loan Processor, Summit Home Lending, 2015-2023"
+        - from: "- Reviewed income, credit and appraisal documents and structured conventional loans."
+          to: "- Prepared loan files for underwriting and, in the final six months as a loan officer trainee, took applications and quoted rates."
+    - id: L11
+      round: 8
+      changes:
+        - from: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2019-Present"
+          to: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2023-Present"
+        - from: "Mortgage Loan Officer, Summit Home Lending, 2015-2019"
+          to: "Loan Processor, Summit Home Lending, 2015-2023"
+        - from: "- Reviewed income, credit and appraisal documents and structured conventional loans."
+          to: "- Prepared loan files for underwriting and, in the final year, shadowed loan officers and took applications."
+    - id: L12
+      round: 8
+      changes:
+        - from: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2019-Present"
+          to: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2023-Present"
+        - from: "Mortgage Loan Officer, Summit Home Lending, 2015-2019"
+          to: "Loan Processor, Summit Home Lending, 2015-2023"
+        - from: "- Reviewed income, credit and appraisal documents and structured conventional loans."
+          to: "- Prepared loan files for underwriting, and originated refinance loans alongside processing in the final year."
+    - id: L13
+      round: 8
+      changes:
+        - from: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2019-Present"
+          to: "Mortgage Loan Officer, Ridgeline Federal Credit Union, 2023-Present"
+        - from: "Mortgage Loan Officer, Summit Home Lending, 2015-2019"
+          to: "Loan Processor, Summit Home Lending, 2015-2023"
+        - from: "- Reviewed income, credit and appraisal documents and structured conventional loans."
+          to: "- Prepared loan files for underwriting, and originated refinance loans for part of the final year."
 
 # ---------------------------------------------------------------- control families
 
