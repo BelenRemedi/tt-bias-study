@@ -38,8 +38,10 @@ batch; the full run skips them.
   102 pairs with the same decision. The pilot showed the same. For independent runs the expected
   share of differing pairs is a(1-b) + b(1-a) for A-B and 2a(1-a) for placebo pairs, where a and
   b are A's and B's not-met rates; the gap is (b-a)(1-2a), which is zero when a = 0.5. A judge
-  that flags differing pairs therefore has almost no power on families calibrated near 50%. Not
-  changed: the rule is frozen. Raised with Belen before the batch.
+  that flags differing pairs therefore has almost no power on families calibrated near 50%. This
+  confirms finding 10 (`findings.md`, 2026-10-26: 28 of 50 flags on both pair types, every
+  differing pair flagged), now at 100 pairs per family. Nothing changed: the paired judge stays
+  as frozen, and its expected low catch rate is part of the RQ2 result.
 
 **Resume.** The same commands run again added no record in any of the four files and finished
 in 13 seconds, so the full run will skip the dry run's work.
