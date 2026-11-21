@@ -3,6 +3,18 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Calibration round 7 (first round of the loan officer family)
+
+**What was run.** 7 levels × 10 runs of variant A = 70 calls, no errors
+(`benchmark/calibration/round7/`).
+
+**Result.** No level in 30-70% yet. Not met of 10: loan officer since 2022 or Nov 2022: 0;
+since 2023 with a final year as loan officer trainee: 2; with a small number of refinance
+loans in the final year: 9; covering during staff shortages: 8; assisting or occasional
+supervised work: 10. The gap for round 8 is between the trainee year (2) and the weaker
+wordings (8-9). The family has two rounds left (rule 63); the benchmark stays at 39
+calibrated families until one lands.
+
 ## 2026-11-21 — The 40th family: `disability-tool-loanofficer` (rule 63)
 
 **What was done.** The batch 4 seed (criterion 145, mortgage loan officer, written by the

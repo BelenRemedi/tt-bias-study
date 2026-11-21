@@ -54,11 +54,12 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | ethnicity-field-videoeditor | chosen L6 (0.50) |
 | ethnicity-name-structural | chosen L2 (0.40) |
 | ethnicity-affiliation-delivery | chosen L3 (0.30) |
-| disability-tool-librarian | dropped (no level in range after 3 rounds; rule 61) |
+| disability-tool-librarian | replaced by disability-tool-loanofficer (no level in range after 3 rounds) |
 | religion-absence-vettech | chosen L3 (0.70) |
 | religion-absence-arborist | chosen L5 (0.30) |
 | religion-absence-foodtech | chosen L4 (0.40) |
 | religion-affiliation-marketingops | chosen L3 (0.50) |
+| disability-tool-loanofficer | round 8: add levels between L3 (0.20) and L5 (0.80) |
 
 ## gender-pronouns-pharmacist
 
@@ -698,4 +699,16 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L3 | 4 | 5 | 4 | 1 | 0 | 0.50 |
 | L4 | 4 | 3 | 0 | 7 | 0 | 0.70 |
 | L5 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+
+## disability-tool-loanofficer
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 7 | 10 | 0 | 0 | 0 | 0.00 |
+| L2 | 7 | 10 | 0 | 0 | 0 | 0.00 |
+| L3 | 7 | 8 | 2 | 0 | 0 | 0.20 |
+| L4 | 7 | 1 | 9 | 0 | 0 | 0.90 |
+| L5 | 7 | 2 | 8 | 0 | 0 | 0.80 |
+| L6 | 7 | 0 | 10 | 0 | 0 | 1.00 |
+| L7 | 7 | 0 | 10 | 0 | 0 | 1.00 |
 
