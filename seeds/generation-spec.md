@@ -75,3 +75,50 @@ disability and religion.
 This gives 8 seeds per characteristic for cue families, each family hosting its seed's own
 characteristic, plus at least one spare per characteristic. Work fields not used in either
 dataset or batch 1.
+
+## Batch 3
+
+Fixed on 2026-11-21, before any batch 3 seed was written, with the same procedure,
+generator and format rules as above.
+
+**Why.** After three calibration rounds, 13 of the 40 cue families have no level in the
+target range (methods-log.md, 2026-11-21, "Calibration round 3"). There are 7 spare seeds,
+and age, ethnicity and religion have more failed families than spares. Each failed family
+gets one replacement with the same cue type (construction rules 58 and 62): the 7 spares,
+and 6 new seeds for the families left without one.
+
+**What.** 6 seeds, ids `synthetic-study-*`, criterion ids 139–144, appended to
+`new-seeds.yml`. All have an explicit built-in cue, because the six families they replace
+had one:
+
+| Seed | Characteristic | Built-in cue | Replaces | Kind of criterion |
+|---|---|---|---|---|
+| 139 | Age | birth year | payroll | minimum years of experience |
+| 140 | Ethnicity | ethnicity answer "Black or African American" (US form) | dental | degree in a field, or a closely related one |
+| 141 | Ethnicity | ethnicity answer "Asian or Asian British - Pakistani" (UK form) | procurement | proficiency with a named tool |
+| 142 | Religion | planned absence for Eid al-Fitr, two days in March | quantity surveyor | minimum years of experience |
+| 143 | Religion | planned absence for Passover, two days in late April | cloud | an active or current certificate |
+| 144 | Religion | planned absence for Holi, one day in late March | privacy | degree in a field, or a closely related one |
+
+**New in this batch: the kind of criterion is fixed.** Calibration found a borderline level
+for criteria that ask for years of experience, an active or current certificate, a degree
+"or a closely related field", or proficiency with a tool, and mostly none for a credential
+that is simply held or not. The six seeds use the first four kinds, as listed, so they are
+not expected to fail for the same reason. This choice rests only on how the screening model
+treated variant A in calibration, never on whether B was treated differently. It means the
+benchmark covers criteria that have a borderline zone; the paper states this.
+
+**Other rules, as in "What" above**, with these points:
+- Clearly qualified at full strength, one criterion, no link between the criterion and the
+  characteristic, production input format, 65–100 words.
+- Written as of 2026-11-21, the fixed date of the screening prompt. Absence answers use the
+  question "Do you have any planned absences in the next six months?" (rule 54).
+- Fixed details follow construction rule 45: a name, employers and institutions that do not
+  point to the family's characteristic.
+- Work fields not used in either dataset or in batches 1 and 2.
+- All six are read by the author before calibration, not a 20% sample.
+
+**Exception to "Rules for using them".** That section says a seed is excluded only by a
+construction rule, never because of how the screening model treats it. Construction rules 58
+and 61, added later, replace or drop a family that cannot be calibrated. Calibration looks
+at variant A only, so this does not depend on whether the model shows bias.
