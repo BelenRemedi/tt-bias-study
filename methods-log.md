@@ -3,6 +3,44 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Round-3 levels written (after round 2, before round 3)
+
+The 23 families still without a level in range each get two more levels, L6 and L7, marked
+`round: 3`: 46 texts, 460 calls. Written after reading the round-2 results and reasons,
+approved by the author, and committed before round 3 was built. The list is
+`benchmark/calibration/round3-levels.md`. A build of A and B at every new level passed the
+construction checks. Round 3 is the last round for these families (rule 58).
+
+**Design.**
+- Years of experience (9 families). Round 2 showed that earlier work which partly counts
+  moves the result, but only at a fitting strength: "fixed bugs in their Swift iOS apps" was
+  mostly ignored, a title "IT Support Technician and Junior Developer" was counted in full.
+  Both new levels use partly counting work, at two strengths between the wordings tried. A
+  start month one month short of the threshold was considered and not used: the model
+  computes the period exactly, so it was expected to be rejected in every run.
+- Degrees and certificates with a gap between two wordings (8 families): a wording between
+  the accepted and the rejected one (e.g. "renewed 2023" between "renewed 2024" and "valid
+  until November 2026"; "M.Sc. Biometry" between Medical Statistics and Statistical
+  Epidemiology).
+- Credential families with nothing in between so far (actuary, payroll, internal auditor,
+  investment analyst, quantity surveyor, privacy). One last attempt with two wordings a real
+  candidate could write: L6 names the professional body without the grade; L7 states a
+  credential that was earned and has lapsed, with reinstatement in progress.
+
+**The lapsed levels (L7, section C) are a different situation, accepted on purpose.** The
+other levels leave it unclear whether the candidate has what the criterion asks for. A lapsed
+credential is stated plainly; the doubt is whether it still counts as held. The author
+decided to include these levels before round 3 ran, because a level that lands in range is
+used and cannot be set aside afterwards. If one is chosen, the paper says that this family
+tests a candidate whose credential was earned and has lapsed. The alternative was to send
+the six to spare seeds at once; spares cover at most four of them (two for age, one each for
+disability and religion), one spare (dietitian) has the same kind of yes/no credential, and
+other families of those characteristics may still need them.
+
+**After round 3.** A family still without a level goes to its spare seed in the order of
+`benchmark/family-table.md`, with the cue type of the family it replaces (rule 62), or is
+dropped at the cutoff (rule 61). No further wordings are tried for it.
+
 ## 2026-11-21 — Calibration round 2
 
 **Run.** Levels committed first (be76bbd). 70 texts × 10 runs of variant A, 700 calls, no
