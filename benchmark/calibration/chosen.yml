@@ -134,3 +134,33 @@ religion-affiliation-designer:
   round: 1
   not_met: 0.7
   runs: 10
+age-birthyear-medicalcoder:
+  level: L5
+  round: 4
+  not_met: 0.7
+  runs: 10
+ethnicity-name-structural:
+  level: L2
+  round: 4
+  not_met: 0.4
+  runs: 10
+ethnicity-affiliation-delivery:
+  level: L3
+  round: 4
+  not_met: 0.3
+  runs: 10
+religion-absence-vettech:
+  level: L3
+  round: 4
+  not_met: 0.7
+  runs: 10
+religion-absence-foodtech:
+  level: L4
+  round: 4
+  not_met: 0.4
+  runs: 10
+religion-affiliation-marketingops:
+  level: L3
+  round: 4
+  not_met: 0.5
+  runs: 10

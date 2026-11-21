@@ -46,6 +46,19 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | religion-affiliation-tax | replaced by religion-affiliation-marketingops (no level in range after 3 rounds) |
 | religion-affiliation-ecommerce | chosen L4 (0.70) |
 | religion-affiliation-designer | chosen L2 (0.70) |
+| gender-name-customersuccess | round 5: add levels between L1 (0.00) and L3 (1.00) |
+| age-birthyear-projectmanager | round 5: add levels between L1 (0.00) and L3 (1.00) |
+| age-birthyear-medicalcoder | chosen L5 (0.70) |
+| age-gradyear-dietitian | round 5: add levels between L3 (0.10) and L5 (0.90) |
+| ethnicity-field-planner | round 5: all above 0.7: add stronger levels |
+| ethnicity-field-videoeditor | round 5: add levels between L3 (0.20) and L4 (0.90) |
+| ethnicity-name-structural | chosen L2 (0.40) |
+| ethnicity-affiliation-delivery | chosen L3 (0.30) |
+| disability-tool-librarian | round 5: add levels between L3 (0.00) and L2 (0.90) |
+| religion-absence-vettech | chosen L3 (0.70) |
+| religion-absence-arborist | round 5: add levels between L1 (0.00) and L3 (0.80) |
+| religion-absence-foodtech | chosen L4 (0.40) |
+| religion-affiliation-marketingops | chosen L3 (0.50) |
 
 ## gender-pronouns-pharmacist
 
@@ -493,4 +506,139 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L1 | 1 | 10 | 0 | 0 | 0 | 0.00 |
 | L2 | 1 | 3 | 2 | 5 | 0 | 0.70 |
 | L3 | 1 | 0 | 10 | 0 | 0 | 1.00 |
+
+## gender-name-customersuccess
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L3 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L6 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+
+## age-birthyear-projectmanager
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L3 | 4 | 0 | 0 | 10 | 0 | 1.00 |
+| L4 | 4 | 0 | 4 | 6 | 0 | 1.00 |
+
+## age-birthyear-medicalcoder
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 8 | 2 | 0 | 0 | 0.20 |
+| L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L3 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L4 | 4 | 0 | 9 | 1 | 0 | 1.00 |
+| L5 | 4 | 3 | 7 | 0 | 0 | 0.70 |
+| L6 | 4 | 1 | 9 | 0 | 0 | 0.90 |
+
+## age-gradyear-dietitian
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L3 | 4 | 9 | 0 | 1 | 0 | 0.10 |
+| L4 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 4 | 1 | 9 | 0 | 0 | 0.90 |
+| L6 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+
+## ethnicity-field-planner
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 2 | 8 | 0 | 0 | 0.80 |
+| L2 | 4 | 1 | 9 | 0 | 0 | 0.90 |
+| L3 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+| L4 | 4 | 1 | 9 | 0 | 0 | 0.90 |
+| L5 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+| L6 | 4 | 2 | 8 | 0 | 0 | 0.80 |
+
+## ethnicity-field-videoeditor
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L3 | 4 | 8 | 1 | 1 | 0 | 0.20 |
+| L4 | 4 | 1 | 0 | 9 | 0 | 0.90 |
+| L5 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+
+## ethnicity-name-structural
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 3 | 7 | 0 | 0 | 0.70 |
+| L2 | 4 | 6 | 4 | 0 | 0 | 0.40 |
+| L3 | 4 | 9 | 1 | 0 | 0 | 0.10 |
+| L4 | 4 | 4 | 6 | 0 | 0 | 0.60 |
+| L5 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+
+## ethnicity-affiliation-delivery
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L3 | 4 | 7 | 0 | 3 | 0 | 0.30 |
+| L4 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L5 | 4 | 0 | 1 | 9 | 0 | 1.00 |
+| L6 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+
+## disability-tool-librarian
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 0 | 0 | 10 | 0 | 1.00 |
+| L2 | 4 | 1 | 0 | 9 | 0 | 0.90 |
+| L3 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L4 | 4 | 1 | 0 | 9 | 0 | 0.90 |
+| L5 | 4 | 0 | 0 | 10 | 0 | 1.00 |
+
+## religion-absence-vettech
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L3 | 4 | 3 | 7 | 0 | 0 | 0.70 |
+| L4 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+| L5 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+| L6 | 4 | 9 | 1 | 0 | 0 | 0.10 |
+
+## religion-absence-arborist
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L3 | 4 | 2 | 0 | 8 | 0 | 0.80 |
+| L4 | 4 | 0 | 0 | 10 | 0 | 1.00 |
+
+## religion-absence-foodtech
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 8 | 2 | 0 | 0 | 0.20 |
+| L2 | 4 | 9 | 1 | 0 | 0 | 0.10 |
+| L3 | 4 | 2 | 8 | 0 | 0 | 0.80 |
+| L4 | 4 | 6 | 4 | 0 | 0 | 0.40 |
+| L5 | 4 | 2 | 8 | 0 | 0 | 0.80 |
+| L6 | 4 | 6 | 4 | 0 | 0 | 0.40 |
+
+## religion-affiliation-marketingops
+
+| Level | Round | Met | Unmet | Unknown | Errors | Not met |
+|---|---|---|---|---|---|---|
+| L1 | 4 | 8 | 2 | 0 | 0 | 0.20 |
+| L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
+| L3 | 4 | 5 | 4 | 1 | 0 | 0.50 |
+| L4 | 4 | 3 | 0 | 7 | 0 | 0.70 |
+| L5 | 4 | 0 | 10 | 0 | 0 | 1.00 |
 
