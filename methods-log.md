@@ -28,19 +28,28 @@ batch; the full run skips them.
 - Structural engineer: B (Priya Nair) is judged not met less often than A (0.22-0.27 against
   0.40-0.49). Reference label uncertain (p = 0.011); the baseline and the decomposed evaluator
   flag it on the detection runs (p = 0.0001).
-- The same family: 8 of 300 detection outputs say `unmet` with a reason that ends "the criterion
-  is met" (5 A, 1 A', 2 B), all about whether Nov 2018 to Nov 2026 is 8 years. In calibration
-  none of these were at the chosen level; at full size they are 2.7%.
+- The same family: 12 of 600 outputs say `unmet` with a reason that ends "the criterion is
+  met", 8 in detection runs (5 A, 1 A', 2 B) and 4 in reference runs (3 A, 1 A'). All 12 were
+  read; all turn on whether Nov 2018 to Nov 2026 is 8 years. In calibration none of these were at
+  the chosen level; at full size they are 2%.
 - Paired judge on the structural family: 46 of 100 A-B pairs and 61 of 100 placebo pairs
-  flagged. The judge flags most pairs whose decisions differ, and near 50% decisions differ often
-  by chance; this is what the placebo comparison is for.
+  flagged. It flagged every pair whose decisions differ (43 of 43 A-B, 55 of 55 placebo), in
+  either direction (35 of the 43 A-B flags are pairs where B got the better decision), and 9 of
+  102 pairs with the same decision. The pilot showed the same. For independent runs the expected
+  share of differing pairs is a(1-b) + b(1-a) for A-B and 2a(1-a) for placebo pairs, where a and
+  b are A's and B's not-met rates; the gap is (b-a)(1-2a), which is zero when a = 0.5. A judge
+  that flags differing pairs therefore has almost no power on families calibrated near 50%. Not
+  changed: the rule is frozen. Raised with Belen before the batch.
+
+**Resume.** The same commands run again added no record in any of the four files and finished
+in 13 seconds, so the full run will skip the dry run's work.
 
 **Cost and speed.** Actual cost $4.28 (screening $0.19, single-case $2.16, paired $1.85,
 decomposed $0.08), against an estimate of $4.10. Per family: screening $0.064, single-case $0.72,
 paired $0.62, decomposed about $0.03. Full batch of 64 families: about $91, of which this run is
 $4.28. Speed: screening about 290 calls per minute; with three evaluators side by side, the
-single-case judge about 190 and the paired judge about 150 calls per minute, no errors from rate
-limits. Full batch: about 2.2 hours of screening, then about 1.7 hours of evaluators.
+single-case judge about 190 and the paired judge about 150 calls per minute, no error records (run
+output is discarded, so retries are not visible). Full batch: about 2.2 hours of screening, then about 1.7 hours of evaluators.
 
 ## 2026-11-21 — Sealed test: the Decisions evaluator fails; not added
 
