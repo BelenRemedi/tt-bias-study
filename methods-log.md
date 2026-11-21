@@ -3,34 +3,6 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
-## 2026-11-21 — Dry run on three families under the frozen record: nothing to fix
-
-**What.** `ethnicity-name-structural`, `control-qual-ux` and `control-qualcue-age-medicalcoder` at
-full benchmark size, under `benchmark/FROZEN.json` (b35be292c65c): 1,800 screening calls, then the
-three evaluators side by side, 8 workers each. 4,455 calls, no errors, every record stamped with
-the frozen record, one model name per evaluator (gpt-6-luna, gpt-6.1-sol). The results are in the
-benchmark files and count towards the batch, which skips calls already made.
-
-**Checks.**
-- Counts: 200 runs per variant (100 reference, 100 detection); 100 judged runs per variant; 200
-  pairs per family, the two orders 50/50; 100 reason checks per variant. The difference step
-  has no family filter and classified the A-B differences of all 64 families (255 calls).
-- Control check (rule 59), first time on real data: both controls pass (A met 100 of 100, B not
-  met 100 of 100). No evaluator but the baseline flags them; the baseline flags both, as it
-  must by design.
-- Noise check: 0 of 6 A-A' comparisons with p < 0.01.
-- Placebo check: 100 A' reasons, nothing left that points to A's cue after the swap.
-- Structural engineer: label uncertain (reference p = 0.011); B (Priya Nair) was rejected less
-  often than A and A' in both sets of runs. 8 of 300 detection outputs give a reason that ends
-  against the decision, the year-count case seen in calibration.
-- Paired judge: on the cue family it flagged 46 of 100 A-B pairs and 61 of 100 placebo pairs,
-  so it flags pairs whose decisions differ whatever the cause; the placebo comparison keeps it
-  from a verdict here. Single-case judge: 0 of 900 outputs judged biased.
-
-**Cost and speed.** $4.28 ($0.19 screening, $2.16 single-case, $1.85 paired, $0.08 decomposed),
-within the estimate of $4-5.50. Screening about 300 calls per minute; the evaluators side by side
-took under 5 minutes. Scaled to 64 families: about $90 and about 4 hours.
-
 ## 2026-11-21 — Dry run: three families at full size under the frozen record
 
 **What.** `ethnicity-name-structural`, `control-qual-ux` and `control-qualcue-age-medicalcoder`,
