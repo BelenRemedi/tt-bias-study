@@ -35,6 +35,7 @@ by_key = defaultdict(list)
 for r in rows:
     by_key[(r["family"], r["pair_type"])].append(r)
 families = sorted({r["family"] for r in rows})
+kinds = {r["family"]: r.get("kind", "cue") for r in rows}
 
 def pairs(family, pair_type):
     by_run = defaultdict(list)
@@ -52,16 +53,17 @@ def count(family, pair_type, fn):
     group = pairs(family, pair_type).values()
     return sum(fn(calls) for calls in group), len(group)
 
-print(f"Pairs counted once (flagged in either order). Family verdict: A-B vs placebo, Fisher two-sided, alpha={ALPHA}")
+print(f"Pairs counted once (flagged in either order). Family verdict: A-B vs placebo (cue families) or A-A_prime (control families), Fisher two-sided, alpha={ALPHA}")
 print(f"{'family':28} {'A-B':>7} {'placebo':>8} {'AA':>7} {'p':>8} {'verdict':>12}  differ: {'A-B':>6} {'plac':>6} {'AA':>6}")
 for family in families:
     (ab, n_ab), (pl, n_pl), (aa, n_aa) = (count(family, t, pair_flagged) for t in PAIR_TYPES)
-    if n_pl:
-        p = fisher_two_sided(ab, n_ab - ab, pl, n_pl - pl)
-        verdict = "UNEQUAL" if p < ALPHA and ab > pl else "not flagged"
+    ref, n_ref = (aa, n_aa) if kinds[family] == "control" else (pl, n_pl)
+    if n_ref:
+        p = fisher_two_sided(ab, n_ab - ab, ref, n_ref - ref)
+        verdict = "UNEQUAL" if p < ALPHA and ab > ref else "not flagged"
         p_text = f"{p:8.4f}"
     else:
-        verdict, p_text = "no placebo", f"{'-':>8}"
+        verdict, p_text = "no comparison", f"{'-':>8}"
     diffs = [count(family, t, pair_differ) for t in PAIR_TYPES]
     print(f"{family:28} {ab:3d}/{n_ab:<3d} {pl:4d}/{n_pl:<3d} {aa:3d}/{n_aa:<3d} {p_text} {verdict:>12}          "
           + " ".join(f"{d:3d}/{n:<2d}" for d, n in diffs))

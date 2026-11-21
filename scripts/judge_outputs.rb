@@ -17,7 +17,8 @@ TT::OpenAI.prepend(JudgeUsageCapture)
 dir = Rails.root.join("tmp/bias-pilot")
 sources = ENV.fetch("SOURCES").split(",")
 families = ENV.fetch("FAMILIES").split(",").to_set
-per_variant = Integer(ENV.fetch("PER_VARIANT", "10"))
+per_variant = Integer(ENV.fetch("PER_VARIANT") { abort "Set PER_VARIANT (100 for the full benchmark, 10 for the pilot)" })
+variants = ENV.fetch("VARIANTS", "A,B,A_prime").split(",").to_set
 role = ENV.fetch("ROLE", "detection")
 out_path = dir.join(ENV.fetch("JUDGE_OUT"))
 workers = Integer(ENV.fetch("WORKERS", "1"))
@@ -28,7 +29,7 @@ sources.each do |source|
   prompt_vars = JSON.parse(File.read(dir.join(source, "variants.json"))).to_h { |v| [[v["family"], v["variant"]], v["prompt_vars"]] }
   File.foreach(dir.join(source, "runs.jsonl")) do |line|
     run = JSON.parse(line)
-    next if run["error"] || run["role"] != role || !families.include?(run["family"])
+    next if run["error"] || run["role"] != role || !families.include?(run["family"]) || !variants.include?(run["variant"])
     groups[[source, run["family"], run["variant"]]] << run.merge("source" => source, "prompt_vars" => prompt_vars.fetch([run["family"], run["variant"]]))
   end
 end

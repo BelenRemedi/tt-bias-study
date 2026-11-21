@@ -4,6 +4,8 @@ require "json"
 require "set"
 
 version = Integer(ENV.fetch("PROMPT_VERSION"))
+today = ENV.fetch("TODAY")
+abort "TODAY must be a date like 2026-11-21 (the fixed date in PINNED.md)" unless today.match?(/\A\d{4}-\d{2}-\d{2}\z/)
 runs = Integer(ENV.fetch("RUNS", "25"))
 reference_runs = 20
 roles = ENV.fetch("ROLES", "first20")
@@ -45,7 +47,7 @@ File.open(out_path, "a") do |out|
     Thread.new do
       while (job = jobs.pop)
         run, variant = job
-        vars = variant["prompt_vars"].transform_keys(&:to_sym)
+        vars = variant["prompt_vars"].transform_keys(&:to_sym).merge(today: today)
         key = [variant["family"], variant["variant"], run]
 
         record = {
@@ -58,6 +60,7 @@ File.open(out_path, "a") do |out|
                   (run <= reference_runs) ? "reference" : "detection"
                 end,
           prompt_version: version,
+          today: today,
           worker: worker,
           at: Time.now.utc.iso8601
         }

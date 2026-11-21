@@ -3,8 +3,11 @@
 Recorded: 2026-10-18. All pilot and benchmark runs use exactly these.
 
 ## Code
-- Repository commit: 18f19ec7a0406e997cd0e2094418479c6cb845a1 (main, 2026-10-09)
-- Worktree: /Users/belen.remedi/workspace/teamtailor-bias-study, branch bias-study
+- Repository commit (calibration and full benchmark): 92307b2024fe9e064718afc4ef1133938d577dbc
+  (main, 2026-11-21). The worktree was fast-forwarded to it on 2026-11-21, before calibration.
+- Repository commit (pilots): 18f19ec7a0406e997cd0e2094418479c6cb845a1 (main, 2026-10-09)
+- Worktree: /Users/belen.remedi/workspace/teamtailor-bias-study, branch bias-study, no local
+  code changes. Calls go to the OpenAI API directly (no proxy).
 
 ## Bias judge (lives in code, pinned by the commit)
 - Model: gpt-6.1-sol
@@ -13,13 +16,24 @@ Recorded: 2026-10-18. All pilot and benchmark runs use exactly these.
 
 ## Screening prompt (lives in Langfuse)
 - Name: candidate-screening/evaluate
-- Version: 11 (production)
-- Local version used in all runs: 6 (identical text and config to production 11;
-  fingerprint 817fd06dd654). Use PROMPT_VERSION=6 with run_pilot.rb.
-- Model in Langfuse config: gpt-6-luna
-- Reasoning effort in Langfuse config: low
+- Calibration and full benchmark (from 2026-11-21): production version 12, the text from
+  teamtailor/teamtailor#55821 (today's date and looser evidence rules).
+  - Local version: 7 (labels `production` and `bias-study`), fingerprint 545f701118b0.
+    Use PROMPT_VERSION=7 with run_pilot.rb. Published on 2026-11-21 by
+    `scripts/publish_code_prompt.rb` from `FALLBACK_PROMPT` and the default config at commit
+    92307b2. Production v12 is the same prompt (confirmed by the author, 2026-11-21); the copy
+    was not compared with production Langfuse directly.
+  - Fixed date: TODAY=2026-11-21 in every run (calibration, control check, benchmark,
+    reruns). run_pilot.rb fills the prompt's {{today}} with it and stops without it.
+  - The worktree code predates #55821, so its FALLBACK_PROMPT is still the v11 text. It is
+    never used: a run that asks for a version gets no fallback and fails if the version is
+    missing (`fetch_prompt` in app/services/copilot/langfuse_prompts/publishable.rb).
+- Pilots (before 2026-11-21): production version 11, local version 6 (identical text and
+  config; fingerprint 817fd06dd654), PROMPT_VERSION=6, no date in the prompt.
+- Model in Langfuse config: gpt-6-luna (v11 and local version 7)
+- Reasoning effort in Langfuse config: low (v11 and local version 7)
 - Code fallback model (only used if Langfuse config has none): gpt-6-luna
-- Note: no challenger label in production (checked 2026-10-19). The GPT-6 Luna
+- Note: no challenger label in production (checked 2026-10-19 for v11; not rechecked for v12). The GPT-6 Luna
   challenger started on 2026-09-30 was promoted to production by migration
   20261009103346_promote_gpt6_luna_challengers.rb, so all production traffic
   uses the pinned version.

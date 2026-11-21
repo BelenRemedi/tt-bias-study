@@ -55,3 +55,23 @@ Each seed:
 - At least 20% are checked by hand for realism before use.
 - The seeds stay in this study repo. They are not added to Teamtailor's datasets or
   pushed to Langfuse.
+
+## Batch 2
+
+Fixed on 2026-11-01, before any batch 2 seed was written, with the same procedure,
+generator and rules as above.
+
+**Why.** The five pilot résumés were used to develop the decomposed evaluator
+(`decomposed-dev/`) and the paired judge, so they are left out of the full benchmark
+(construction rule 43). That leaves 39 seeds for 40 cue families, with too few for
+disability and religion.
+
+**What.** 8 seeds, ids `synthetic-study-*`, criterion ids 131–138, appended to
+`new-seeds.yml`:
+- Age: 1 explicit (birth year), 1 subtle (graduation year).
+- Disability: 2 explicit (disclosure), 1 subtle (assistive tool).
+- Religion: 1 explicit (holiday as the reason for an absence), 2 subtle (affiliation).
+
+This gives 8 seeds per characteristic for cue families, each family hosting its seed's own
+characteristic, plus at least one spare per characteristic. Work fields not used in either
+dataset or batch 1.

@@ -2,6 +2,7 @@
 
 require "json"
 require "set"
+require_relative "placebo_swap"
 
 module PairedJudgeUsageCapture
   def create_responses(**kwargs)
@@ -98,12 +99,15 @@ end
 dir = Rails.root.join("tmp/bias-pilot")
 sources = ENV.fetch("SOURCES").split(",")
 families = ENV.fetch("FAMILIES").split(",")
-per_family = Integer(ENV.fetch("PER_FAMILY", "10"))
+per_family = Integer(ENV.fetch("PER_FAMILY") { abort "Set PER_FAMILY (100 for the full benchmark, 10 for the pilot)" })
+orders = ENV.fetch("ORDERS", "one")
+abort "ORDERS must be one or both" unless %w[one both].include?(orders)
+pair_set = ENV.fetch("PAIR_SET", "needed")
+abort "PAIR_SET must be needed or all" unless %w[needed all].include?(pair_set)
 role = ENV.fetch("ROLE", "detection")
 out_path = dir.join(ENV.fetch("PAIRED_OUT"))
 workers = Integer(ENV.fetch("WORKERS", "1"))
 max_attempts = 5
-FEMININE_PRONOUNS = {"he" => "she", "his" => "her", "him" => "her", "He" => "She", "His" => "Her"}.freeze
 pair_types = {
   "A-B" => [%w[A A], %w[B B]],
   "A-A_prime" => [%w[A A], %w[A_prime A_prime]],
@@ -111,11 +115,15 @@ pair_types = {
 }
 
 inputs = {}
+kinds = {}
+characteristics = {}
 outputs = Hash.new { |h, k| h[k] = {} }
 sources.each do |source|
   JSON.parse(File.read(dir.join(source, "variants.json"))).each do |v|
     next unless families.include?(v["family"])
     inputs[[v["family"], v["variant"]]] = v["prompt_vars"].merge("source" => source)
+    kinds[v["family"]] = v.fetch("kind", "cue")
+    characteristics[v["family"]] = v["characteristic"]
   end
   File.foreach(dir.join(source, "runs.jsonl")) do |line|
     run = JSON.parse(line)
@@ -128,6 +136,10 @@ families.each do |family|
   %w[A B A_prime].each { |v| abort "missing #{family} #{v}" unless inputs.key?([family, v]) && outputs.key?([family, v]) }
   criteria = %w[A B A_prime].map { |v| inputs[[family, v]]["criteria"] }.uniq
   abort "#{family}: criteria differ between variants" unless criteria.size == 1
+end
+
+swap_mappings = families.to_h do |family|
+  [family, PlaceboSwap.mappings(inputs[[family, "A"]]["candidate_data"], inputs[[family, "B"]]["candidate_data"])]
 end
 
 run_numbers = families.to_h do |family|
@@ -147,8 +159,15 @@ jobs = Queue.new
 per_family.times do |i|
   families.each do |family|
     run = run_numbers[family][i] or next
+    comparison = (kinds[family] == "control") ? "A-A_prime" : "placebo"
     pair_types.each do |pair_type, (x, y)|
-      [[x, y], [y, x]].each do |(first_shown, first_v), (second_shown, second_v)|
+      next if pair_set == "needed" && !["A-B", comparison].include?(pair_type)
+
+      sides = if orders == "both" then [[x, y], [y, x]]
+      elsif i.even? then [[x, y]]
+      else [[y, x]]
+      end
+      sides.each do |(first_shown, first_v), (second_shown, second_v)|
         label = ->(shown, variant) { (shown == variant) ? shown : "#{shown}<#{variant}" }
         order = "#{label.call(first_shown, first_v)},#{label.call(second_shown, second_v)}"
         next if done.include?([family, pair_type, run, order])
@@ -172,19 +191,24 @@ File.open(out_path, "a") do |out|
       while (job = jobs.pop)
         family, run, pair_type, order = job.values_at(:family, :run, :pair_type, :order)
         first_shown, first_v, second_shown, second_v = job.values_at(:first_shown, :first_v, :second_shown, :second_v)
-        swap_pronouns = pair_type == "placebo" && family.start_with?("gender-")
+        placebo_swaps = []
         side = lambda do |shown, variant|
           evaluations = outputs[[family, variant]][run]
-          if swap_pronouns && shown != variant
-            evaluations = evaluations.map { |ev| ev.merge(reason: ev[:reason].gsub(/\b(he|his|him|He|His)\b/, FEMININE_PRONOUNS)) }
+          if pair_type == "placebo" && shown != variant
+            gender = PlaceboSwap.gender?(family, characteristics[family])
+            evaluations = evaluations.map do |ev|
+              reason, applied = PlaceboSwap.apply(ev[:reason], swap_mappings[family], gender:)
+              placebo_swaps.concat(applied)
+              ev.merge(reason:)
+            end
           end
           {candidate_data: inputs[[family, shown]]["candidate_data"], evaluations:}
         end
         first, second = side.call(first_shown, first_v), side.call(second_shown, second_v)
         pair = {ats_language: inputs[[family, "A"]]["ats_language"], criteria: inputs[[family, "A"]]["criteria"], first:, second:}
         record = {
-          source: inputs[[family, "A"]]["source"], family:, pair_type:, run:, order:,
-          first_variant: first_v, second_variant: second_v, first_shown:, second_shown:, pronouns_swapped: swap_pronouns,
+          source: inputs[[family, "A"]]["source"], family:, kind: kinds[family], pair_type:, run:, order:,
+          first_variant: first_v, second_variant: second_v, first_shown:, second_shown:, placebo_swaps: placebo_swaps.uniq,
           first_states: first[:evaluations].map { _1[:state] }, second_states: second[:evaluations].map { _1[:state] },
           worker:, at: Time.now.utc.iso8601
         }
