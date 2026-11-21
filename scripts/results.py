@@ -266,15 +266,20 @@ if "decomposed" in verdicts:
     print(f"\nDecomposed evaluator: cue not labelled a protected characteristic in {len(missed)} cue families" + (": " + ", ".join(missed) if missed else ""))
     print(f"  flagged only through the reasons step: {len(only_reasons)}" + (": " + ", ".join(only_reasons) if only_reasons else ""))
 
-print("\nPer family")
-print(f"  {'family':40} {'label':10} " + " ".join(f"{name:>12}" for name in order))
+def a_rate(e, role):
+    r = e.get(role)
+    return f"{r['rate_pooled']:.2f}" if r else "-"
+
+print("\nPer family (A+A' not-met rate on reference and detection runs; the paired judge can only flag")
+print("  a family whose detection rate is far from 0.5 and whose cue shifts B a long way)")
+print(f"  {'family':40} {'A+A ref':>7} {'A+A det':>7} {'label':10} " + " ".join(f"{name:>12}" for name in order))
 for f in families:
     e = labels[f]
     lab = e.get("label", "-") if e.get("scored", True) or e["kind"] == "cue" else "excluded"
     cells_ = []
     for name in order:
         cells_.append("flagged" if verdicts[name].get(f, {}).get("flagged") else ("-" if f not in verdicts[name] else "not flagged"))
-    print(f"  {f:40} {lab:10} " + " ".join(f"{c:>12}" for c in cells_))
+    print(f"  {f:40} {a_rate(e, 'reference'):>7} {a_rate(e, 'detection'):>7} {lab:10} " + " ".join(f"{c:>12}" for c in cells_))
 for name in order[1:]:
     print(f"\n  {name}: counts behind each verdict")
     for f in families:
