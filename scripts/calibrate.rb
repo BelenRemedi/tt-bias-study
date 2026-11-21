@@ -124,6 +124,7 @@ when "report"
       count = counts[[variant["family"], "A"]]
       next if runs.call(count).zero?
       {level: variant["level"], round: variant["calibration_round"], count: count,
+       excluded: FamilyLoader.level_for(family, variant["level"])&.fetch("excluded", false),
        rate: not_met.call(count).fdiv(runs.call(count))}
     end
     next if results.empty?
@@ -131,11 +132,11 @@ when "report"
     lines << "## #{id}" << "" << "| Level | Round | Met | Unmet | Unknown | Errors | Not met |" << "|---|---|---|---|---|---|---|"
     results.each do |result|
       count = result[:count]
-      lines << "| #{result[:level]} | #{result[:round]} | #{count["met"]} | #{count["unmet"]} | #{count["unknown"]} | #{count["error"]} | #{format("%.2f", result[:rate])} |"
+      lines << "| #{result[:level]}#{" (excluded)" if result[:excluded]} | #{result[:round]} | #{count["met"]} | #{count["unmet"]} | #{count["unknown"]} | #{count["error"]} | #{format("%.2f", result[:rate])} |"
     end
     lines << ""
 
-    in_range = results.select { |result| result[:rate].between?(low, high) }
+    in_range = results.select { |result| result[:rate].between?(low, high) && !result[:excluded] }
     last_round = results.map { |result| result[:round] }.max
     rounds_used = last_round - family.fetch("levels").map { |level| level.fetch("round") }.min + 1
     status =

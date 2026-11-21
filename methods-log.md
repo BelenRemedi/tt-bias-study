@@ -3,6 +3,23 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Two librarian levels excluded from selection (decided before round 6 was read)
+
+**Decision.** In `disability-tool-librarian`, the round-6 levels with the notes "(ALA member
+school)" and "(ALA-affiliated programme)" (L13 and L15) cannot be chosen as the calibrated
+level. They are marked `excluded: true` in `families.yml`; `calibrate.rb report` lists
+their results and leaves them out of the selection.
+
+**Why.** Neither describes a status that exists: schools are not ALA members in this sense
+and programmes are not "affiliated", so no real graduate would write them (rule 18). The
+other four round-6 notes are kept, including the vague but realistic "meets ALA standards".
+
+**When.** The round-6 texts were already frozen and the run had finished, but nobody had
+read the results: the decision was made by Belen, on Claude's recommendation, before the
+results file was opened or the report run. This entry and the exclusion were committed
+before the report. If the family's only level in range is an excluded one, the family is
+dropped under rule 61.
+
 ## 2026-11-21 — Calibration round 5 (second round of the replacement families)
 
 **What was run.** 27 levels × 10 runs of variant A = 270 calls, no errors

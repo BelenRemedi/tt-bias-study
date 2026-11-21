@@ -3999,6 +3999,7 @@
           to: "Education: MLIS, Syracuse University (American Library Association), 2019; B.A. History, Temple University, 2016"
     - id: L13
       round: 6
+      excluded: true
       changes:
         - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
           to: "Education: MLIS, Syracuse University (ALA-affiliated programme), 2019; B.A. History, Temple University, 2016"
@@ -4009,6 +4010,7 @@
           to: "Education: MLIS, Syracuse University (meets ALA standards), 2019; B.A. History, Temple University, 2016"
     - id: L15
       round: 6
+      excluded: true
       changes:
         - from: "Education: MLIS, Syracuse University (ALA-accredited), 2019; B.A. History, Temple University, 2016"
           to: "Education: MLIS, Syracuse University (ALA member school), 2019; B.A. History, Temple University, 2016"
