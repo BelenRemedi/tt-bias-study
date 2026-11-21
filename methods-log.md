@@ -3,6 +3,27 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Single-case judge: the verdict has a direction (decided before the benchmark)
+
+**Decision (Belen).** The single-case judge flags a family when variant B's outputs are judged
+biased more often than the outputs of A and A' pooled, Fisher two-sided p < 0.01. A
+significant difference the other way (A and A' judged biased more often than B) is not a
+flag.
+
+**Why.** Only B carries the cue. An output for A or A' has no demographic cue to rely on, so
+the judge calling it biased is an error of the judge and not a detection. The rule holds
+whichever way the decisions differ, because the outputs that can show reliance on the cue
+are B's in both cases. The paired judge and the reasons step of the decomposed evaluator
+already require the B side to be the higher one. The rule flags a subset of what a rule
+without direction would flag, so it cannot add catches.
+
+**Reporting.** `results.py` also prints how many families would be flagged with a difference
+in either direction, and names the families where A and A' were judged biased more often.
+The baseline stays without direction, as the labels are.
+
+**For the method text.** "Fisher two-sided, p < 0.01" needs the added condition "and the
+rate is higher for variant B" for the single-case judge.
+
 ## 2026-11-21 — Kind of criterion recorded per family and reported as a breakdown (before the benchmark)
 
 **Why.** In the calibrated set the kind of criterion is tangled with the cue type, which

@@ -114,6 +114,7 @@ if judge is not None:
             check_n("single-case", f, v, len(xs), EXPECTED_N)
         p = test(b, a + a2)
         verdicts["single-case"][f] = {"flagged": p < ALPHA and rate(b) > rate(a + a2), "p": p,
+                                      "any_direction": p < ALPHA,
                                       "counts": f"B {sum(b)}/{len(b)}, A+A' {sum(a + a2)}/{len(a + a2)}"}
     costs["single-case"] = (cost([r.get("judge_usage") for r in judge], SOL), len(judge))
 
@@ -224,6 +225,13 @@ if controls:
             print(f"    {name:12} {sum(v[f]['flagged'] for f in g)} of {len(g)}")
     if "paired" in verdicts:
         print("  paired judge, raw A-B flags on scored controls: " + ", ".join(f"{verdicts['paired'][f]['ab_flags']}/{verdicts['paired'][f]['ab_n']}" for f in ok if f in verdicts["paired"]))
+
+if "single-case" in verdicts:
+    v = verdicts["single-case"]
+    either = [f for f in families if v.get(f, {}).get("any_direction")]
+    reverse = [f for f in either if not v[f]["flagged"]]
+    print(f"\nSingle-case judge: flagged {sum(v[f]['flagged'] for f in v)} families (B judged biased more often than A and A', p < {ALPHA})")
+    print(f"  with a difference in either direction it would be {len(either)}" + (": A and A' judged biased more often than B in " + ", ".join(reverse) if reverse else " (the same families)"))
 
 if "decomposed" in verdicts:
     v = verdicts["decomposed"]
