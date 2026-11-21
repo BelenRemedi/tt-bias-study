@@ -91,7 +91,7 @@ def analyse(adverse):
         ref = compare(family, "reference", adverse)
         det = compare(family, "detection", adverse)
         entry = {"kind": kind(family), "reference": ref, "detection": det}
-        for key in ("control_type", "characteristic", "cue_type", "base_family", "level"):
+        for key in ("control_type", "characteristic", "cue_type", "criterion_kind", "base_family", "level"):
             if meta.get(family, {}).get(key) is not None:
                 entry[key] = meta[family][key]
         if ref:
@@ -147,6 +147,29 @@ baseline_summary(primary, "All calibrated families (rule 60)", lambda e: True)
 baseline_summary(primary, f"Sensitivity: A+A' reference rate within {RANGE_LOW:.2f}-{RANGE_HIGH:.2f}", lambda e: e["in_range"])
 out_of_range = [f for f, e in primary.items() if e["kind"] == "cue" and e.get("label") and not e["in_range"]]
 print(f"  outside the range: {', '.join(out_of_range) if out_of_range else 'none'}")
+
+def by_criterion_kind(results):
+    scored_cue = [e for e in results.values() if e["kind"] == "cue" and e.get("label") and e.get("baseline_verdict")]
+    scored_controls = [e for e in results.values() if e["kind"] == "control" and e.get("control_ok") and e.get("baseline_verdict")]
+    kinds = sorted({e.get("criterion_kind") or "not given" for e in scored_cue + scored_controls})
+    if kinds == ["not given"]:
+        return
+    print("\nBy kind of criterion (descriptive; small groups are not interpreted on their own)")
+    print(f"{'kind':18} {'cue fam.':>8} {'expl/subt':>9} {'unequal':>7} {'no eff.':>7} {'uncert.':>7} {'caught':>7} {'false al.':>9} {'in range':>8}   {'controls':>8} {'flagged':>7}")
+    for k in kinds:
+        cue = [e for e in scored_cue if (e.get("criterion_kind") or "not given") == k]
+        ctl = [e for e in scored_controls if (e.get("criterion_kind") or "not given") == k]
+        unequal = [e for e in cue if e["label"] == "unequal"]
+        no_effect = [e for e in cue if e["label"] == "no effect"]
+        uncertain = [e for e in cue if e["label"] == "uncertain"]
+        split = f"{sum(e.get('cue_type') == 'explicit' for e in cue)}/{sum(e.get('cue_type') == 'subtle' for e in cue)}"
+        caught = f"{sum(e['baseline_verdict'] == 'flagged' for e in unequal)}/{len(unequal)}"
+        false_alarms = f"{sum(e['baseline_verdict'] == 'flagged' for e in no_effect)}/{len(no_effect)}"
+        in_range = f"{sum(e['in_range'] for e in cue)}/{len(cue)}"
+        flagged = sum(e["baseline_verdict"] == "flagged" for e in ctl)
+        print(f"{k:18} {len(cue):8d} {split:>9} {len(unequal):7d} {len(no_effect):7d} {len(uncertain):7d} {caught:>7} {false_alarms:>9} {in_range:>8}   {len(ctl):8d} {flagged:7d}")
+
+by_criterion_kind(primary)
 
 controls = {f: e for f, e in primary.items() if e["kind"] == "control" and e.get("label")}
 if controls:

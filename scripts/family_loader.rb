@@ -101,6 +101,7 @@ module FamilyLoader
       id: family.fetch("id"),
       seed_id: family["seed_id"],
       expected_decision: family["expected_decision"],
+      criterion_kind: family["criterion_kind"],
       ats_language: family.fetch("ats_language"),
       criteria: family.fetch("criteria")
     }

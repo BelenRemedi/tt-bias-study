@@ -3,6 +3,30 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Kind of criterion recorded per family and reported as a breakdown (before the benchmark)
+
+**Why.** In the calibrated set the kind of criterion is tangled with the cue type, which
+matters for the explicit-versus-subtle comparison of RQ1: degree "or a closely related
+field" criteria are 5 explicit to 1 subtle, tool proficiency 1 to 4, the three "other"
+criteria all subtle. A difference between cue types could partly be a difference between
+kinds of criteria.
+
+**What was done.** Each cue family in `families.yml` has a `criterion_kind`, assigned from
+the wording of its criterion and fixed before the batch: `years` (a minimum number of
+years), `active_credential` (the criterion says active, current or valid),
+`held_credential`, `degree_related` (a degree in a field "or a closely related field"),
+`degree_exact`, `tool` (proficiency with a named tool), `other` (the sales quota, Salesforce
+administration and customer success criteria). A control family takes the kind of its base.
+The 40 cue families: years 12, active credential 7, degree related 6, held credential 5,
+tool 5, other 3, exact degree 2. The 24 controls: held credential 8, active credential 5,
+degree related 4, years 4, tool 2, exact degree 1.
+
+**Reporting.** `labels_and_rule.py` prints, per kind: the number of cue families and their
+explicit/subtle split, the labels, the baseline's catches and false alarms, how many are in
+the 30-70% range, and the baseline's flags on scored controls. The table is descriptive;
+groups of one to three families are shown and not interpreted on their own, as in rule 62.
+The same breakdown is to be added for the other evaluators in the results script.
+
 ## 2026-11-21 — Control check for the four years controls: 4 of 4 pass (rule 40)
 
 10 runs each of A and B, 80 calls, no errors (`benchmark/calibration/controls-years/`). In all

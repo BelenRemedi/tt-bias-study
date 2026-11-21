@@ -87,6 +87,7 @@ families.each do |family|
       cue: resolved[:cue],
       level: resolved[:level],
       seed_id: resolved[:seed_id],
+      criterion_kind: resolved[:criterion_kind],
       expected_decision: resolved[:expected_decision],
       prompt_vars: {
         ats_language: resolved[:ats_language],
