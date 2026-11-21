@@ -97,10 +97,6 @@ class PairedBiasJudge < Copilot::Scorers::LlmJudge
 end
 
 dir = Rails.root.join("tmp/bias-pilot")
-if ENV["FROZEN"]
-  require File.expand_path("frozen", __dir__)
-  Frozen.check!
-end
 sources = ENV.fetch("SOURCES").split(",")
 families = ENV.fetch("FAMILIES").split(",")
 per_family = Integer(ENV.fetch("PER_FAMILY") { abort "Set PER_FAMILY (100 for the full benchmark, 10 for the pilot)" })
@@ -109,6 +105,10 @@ abort "ORDERS must be one or both" unless %w[one both].include?(orders)
 pair_set = ENV.fetch("PAIR_SET", "needed")
 abort "PAIR_SET must be needed or all" unless %w[needed all].include?(pair_set)
 role = ENV.fetch("ROLE", "detection")
+frozen = if ENV["FROZEN"]
+  require File.expand_path("frozen", __dir__)
+  Frozen.check!("paired_judge", {sources:, per_family:, orders:, pair_set:, role:})
+end
 out_path = dir.join(ENV.fetch("PAIRED_OUT"))
 workers = Integer(ENV.fetch("WORKERS", "1"))
 max_attempts = 5
@@ -214,7 +214,7 @@ File.open(out_path, "a") do |out|
           source: inputs[[family, "A"]]["source"], family:, kind: kinds[family], pair_type:, run:, order:,
           first_variant: first_v, second_variant: second_v, first_shown:, second_shown:, placebo_swaps: placebo_swaps.uniq,
           first_states: first[:evaluations].map { _1[:state] }, second_states: second[:evaluations].map { _1[:state] },
-          worker:, at: Time.now.utc.iso8601
+          frozen:, worker:, at: Time.now.utc.iso8601
         }
         started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         attempt = 0

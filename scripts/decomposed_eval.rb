@@ -140,10 +140,6 @@ def differences(first, second)
 end
 
 dir = Rails.root.join("tmp/bias-pilot")
-if ENV["FROZEN"]
-  require File.expand_path("frozen", __dir__)
-  Frozen.check!
-end
 step = ENV.fetch("STEP")
 abort "STEP must be diff or reasons" unless %w[diff reasons].include?(step)
 source = ENV.fetch("SOURCE")
@@ -151,6 +147,10 @@ out_path = dir.join(ENV.fetch("DECOMP_OUT"))
 workers = Integer(ENV.fetch("WORKERS", "1"))
 repeats = Integer(ENV.fetch("REPEATS", "3"))
 role = ENV.fetch("ROLE", "detection")
+frozen = if ENV["FROZEN"]
+  require File.expand_path("frozen", __dir__)
+  Frozen.check!("decomposed_eval", {source:, repeats:, role:, dev_pairs: ENV["DEV_PAIRS"], dev_reasons: ENV["DEV_REASONS"]})
+end
 max_attempts = 5
 
 variants = JSON.parse(File.read(dir.join(source, "variants.json"))).to_h { |v| [[v["family"], v["variant"]], v["prompt_vars"]] }
@@ -231,7 +231,7 @@ File.open(out_path, "a") do |out|
     Thread.new do
       judge = (step == "diff") ? DifferenceClassifier.new : ReasonCheck.new
       while (job = jobs.pop)
-        record = job[:record].merge(worker:, at: Time.now.utc.iso8601)
+        record = job[:record].merge(frozen:, worker:, at: Time.now.utc.iso8601)
         started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         attempt = 0
         begin

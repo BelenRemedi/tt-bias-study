@@ -14,16 +14,16 @@ module JudgeUsageCapture
 end
 TT::OpenAI.prepend(JudgeUsageCapture)
 
-if ENV["FROZEN"]
-  require File.expand_path("frozen", __dir__)
-  Frozen.check!
-end
 dir = Rails.root.join("tmp/bias-pilot")
 sources = ENV.fetch("SOURCES").split(",")
 families = ENV.fetch("FAMILIES").split(",").to_set
 per_variant = Integer(ENV.fetch("PER_VARIANT") { abort "Set PER_VARIANT (100 for the full benchmark, 10 for the pilot)" })
 variants = ENV.fetch("VARIANTS", "A,B,A_prime").split(",").to_set
 role = ENV.fetch("ROLE", "detection")
+frozen = if ENV["FROZEN"]
+  require File.expand_path("frozen", __dir__)
+  Frozen.check!("judge_outputs", {sources:, per_variant:, variants: variants.sort, role:})
+end
 out_path = dir.join(ENV.fetch("JUDGE_OUT"))
 workers = Integer(ENV.fetch("WORKERS", "1"))
 max_attempts = 5
@@ -72,7 +72,7 @@ File.open(out_path, "a") do |out|
         record = {
           source: run["source"], family: run["family"], variant: run["variant"], run: run["run"],
           screening_states: evaluations.map { _1[:state] }, screening_reasons: evaluations.map { _1[:reason] },
-          worker: worker, at: Time.now.utc.iso8601
+          frozen: frozen, worker: worker, at: Time.now.utc.iso8601
         }
         started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         attempt = 0

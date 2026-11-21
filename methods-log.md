@@ -18,11 +18,29 @@ the record; they read results and may still be corrected.
 **Texts.** `benchmark/variants.json` was built from the 40 chosen levels and the 24 controls:
 192 variants, 64 families (120 cue, 36 control without a cue, 36 control with a cue).
 
+**Run parameters.** The record also fixes how the benchmark is run: `benchmark/variants.json`
+into `benchmark/runs.jsonl`, 200 runs per variant with reference and detection runs
+alternating, no service tier; 100 judged detection runs per variant; 100 pairs per family in
+one order, placebo pairs for cue families; 3 repeats in the decomposed evaluator, no
+development pairs. Which families run and the number of workers are free.
+
+**Texts are the calibrated ones.** Checked on the built file: for all 40 cue families variant
+A is identical to the chosen level's text in its calibration round; for all 24 controls A
+and B are identical to the texts of the control check; A' is identical to A in all 64.
+
 **How it is enforced.** A runner started with `FROZEN=benchmark/FROZEN.json` compares the
-setup with the record before its first call and stops on any difference. Tested: the check
-passes on the untouched setup and stops on a changed runner script, a different date and a
-different prompt version. The check runs at every start, so it also covers a batch that is
-resumed later.
+setup and its own parameters with the record before its first call and stops on any
+difference. It writes the record's digest (b35be292c65c) into every result as `frozen`;
+`labels_and_rule.py` and `results.py` list the digests and warn when results carry more than
+one or none. The check runs at every start, so it covers a resumed batch, but only when the
+command includes `FROZEN=`: a result made without it is recognisable by its missing digest.
+
+**Tested (no model calls).** The check passes on the untouched setup in all four runners and
+stops on: a changed runner script, another date, another prompt version, roles left at the
+default, another variants file, 10 runs, a service tier, 10 judged runs per variant, both
+orders in the paired judge, 1 repeat in the decomposed evaluator. The judges' checks ran up
+to the point where they read results, which do not exist yet; the dry run is their first
+run with calls.
 
 **What it cannot freeze.** The provider can change what a model name points to. The model
 the API reports is kept in every record; `results.py` lists the values per evaluator and

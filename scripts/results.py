@@ -31,11 +31,13 @@ LUNA = (0.10, 0.01, 0.50)
 SOL = (2.0, 0.1, 10.0)
 root = Path(__file__).resolve().parent.parent
 warnings = []
+frozen = {}
 
 def read(env):
     if not os.environ.get(env):
         return None
     rows = [json.loads(line) for line in (root / os.environ[env]).read_text(encoding="utf-8").splitlines()]
+    frozen[env] = Counter(r.get("frozen") for r in rows)
     bad = sum(1 for r in rows if r.get("error"))
     if bad:
         warnings.append(f"{env}: {bad} records with errors left out")
@@ -308,6 +310,13 @@ for name in order[1:]:
     c, n = costs[name]
     fams = len(verdicts[name]) or 1
     print(f"  {name}: {n} calls, ${c:.2f}, ${c / fams:.4f} per family ({n / fams:.0f} calls per family)")
+
+if frozen:
+    print("\nFrozen record the results were made under (benchmark/FROZEN.json)")
+    for env, c in frozen.items():
+        print(f"  {env}: " + ", ".join(f"{d or 'none'} ({n})" for d, n in c.most_common()))
+    if len({d for c in frozen.values() for d in c}) > 1:
+        warnings.append("results come from more than one frozen record, or some have none")
 
 if models:
     print("\nModel reported by the API (more than one per line means the model changed during the batch)")

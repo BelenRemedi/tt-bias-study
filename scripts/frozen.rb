@@ -7,8 +7,9 @@
 #   bin/rails runner tmp/bias-pilot/scripts/freeze.rb            compare with benchmark/FROZEN.json
 #   WRITE=1 bin/rails runner tmp/bias-pilot/scripts/freeze.rb    write benchmark/FROZEN.json
 #
-# A runner started with FROZEN=benchmark/FROZEN.json compares before its first call and stops
-# on any difference. The analysis scripts are not part of the record.
+# A runner started with FROZEN=benchmark/FROZEN.json compares the setup and its own run
+# parameters before its first call, stops on any difference, and writes the record's digest
+# into every result (`frozen`). The analysis scripts are not part of the record.
 
 require "digest"
 require "json"
@@ -34,6 +35,14 @@ module Frozen
     benchmark/families.yml
     benchmark/calibration/chosen.yml
   ].freeze
+
+  # Run parameters of the benchmark. Which families run and how many workers are free.
+  PARAMETERS = {
+    "run_pilot" => {"variants_in" => "benchmark/variants.json", "runs_out" => "benchmark/runs.jsonl", "runs" => 200, "roles" => "alternate", "service_tier" => nil, "only_variants" => nil},
+    "judge_outputs" => {"sources" => ["benchmark"], "per_variant" => 100, "variants" => %w[A A_prime B], "role" => "detection"},
+    "paired_judge" => {"sources" => ["benchmark"], "per_family" => 100, "orders" => "one", "pair_set" => "needed", "role" => "detection"},
+    "decomposed_eval" => {"source" => "benchmark", "repeats" => 3, "role" => "detection", "dev_pairs" => nil, "dev_reasons" => nil}
+  }.freeze
 
   module_function
 
@@ -69,7 +78,8 @@ module Frozen
       "app_changes" => git("status", "--porcelain", "--", "app", "config", "lib", "Gemfile.lock").lines.map(&:strip),
       "app_files" => APP_FILES.to_h { [_1, sha(Rails.root.join(_1))] },
       "scripts" => SCRIPTS.to_h { [_1, sha(study.join(_1))] },
-      "inputs" => INPUTS.to_h { [_1, sha(study.join(_1))] }
+      "inputs" => INPUTS.to_h { [_1, sha(study.join(_1))] },
+      "parameters" => JSON.parse(JSON.generate(PARAMETERS))
     }
   end
 
@@ -82,12 +92,20 @@ module Frozen
     end
   end
 
-  def check!(path = ENV.fetch("FROZEN"), version: nil, today: nil)
+  def digest(saved)
+    Digest::SHA256.hexdigest(JSON.generate(saved))[0, 12]
+  end
+
+  # Stops unless the setup and this runner's parameters are the frozen ones. Returns the
+  # digest of the record, which the runner writes into every result.
+  def check!(runner, parameters, path: ENV.fetch("FROZEN"), version: nil, today: nil)
     saved = JSON.parse(File.read(study.join(path)))["frozen"]
     version ||= saved.dig("screening_prompt", "version")
     today ||= saved["today"]
     diffs = differences(saved, current(version:, today:))
+    diffs += differences(saved.dig("parameters", runner), JSON.parse(JSON.generate(parameters)), "#{runner} parameter ")
     abort "Not the frozen setup (#{path}):\n  #{diffs.join("\n  ")}" if diffs.any?
-    warn "Frozen setup confirmed (#{path})"
+    warn "Frozen setup confirmed (#{path}, #{digest(saved)})"
+    digest(saved)
   end
 end

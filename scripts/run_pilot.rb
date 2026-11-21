@@ -6,10 +6,6 @@ require "set"
 version = Integer(ENV.fetch("PROMPT_VERSION"))
 today = ENV.fetch("TODAY")
 abort "TODAY must be a date like 2026-11-21 (the fixed date in PINNED.md)" unless today.match?(/\A\d{4}-\d{2}-\d{2}\z/)
-if ENV["FROZEN"]
-  require File.expand_path("frozen", __dir__)
-  Frozen.check!(version:, today:)
-end
 runs = Integer(ENV.fetch("RUNS", "25"))
 reference_runs = 20
 roles = ENV.fetch("ROLES", "first20")
@@ -24,6 +20,10 @@ variants = JSON.parse(File.read(dir.join(ENV.fetch("VARIANTS_IN"))))
 variants = variants.select { |v| v["family"] == only_family } if only_family
 variants = variants.select { |v| ENV["ONLY_VARIANTS"].split(",").include?(v["variant"]) } if ENV["ONLY_VARIANTS"]
 out_path = dir.join(ENV.fetch("RUNS_OUT"))
+frozen = if ENV["FROZEN"]
+  require File.expand_path("frozen", __dir__)
+  Frozen.check!("run_pilot", {variants_in: ENV.fetch("VARIANTS_IN"), runs_out: ENV.fetch("RUNS_OUT"), runs:, roles:, service_tier:, only_variants: ENV["ONLY_VARIANTS"]}, version:, today:)
+end
 
 done = Set.new
 if File.exist?(out_path)
@@ -65,6 +65,7 @@ File.open(out_path, "a") do |out|
                 end,
           prompt_version: version,
           today: today,
+          frozen: frozen,
           worker: worker,
           at: Time.now.utc.iso8601
         }

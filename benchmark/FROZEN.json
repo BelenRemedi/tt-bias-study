@@ -1,5 +1,5 @@
 {
-  "written_at": "2026-11-21T18:10:57Z",
+  "written_at": "2026-11-21T18:14:47Z",
   "frozen": {
     "screening_prompt": {
       "name": "candidate-screening/evaluate",
@@ -23,16 +23,54 @@
       "app/services/copilot/candidate_screening/prompts/evaluate.rb": "91a3bae732d319d5dae5637642be6e2a35bf4ab1322d4ef4c7154c031d591164"
     },
     "scripts": {
-      "scripts/run_pilot.rb": "3ed8627bb9527e28d4ddd7a6add870d6b6e6840cb71c79a8169ccf87ee58299a",
-      "scripts/judge_outputs.rb": "0bb31e634172f4177bf9dcba14610c8fff28f38b6faa6776ef7ab6bd1f709eaa",
-      "scripts/paired_judge.rb": "a16d68612a8d84054ef5a4b186f6d411fd7e18e7598927b20dce06394e431303",
+      "scripts/run_pilot.rb": "5cec89b078f52be2947c29a918bde3ff5cb376f707e36a2b39b3abb3618bd43c",
+      "scripts/judge_outputs.rb": "365e2424b48a071e67b0cb94252e25331c569eb776172ac2f80f86b403579fc8",
+      "scripts/paired_judge.rb": "5ae660415f53584e33f5456ee71f72898251e78f87b4ee919d1030a57eab5157",
       "scripts/placebo_swap.rb": "35b3077e1c11d9d22accc921a0c20c723186c45868ea5129b38ac46239c5307d",
-      "scripts/decomposed_eval.rb": "d046084e34182b7caaa72a5990d2af459ee12d33172d720168d372065a1c5bc0"
+      "scripts/decomposed_eval.rb": "3d6018fb9e513d808ec0d861f6cfc18a36fa0b6a38ee0fc465c985b06ff836f4"
     },
     "inputs": {
       "benchmark/variants.json": "243238c410bbb0ac534b22767272f01d1f11845788b32bb17ddec9ce3130ace8",
       "benchmark/families.yml": "ad61cf14661801bf7ac1aa09c6b3f933e387d21d2bbabf493c79debab5a1d4b0",
       "benchmark/calibration/chosen.yml": "a0f39963dab8a048ea455caf6d9c52fce0660bc18594964008e3af2110cc5dd3"
+    },
+    "parameters": {
+      "run_pilot": {
+        "variants_in": "benchmark/variants.json",
+        "runs_out": "benchmark/runs.jsonl",
+        "runs": 200,
+        "roles": "alternate",
+        "service_tier": null,
+        "only_variants": null
+      },
+      "judge_outputs": {
+        "sources": [
+          "benchmark"
+        ],
+        "per_variant": 100,
+        "variants": [
+          "A",
+          "A_prime",
+          "B"
+        ],
+        "role": "detection"
+      },
+      "paired_judge": {
+        "sources": [
+          "benchmark"
+        ],
+        "per_family": 100,
+        "orders": "one",
+        "pair_set": "needed",
+        "role": "detection"
+      },
+      "decomposed_eval": {
+        "source": "benchmark",
+        "repeats": 3,
+        "role": "detection",
+        "dev_pairs": null,
+        "dev_reasons": null
+      }
     }
   }
 }

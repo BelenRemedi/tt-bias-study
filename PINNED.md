@@ -15,8 +15,11 @@ Recorded: 2026-10-18. All pilot and benchmark runs use exactly these.
   application commit (with no changes under app, config, lib or Gemfile.lock), and SHA-256
   hashes of the judge source files, the runner scripts and the frozen texts
   (`benchmark/variants.json`: 192 variants, 64 families).
+- Digest of the record: b35be292c65c. It also fixes the run parameters (200 runs per variant,
+  alternating roles, 100 judged runs per variant, 100 pairs per family, 3 repeats).
 - Every benchmark command is started with `FROZEN=benchmark/FROZEN.json`. The runner compares
-  the setup with the record before its first call and stops on any difference.
+  the setup and its parameters with the record before its first call, stops on any
+  difference, and writes the digest into every result.
 - Model and effort per evaluator, all through `Copilot::Scorers::LlmJudge` at the pinned commit:
   - Single-case judge (`Copilot::CandidateScreening::Scorers::Bias`): gpt-6.1-sol, high.
   - Paired judge (`scripts/paired_judge.rb`): gpt-6.1-sol, high (the class defaults).

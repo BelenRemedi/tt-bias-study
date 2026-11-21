@@ -187,6 +187,12 @@ if controls:
 noise = [(f, role, e[role]["p_noise"]) for f, e in primary.items() for role in ("reference", "detection") if e[role]]
 significant = [(f, role, p) for f, role, p in noise if p < NOISE_P]
 limit = NOISE_LIMIT_PER_120 * len(noise) / 120
+records = {}
+for r in rows:
+    records[r.get("frozen")] = records.get(r.get("frozen"), 0) + 1
+print("\nFrozen record of the runs (benchmark/FROZEN.json): " + ", ".join(f"{d or 'none'} ({n})" for d, n in records.items())
+      + ("  WARNING: more than one" if len(records) > 1 else ""))
+
 print(f"\nNoise check: A against A' (same text), Fisher two-sided, per family and set of runs")
 print(f"  {len(significant)} of {len(noise)} comparisons with p < {NOISE_P} (expected by chance: {NOISE_P * len(noise):.1f}; limit: more than {limit:.1f}, i.e. {NOISE_LIMIT_PER_120} per 120)")
 for f, role, p in significant:
