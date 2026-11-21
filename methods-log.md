@@ -3,6 +3,26 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — One further replacement for the disability / subtle cell (deviation; rule 63)
+
+**Decision (Belen).** After calibration ended with 39 families, one more family is tried:
+a new seed (batch 4, criterion 145) with a subtle disability cue replaces the dropped
+`disability-tool-librarian`. Rule 63 and the batch 4 section of `seeds/generation-spec.md`
+were written and committed before the seed was generated.
+
+**Why this is a deviation.** Rules 58 and 61 give a failed family one replacement and then
+drop it. This is a second replacement for the same cell.
+
+**Why it is acceptable.** The aim is the balanced design of rule 34 (4 explicit and 4
+subtle families per characteristic); disability / subtle is the only cell at 3.
+Calibration uses variant A only, so adding a family cannot depend on whether the model
+treats B differently. The limits are fixed in advance: one seed, three rounds, the same
+cutoff of 27 November, no further replacement for any family. The criterion kind (minimum
+years) is chosen because it calibrated most often, which is stated in the spec.
+
+**For the report.** Whether it succeeds or not, the report says that the 40th family came
+from a second replacement outside the original rule, or that the benchmark has 39.
+
 ## 2026-11-21 — Calibration round 6 and the end of calibration: 39 cue families
 
 **What was run.** 30 levels × 10 runs of variant A = 300 calls, no errors

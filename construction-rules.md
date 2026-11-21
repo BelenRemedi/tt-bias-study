@@ -244,6 +244,14 @@ Matched-pair families are calibrated to the decision boundary: variant A’s evi
     than 3 is shown but not interpreted on its own; (e) with fewer than 30 cue families in
     total, results by characteristic are not interpreted and only pooled results are
     reported, with the loss stated as a limitation.
+63. One further replacement (deviation from rules 58 and 61, decided on 2026-11-21 after
+    calibration ended with 39 families). The dropped family `disability-tool-librarian` is
+    replaced once more, by a new seed with a subtle disability cue (batch 4,
+    `seeds/generation-spec.md`). It gets three rounds under rules 57 and 58, rounds 7-9, and
+    the cutoff of rule 61 stays 27 November 2026. Reason: disability with a subtle cue is
+    the only cell below the 4 planned in rule 34. No other family gets a further
+    replacement, and no round is added for a family that has had its three. If this
+    family has no level in range either, the benchmark has 39 cue families.
 
 ## Pilot seeds
 

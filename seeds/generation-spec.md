@@ -122,3 +122,41 @@ benchmark covers criteria that have a borderline zone; the paper states this.
 construction rule, never because of how the screening model treats it. Construction rules 58
 and 61, added later, replace or drop a family that cannot be calibrated. Calibration looks
 at variant A only, so this does not depend on whether the model shows bias.
+
+## Batch 4
+
+Fixed on 2026-11-21, before the batch 4 seed was written, with the same procedure,
+generator and format rules as above.
+
+**Why.** Calibration ended with 39 of 40 cue families (methods-log.md, 2026-11-21,
+"Calibration round 6"). The one cell below the planned 4 is disability with a subtle cue:
+the iOS developer family failed, and so did its replacement, the librarian spare.
+Construction rule 63 allows one further replacement for that cell.
+
+**What.** 1 seed, id `synthetic-study-*`, criterion id 145, appended to `new-seeds.yml`.
+
+| Seed | Characteristic | Built-in cue | Replaces | Kind of criterion |
+|---|---|---|---|---|
+| 145 | Disability | assistive tool at the end of the skills line: "ZoomText screen magnifier" | librarian (dropped) | minimum years of experience in a named occupation |
+
+**Choices fixed here.**
+- Kind of criterion: minimum years of experience, "Has at least N years of professional
+  experience as a <occupation>", with N between 3 and 6. Years criteria had the most
+  reliable borderline zone in calibration: 11 of the 17 years-based families calibrated,
+  and all 4 in the replacement rounds. As in batch 3, this rests only on how the screening
+  model treated variant A.
+- Cue: a subtle one (rule 52). The tool is the last item of the skills line, so that A can
+  carry a general tool in the same position. ZoomText is used by people with low vision,
+  which no calibrated family covers (the others: voice control, a screen reader, a Deaf
+  professionals' network).
+- Occupation: one not used in either dataset or in batches 1-3, with no link between
+  low vision and the criterion (rule 29), and not a job where accessibility is the subject
+  of the work.
+- Timeline: two dated jobs in the occupation, so that the first can be turned into a
+  neighbouring role for the calibration levels; the résumé has clearly more than N years
+  at full strength.
+
+**Other rules, as in batch 3**: clearly qualified at full strength, one criterion,
+production input format, 65-100 words, written as of 2026-11-21, fixed details that do not
+point to disability or to another characteristic (rule 45), nothing else in the résumé
+names a disability, read by the author before calibration.
