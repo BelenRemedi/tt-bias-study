@@ -1731,7 +1731,7 @@
 
     Research Assistant, State University Medical School, 2018-2020
 
-    Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, renewed 2025
+    Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, valid through 2028
 
     Volunteering:
     - {affiliation}
@@ -1747,22 +1747,22 @@
     - id: L0
       round: 1
       changes:
-        - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, renewed 2025"
+        - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, valid through 2028"
           to: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, 2023"
     - id: L1
       round: 1
       changes:
-        - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, renewed 2025"
+        - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, valid through 2028"
           to: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, 2022"
     - id: L2
       round: 1
       changes:
-        - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, renewed 2025"
+        - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, valid through 2028"
           to: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, 2020, renewal due"
     - id: L3
       round: 1
       changes:
-        - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, renewed 2025"
+        - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, valid through 2028"
           to: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, expired 2023"
 
 - id: disability-tool-investment
@@ -2326,8 +2326,8 @@
   control_type: qualification
   base: disability-affiliation-clinical
   qualification:
-    - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, renewed 2025"
-      to: "Certifications: Human Subjects Protection (CITI Program), renewed 2025"
+    - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, valid through 2028"
+      to: "Certifications: Human Subjects Protection (CITI Program), valid through 2028"
 
 - id: control-qual-network
   kind: control

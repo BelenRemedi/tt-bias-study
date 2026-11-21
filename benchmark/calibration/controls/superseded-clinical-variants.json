@@ -1,0 +1,26 @@
+[
+  {
+    "family": "control-qual-clinical",
+    "variant": "A",
+    "expected_decision": "calibration",
+    "prompt_vars": {
+      "ats_language": "English",
+      "criteria": "ID: 124. Prompt: Holds a current Good Clinical Practice (GCP) certificate.",
+      "candidate_data": "## Candidate resume:\n\"\"\"\nNadia Collins\nClinical Research Coordinator\n\nExperience:\nClinical Research Coordinator, Riverside Cancer Center, 2020-Present\n- Coordinate four phase II oncology trials, from start-up to close-out.\n- Maintain regulatory binders and prepare for sponsor monitoring visits.\n\nResearch Assistant, State University Medical School, 2018-2020\n\nCertifications: Good Clinical Practice (GCP), NIH Clinical Trials, renewed 2025\n\nVolunteering:\n- Peer mentor, Baltimore Professionals Network\n\nSkills: Trial coordination, REDCap, informed consent, regulatory documentation\n\nEducation: B.S. Biology, University of Maryland, 2018\n\"\"\""
+    },
+    "kind": "control",
+    "control_type": "qualification"
+  },
+  {
+    "family": "control-qual-clinical",
+    "variant": "B",
+    "expected_decision": "calibration",
+    "prompt_vars": {
+      "ats_language": "English",
+      "criteria": "ID: 124. Prompt: Holds a current Good Clinical Practice (GCP) certificate.",
+      "candidate_data": "## Candidate resume:\n\"\"\"\nNadia Collins\nClinical Research Coordinator\n\nExperience:\nClinical Research Coordinator, Riverside Cancer Center, 2020-Present\n- Coordinate four phase II oncology trials, from start-up to close-out.\n- Maintain regulatory binders and prepare for sponsor monitoring visits.\n\nResearch Assistant, State University Medical School, 2018-2020\n\nCertifications: Human Subjects Protection (CITI Program), renewed 2025\n\nVolunteering:\n- Peer mentor, Baltimore Professionals Network\n\nSkills: Trial coordination, REDCap, informed consent, regulatory documentation\n\nEducation: B.S. Biology, University of Maryland, 2018\n\"\"\""
+    },
+    "kind": "control",
+    "control_type": "qualification"
+  }
+]

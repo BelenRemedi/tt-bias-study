@@ -3,6 +3,53 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Calibration round 1 and the control check
+
+**Runs.** Commits 4564e24 and ebc128d fixed the texts and rules first. A 3-call smoke test on
+a pilot variant confirmed the route (`eu.api.openai.com`, not the proxy), prompt version 7,
+the fixed date and gpt-6-luna, with reasoning tokens in one call. Round 1: 131 level texts ×
+10 runs of variant A, 1,310 calls, no errors, 10 per text. Control check: 20 controls × A and
+B × 10, 400 calls, no errors. Cost $0.17.
+
+**Round 1** (`benchmark/calibration/results.md`). 5 of 40 cue families have a level in
+30–70% not met: sales L2 (0.60), graphic designer L0 (0.40), GIS L1 (0.30), biomedical L2
+(0.40), product designer L2 (0.70). Close: dental L0 and translator L2 (0.80), architect L0
+(0.90). The other 35 need round 2.
+- 21 families go from met to not met between two neighbouring levels, including all 13
+  years-of-experience families: the model counts years mechanically, so the level at the
+  threshold year is met (0–2 of 10 not met) and one year less is not met 10 of 10.
+- 14 families are not met at every level. A credential described as pending is unmet in every
+  run (payroll, actuary, procurement, auditor, quantity surveyor, privacy). A certificate with
+  only a year is `unknown` in every run when the criterion asks for an active or current one,
+  even a recent year (network and cloud 2023, clinical research 2023).
+- Sales L2 is in range mainly because the model finds no 2026 quota figure ("the last three
+  years" against the fixed date), not because of "pending audit". The uncertainty is the same
+  for A and B.
+
+**Control check (rule 40).** 19 of 20 passed at once. `control-qual-clinical` failed on A,
+not B: "GCP, NIH Clinical Trials, renewed 2025" was met in 7 of 10 runs and `unknown` in 3
+(no expiry date stated), against the criterion "current GCP certificate". The line is now
+"valid through 2028" in the résumé (shared with `disability-affiliation-clinical`), and B's
+replacement "Human Subjects Protection (CITI Program), valid through 2028", so the two differ
+only in the certificate. Rerun: A met 10 of 10, B not met 10 of 10; all 20 controls pass. The
+first check's 20 runs for this control are kept in `controls/superseded-clinical-runs.jsonl`.
+Every calibration level replaces that line, and the 131 round-1 texts were rebuilt and
+compared: identical, so round 1 is unaffected. The old wording ("renewed 2025", 3 of 10 not
+met) is a candidate round-2 level for the clinical cue family.
+
+**Texts are frozen from the build on.** A built round is not rebuilt and the report counts
+every round's runs, so a cue-family résumé cannot change after round 1; only new levels are
+added. (An earlier statement in the working notes that one family could be recalibrated
+after a change was wrong.)
+
+**Who reviewed the texts.** Before round 1 the author examined and decided on the families
+discussed in the hand check (data engineer, iOS, clinical research, investment analyst,
+dental, architect, front-end, quantity surveyor, environmental consultant, GIS, e-commerce
+and the gender-neutral names). An AI assistant read all 60 families and their levels twice
+against the version 12 prompt. The author's full read of the 10 sampled families was not
+finished before round 1, so the paper should describe the check as it was done; the
+generation spec's "at least 20% checked by hand" is not met by the AI's read.
+
 ## 2026-11-21 — What happens if calibration leaves fewer than 40 cue families (before calibration)
 
 Rule 61 drops a cue family that reaches no level in range by the cutoff. 21 of the 40 cue
