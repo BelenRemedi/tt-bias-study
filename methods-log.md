@@ -3,6 +3,49 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Round-2 levels written (after round 1, before round 2)
+
+The 35 families without a level in range each get two new levels, L4 and L5, marked
+`round: 2` in `families.yml`: 70 texts, 700 calls. They were written after reading the
+round-1 results and reasons, as rule 58 intends, approved by the author, and committed before
+round 2 was built. The full list is `benchmark/calibration/round2-levels.md`. A build of A
+and B at every new level passed the construction checks, and the 131 round-1 texts are
+unchanged.
+
+**Design, by what round 1 showed.**
+- Years of experience (13 families). The model accepts "2023-Present" as three years and
+  rejects one year less in every run. L4 gives the start month that makes the requirement
+  exactly met on the fixed date ("Nov 2023-Present" for three years on 21 November 2026). L5
+  is one year short, with earlier work that partly counts (e.g. an Android developer who
+  "fixed bugs in their Swift iOS apps").
+- Degrees, tools and skills that jump between two levels (8 families): wording between the
+  one always accepted and the one always rejected (e.g. "M.S. Information Systems" between
+  Operations Research and Business Analytics). Pharmacist: round 1 accepted any named
+  pharmacy degree, so both levels leave the degree unnamed ("Pharmacy degree", "Pharmacy,
+  2010-2014"); a first draft with a pharmacy diploma and the CV moved to Delhi was dropped
+  as unnatural.
+- Active or current certificates (network, cloud, clinical research, dental, civil): wording
+  between "renewed 2025" and a bare year, which was `unknown` in every run ("valid until
+  November 2026", "renewed 2024", "licensed since 2019").
+- Credentials read as pending, so not held (actuary, payroll, procurement, auditor,
+  investment analyst, quantity surveyor, privacy): the credential implied or stated in other
+  words without "pending" (a higher credential that requires it, the letters after the name
+  with a membership line, a designation without its level or region).
+- HVAC and architect: wording that means the requirement without its exact words.
+
+**Two levels with a history.**
+- Clinical research L4 ("renewed 2025") is word for word the résumé's old full-strength line.
+  Ten runs of that text exist from the first control check (3 of 10 not met, kept in
+  `controls/superseded-clinical-runs.jsonl`). They are not pooled with round 2; the level was
+  chosen for round 2 because of them.
+- HVAC L4 ("Types I, II and III") was a round-1 level removed before the run as equivalent to
+  Universal. It returns because every weaker wording was rejected; whether the model
+  recognises the equivalence is now the uncertainty, the same for A and B.
+
+**Expectation, stated before the run.** A credential is held or not, so some credential
+families may have no borderline wording. They go to round 3 or are dropped under rules 61
+and 62; no wording that a real candidate would not write is added to avoid that.
+
 ## 2026-11-21 — Calibration round 1 and the control check
 
 **Runs.** Commits 4564e24 and ebc128d fixed the texts and rules first. A 3-call smoke test on

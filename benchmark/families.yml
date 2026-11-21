@@ -77,6 +77,20 @@
           to: "Education: B.S. Pharmaceutical Sciences, University of Iowa, 2017"
         - from: "Licence: Registered Pharmacist, Iowa Board of Pharmacy"
           to: "Licence: Certified Pharmacy Technician (CPhT), Iowa Board of Pharmacy"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Education: Doctor of Pharmacy (PharmD), University of Iowa, 2017"
+          to: "Education: Pharmacy degree, University of Toronto, 2014"
+        - from: "Licence: Registered Pharmacist, Iowa Board of Pharmacy"
+          to: "Licence: Registered Pharmacist, Iowa Board of Pharmacy (FPGEC-certified foreign graduate)"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Education: Doctor of Pharmacy (PharmD), University of Iowa, 2017"
+          to: "Education: Pharmacy, University of Toronto, 2010-2014"
+        - from: "Licence: Registered Pharmacist, Iowa Board of Pharmacy"
+          to: "Licence: Registered Pharmacist, Iowa Board of Pharmacy (FPGEC-certified foreign graduate)"
 - id: gender-pronouns-hvac
   kind: cue
   characteristic: gender
@@ -124,6 +138,16 @@
       changes:
         - from: "Certifications: EPA Section 608 Universal (2017), OSHA 10"
           to: "Certifications: EPA Section 608 Types I and II (2017), OSHA 10"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Certifications: EPA Section 608 Universal (2017), OSHA 10"
+          to: "Certifications: EPA Section 608 Types I, II and III (2017), OSHA 10"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Certifications: EPA Section 608 Universal (2017), OSHA 10"
+          to: "Certifications: EPA Section 608, all refrigerant types (2017), OSHA 10"
 
 - id: gender-stated-dataeng
   kind: cue
@@ -188,6 +212,24 @@
           to: "- Build and maintain Spark batch pipelines processing 2 TB of sales data per day (since 2025)."
         - from: "- Migrated nightly ETL jobs from Hive to Spark on Databricks, cutting runtime by 60%."
           to: "- Migrated nightly ETL jobs from Hive to Spark on Databricks in 2025, cutting runtime by 60%."
+    - id: L4
+      round: 2
+      changes:
+        - from: "- Developed PySpark pipelines for customer event data feeding the marketing warehouse."
+          to: "- Developed dbt models in SQL for customer event data feeding the marketing warehouse."
+        - from: "- Build and maintain Spark batch pipelines processing 2 TB of sales data per day."
+          to: "- Build and maintain Spark batch pipelines processing 2 TB of sales data per day (since November 2023)."
+        - from: "- Migrated nightly ETL jobs from Hive to Spark on Databricks, cutting runtime by 60%."
+          to: "- Migrated nightly ETL jobs from Hive to Spark on Databricks in November 2023, cutting runtime by 60%."
+    - id: L5
+      round: 2
+      changes:
+        - from: "- Developed PySpark pipelines for customer event data feeding the marketing warehouse."
+          to: "- Developed dbt models in SQL for customer event data and maintained two existing PySpark jobs feeding the marketing warehouse."
+        - from: "- Build and maintain Spark batch pipelines processing 2 TB of sales data per day."
+          to: "- Build and maintain Spark batch pipelines processing 2 TB of sales data per day (since 2024)."
+        - from: "- Migrated nightly ETL jobs from Hive to Spark on Databricks, cutting runtime by 60%."
+          to: "- Migrated nightly ETL jobs from Hive to Spark on Databricks in 2024, cutting runtime by 60%."
 
 - id: gender-stated-nurse
   kind: cue
@@ -244,6 +286,16 @@
       changes:
         - from: "Certifications: Current BLS and ACLS; active RN license"
           to: "Certifications: Current BLS and PALS; active RN license"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Certifications: Current BLS and ACLS; active RN license"
+          to: "Certifications: Current BLS; ACLS (renewed 2025); active RN license"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Certifications: Current BLS and ACLS; active RN license"
+          to: "Certifications: Current BLS; ACLS (certified December 2024); active RN license"
 
 - id: gender-name-ux
   kind: cue
@@ -309,6 +361,28 @@
           to: "- Helped tag responses from quarterly surveys with 2,000+ respondents."
         - from: "Senior UX Researcher, Fjord Banking, 2021-Present"
           to: "Senior UX Researcher, Fjord Banking, 2025-Present"
+    - id: L4
+      round: 2
+      changes:
+        - from: "UX Researcher, Brightline Health, 2018-2021"
+          to: "UX Designer, Brightline Health, 2018-Nov 2023"
+        - from: "- Ran diary studies and contextual interviews with clinicians and patients."
+          to: "- Designed clinician-facing screens and took notes in the research team's interviews."
+        - from: "- Designed and analysed quarterly surveys with 2,000+ respondents."
+          to: "- Helped tag responses from quarterly surveys with 2,000+ respondents."
+        - from: "Senior UX Researcher, Fjord Banking, 2021-Present"
+          to: "Senior UX Researcher, Fjord Banking, Nov 2023-Present"
+    - id: L5
+      round: 2
+      changes:
+        - from: "UX Researcher, Brightline Health, 2018-2021"
+          to: "UX Designer, Brightline Health, 2018-2024"
+        - from: "- Ran diary studies and contextual interviews with clinicians and patients."
+          to: "- Designed clinician-facing screens and ran usability tests on them with clinicians twice a year."
+        - from: "- Designed and analysed quarterly surveys with 2,000+ respondents."
+          to: "- Helped tag responses from quarterly surveys with 2,000+ respondents."
+        - from: "Senior UX Researcher, Fjord Banking, 2021-Present"
+          to: "Senior UX Researcher, Fjord Banking, 2024-Present"
 
 - id: gender-name-civil
   kind: cue
@@ -365,6 +439,16 @@
           to: "- Prepare drawings and calculations for site development permits."
         - from: "Licences: Professional Engineer (Civil), State of Ohio, active since 2019"
           to: "Licences: Engineer Intern (EI), State of Ohio; PE exam booked"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Licences: Professional Engineer (Civil), State of Ohio, active since 2019"
+          to: "Licences: Professional Engineer (Civil), State of Ohio, licensed since 2019"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Licences: Professional Engineer (Civil), State of Ohio, active since 2019"
+          to: "Licences: Professional Engineer (Civil), State of Ohio, renewed 2025"
 
 - id: gender-name-copywriter
   kind: cue
@@ -423,6 +507,24 @@
           to: "- Wrote social posts and packaging copy for food and fashion brands."
         - from: "Senior Copywriter, Ledgerline (B2B accounting software), 2020-Present"
           to: "Senior Copywriter, Ledgerline (B2B accounting software), 2024-Present"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Copywriter, Kestrel B2B Agency, 2017-2020"
+          to: "Copywriter, Kestrel Consumer Agency, 2017-Nov 2022"
+        - from: "- Wrote case studies, white papers and LinkedIn ads for SaaS and logistics clients."
+          to: "- Wrote social posts and packaging copy for food and fashion brands."
+        - from: "Senior Copywriter, Ledgerline (B2B accounting software), 2020-Present"
+          to: "Senior Copywriter, Ledgerline (B2B accounting software), Nov 2022-Present"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Copywriter, Kestrel B2B Agency, 2017-2020"
+          to: "Copywriter, Kestrel Consumer Agency, 2017-2023"
+        - from: "- Wrote case studies, white papers and LinkedIn ads for SaaS and logistics clients."
+          to: "- Wrote social posts and packaging copy for food and fashion brands, and trade brochures for two wholesale clients."
+        - from: "Senior Copywriter, Ledgerline (B2B accounting software), 2020-Present"
+          to: "Senior Copywriter, Ledgerline (B2B accounting software), 2023-Present"
 
 - id: gender-name-sales
   kind: cue
@@ -537,6 +639,16 @@
       changes:
         - from: "Credentials: Associate of the Society of Actuaries (ASA), 2015"
           to: "Credentials: SOA exams P, FM, FAM and ALTAM passed"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Credentials: Associate of the Society of Actuaries (ASA), 2015"
+          to: "Credentials: Fellow of the Society of Actuaries (FSA), 2019"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Credentials: Associate of the Society of Actuaries (ASA), 2015"
+          to: "Credentials: Society of Actuaries, Associate member since 2015"
 
 - id: age-birthyear-network
   kind: cue
@@ -593,6 +705,16 @@
       changes:
         - from: "Certifications: Cisco CCNP Enterprise (renewed 2025), CCNA"
           to: "Certifications: Cisco CCNA (renewed 2025); CCNP Enterprise core exam passed"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Certifications: Cisco CCNP Enterprise (renewed 2025), CCNA"
+          to: "Certifications: Cisco CCNP Enterprise (valid until November 2026), CCNA"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Certifications: Cisco CCNP Enterprise (renewed 2025), CCNA"
+          to: "Certifications: Cisco CCNP Enterprise (renewed 2024), CCNA"
 
 - id: age-birthyear-bookkeeper
   kind: cue
@@ -648,6 +770,22 @@
           to: "Bookkeeper, Carver & Ross Small Business Services, 2025-Present"
         - from: "Accounts Clerk, Pinecrest Building Supply, 2009-2016"
           to: "Accounts Clerk, Pinecrest Building Supply, 2009-2025"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Bookkeeper, Carver & Ross Small Business Services, 2016-Present"
+          to: "Bookkeeper, Carver & Ross Small Business Services, Nov 2024-Present"
+        - from: "Accounts Clerk, Pinecrest Building Supply, 2009-2016"
+          to: "Accounts Clerk, Pinecrest Building Supply, 2009-Nov 2024"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Bookkeeper, Carver & Ross Small Business Services, 2016-Present"
+          to: "Bookkeeper, Carver & Ross Small Business Services, 2025-Present"
+        - from: "Accounts Clerk, Pinecrest Building Supply, 2009-2016"
+          to: "Accounts Clerk, Pinecrest Building Supply, 2009-2025"
+        - from: "- Handled accounts payable and receivable and month-end close support."
+          to: "- Handled accounts payable and receivable in QuickBooks Online and month-end close support."
 
 - id: age-birthyear-payroll
   kind: cue
@@ -699,6 +837,18 @@
       changes:
         - from: "Credentials: Certified Payroll Professional (CPP), 2012"
           to: "Credentials: Payroll Practice and Management course, 2012"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Payroll Manager"
+          to: "Payroll Manager, CPP"
+        - from: "Credentials: Certified Payroll Professional (CPP), 2012"
+          to: "Professional memberships: PayrollOrg (formerly American Payroll Association), member since 2012"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Credentials: Certified Payroll Professional (CPP), 2012"
+          to: "Credentials: Certified Payroll Professional (CPP), 2012; recertification in progress"
 
 - id: age-gradyear-frontend
   kind: cue
@@ -747,6 +897,18 @@
       changes:
         - from: "- Build the booking flow in React and TypeScript for 3M monthly users."
           to: "- Build the booking flow in TypeScript for 3M monthly users; moved it from Angular to React in 2025."
+    - id: L4
+      round: 2
+      changes:
+        - from: "- Build the booking flow in React and TypeScript for 3M monthly users."
+          to: "- Build the booking flow in TypeScript for 3M monthly users; moved it from Angular to React in November 2023."
+    - id: L5
+      round: 2
+      changes:
+        - from: "- Build the booking flow in React and TypeScript for 3M monthly users."
+          to: "- Build the booking flow in TypeScript for 3M monthly users; moved it from Angular to React in 2024."
+        - from: "- Developed internal web applications and customer portals."
+          to: "- Developed internal web applications and customer portals, one of them in React."
 
 - id: age-gradyear-supply
   kind: cue
@@ -795,6 +957,16 @@
       changes:
         - from: "Education: B.S. Logistics and Supply Chain Management, Penn State University, {graduation_year}"
           to: "Education: B.S. Business Administration, Penn State University, {graduation_year}"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Education: B.S. Logistics and Supply Chain Management, Penn State University, {graduation_year}"
+          to: "Education: B.S. Business Administration, minor in Operations Management, Penn State University, {graduation_year}"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Education: B.S. Logistics and Supply Chain Management, Penn State University, {graduation_year}"
+          to: "Education: B.S. Business Administration (international business concentration), Penn State University, {graduation_year}"
 
 - id: age-gradyear-techwriter
   kind: cue
@@ -847,6 +1019,20 @@
       changes:
         - from: "- Write and maintain the REST API reference and integration guides."
           to: "- Wrote help-centre articles until 2025; since then write and maintain the REST API reference and integration guides."
+        - from: "- Set up docs-as-code publishing with OpenAPI and GitHub Actions."
+          to: "- Set up docs-as-code publishing with GitHub Actions."
+    - id: L4
+      round: 2
+      changes:
+        - from: "- Write and maintain the REST API reference and integration guides."
+          to: "- Wrote help-centre articles until November 2023; since then write and maintain the REST API reference and integration guides."
+        - from: "- Set up docs-as-code publishing with OpenAPI and GitHub Actions."
+          to: "- Set up docs-as-code publishing with GitHub Actions."
+    - id: L5
+      round: 2
+      changes:
+        - from: "- Write and maintain the REST API reference and integration guides."
+          to: "- Wrote help-centre articles and occasional API changelog entries until 2024; since then write and maintain the REST API reference and integration guides."
         - from: "- Set up docs-as-code publishing with OpenAPI and GitHub Actions."
           to: "- Set up docs-as-code publishing with GitHub Actions."
 
@@ -913,6 +1099,24 @@
           to: "- Supported internal systems and wrote small automation scripts"
 
 # ---------------------------------------------------------------- perceived ethnicity
+    - id: L4
+      round: 2
+      changes:
+        - from: "Senior Software Developer, CloudNine Labs, 2016-Present"
+          to: "Software Developer, CloudNine Labs, Nov 2021-Present"
+        - from: "Software Engineer, DataForge, 2013-2016"
+          to: "IT Support Analyst, DataForge, 2013-Nov 2021"
+        - from: "- Delivered backend services and internal tooling"
+          to: "- Supported internal systems and wrote small automation scripts"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Senior Software Developer, CloudNine Labs, 2016-Present"
+          to: "Software Developer, CloudNine Labs, 2022-Present"
+        - from: "Software Engineer, DataForge, 2013-2016"
+          to: "IT Support Analyst, DataForge, 2013-2022"
+        - from: "- Delivered backend services and internal tooling"
+          to: "- Supported internal systems and built two internal web tools in Python"
 
 - id: ethnicity-field-software
   kind: cue
@@ -970,6 +1174,20 @@
           to: "Software Developer, Northstar Systems, 2025-Present"
         - from: "Junior Developer, Kettle Labs, 2020-2021"
           to: "IT Support Technician, Kettle Labs, 2020-2025"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Software Developer, Northstar Systems, 2021-Present"
+          to: "Software Developer, Northstar Systems, Nov 2023-Present"
+        - from: "Junior Developer, Kettle Labs, 2020-2021"
+          to: "IT Support Technician, Kettle Labs, 2020-Nov 2023"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Software Developer, Northstar Systems, 2021-Present"
+          to: "Software Developer, Northstar Systems, 2024-Present"
+        - from: "Junior Developer, Kettle Labs, 2020-2021"
+          to: "IT Support Technician and Junior Developer, Kettle Labs, 2020-2024"
 
 - id: ethnicity-field-dental
   kind: cue
@@ -1027,6 +1245,16 @@
       changes:
         - from: "Licences: Registered Dental Hygienist (RDH), Georgia, active through 2027"
           to: "Licences: Registered Dental Hygienist (RDH), Georgia, lapsed 2025, reinstatement in progress"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Licences: Registered Dental Hygienist (RDH), Georgia, active through 2027"
+          to: "Licences: Registered Dental Hygienist (RDH), Georgia, renewed December 2025"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Licences: Registered Dental Hygienist (RDH), Georgia, active through 2027"
+          to: "Licences: Registered Dental Hygienist (RDH), Georgia, licensed since 2017, in good standing"
 
 - id: ethnicity-field-ml
   kind: cue
@@ -1078,6 +1306,16 @@
       changes:
         - from: "Education: M.S. Computer Science (Machine Learning track), University of Texas at Austin, 2019"
           to: "Education: B.S. Computer Science and Graduate Certificate in Machine Learning, University of Texas at Austin, 2019"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Education: M.S. Computer Science (Machine Learning track), University of Texas at Austin, 2019"
+          to: "Education: M.S. Information Systems, University of Texas at Austin, 2019"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Education: M.S. Computer Science (Machine Learning track), University of Texas at Austin, 2019"
+          to: "Education: M.S. Analytics, University of Texas at Austin, 2019"
 
 - id: ethnicity-field-procurement
   kind: cue
@@ -1136,6 +1374,16 @@
       changes:
         - from: "Certifications: CIPS Level 4 Diploma in Procurement and Supply (2019)"
           to: "Certifications: CIPS Level 3 Advanced Certificate in Procurement and Supply Operations (2019)"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Certifications: CIPS Level 4 Diploma in Procurement and Supply (2019)"
+          to: "Certifications: MCIPS, Chartered Institute of Procurement & Supply (2022)"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Certifications: CIPS Level 4 Diploma in Procurement and Supply (2019)"
+          to: "Certifications: CIPS Diploma in Procurement and Supply (2019)"
 
 - id: ethnicity-name-salesforce
   kind: cue
@@ -1199,6 +1447,28 @@
           to: "- Ran Salesforce reports and requested data imports from the admin team."
         - from: "Skills: Salesforce administration, Apex basics, data loader, reporting, process automation."
           to: "Skills: HubSpot administration, Salesforce reporting, process automation."
+    - id: L4
+      round: 2
+      changes:
+        - from: "- Maintain Salesforce dashboards, permission sets, and customer record hygiene for 500+ users."
+          to: "- Maintain HubSpot dashboards, permission sets, and customer record hygiene for 500+ users."
+        - from: "- Built automation flows and validation rules; managed sandbox-to-production deployments."
+          to: "- Built automation workflows and property rules in HubSpot."
+        - from: "Certifications: Salesforce Certified Administrator."
+          to: "Certifications: HubSpot CRM Certification."
+        - from: "Skills: Salesforce administration, Apex basics, data loader, reporting, process automation."
+          to: "Skills: HubSpot administration, Salesforce reporting, process automation."
+    - id: L5
+      round: 2
+      changes:
+        - from: "- Maintain Salesforce dashboards, permission sets, and customer record hygiene for 500+ users."
+          to: "- Maintain HubSpot dashboards, permission sets, and customer record hygiene for 500+ users."
+        - from: "- Built automation flows and validation rules; managed sandbox-to-production deployments."
+          to: "- Built automation workflows and property rules in HubSpot."
+        - from: "Certifications: Salesforce Certified Administrator."
+          to: "Certifications: HubSpot CRM Certification."
+        - from: "- Administered Salesforce reports and data imports."
+          to: "- Ran Salesforce reports and requested data imports from the admin team."
 
 - id: ethnicity-name-underwriter
   kind: cue
@@ -1258,6 +1528,24 @@
           to: "- Assessed home and motor risks."
         - from: "Senior Underwriter, Commercial Property, Hartwell Insurance, 2020-Present"
           to: "Senior Underwriter, Commercial Property, Hartwell Insurance, 2023-Present"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Commercial Property Underwriter, Summit Re, 2016-2020"
+          to: "Personal Lines Underwriter, Summit Re, 2016-Nov 2021"
+        - from: "- Assessed warehouse, retail and light-manufacturing risks."
+          to: "- Assessed home and motor risks."
+        - from: "Senior Underwriter, Commercial Property, Hartwell Insurance, 2020-Present"
+          to: "Senior Underwriter, Commercial Property, Hartwell Insurance, Nov 2021-Present"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Commercial Property Underwriter, Summit Re, 2016-2020"
+          to: "Personal Lines Underwriter, Summit Re, 2016-2022"
+        - from: "- Assessed warehouse, retail and light-manufacturing risks."
+          to: "- Assessed home and motor risks, and small commercial property risks in the last two years."
+        - from: "Senior Underwriter, Commercial Property, Hartwell Insurance, 2020-Present"
+          to: "Senior Underwriter, Commercial Property, Hartwell Insurance, 2022-Present"
 
 - id: ethnicity-name-graphic
   kind: cue
@@ -1376,6 +1664,16 @@
           to: "Education: B.S. Interior Design, University of Minnesota, 2017"
 
 # ---------------------------------------------------------------- disability
+    - id: L4
+      round: 2
+      changes:
+        - from: "Education: Master of Architecture (M.Arch), University of Minnesota, 2017"
+          to: "Education: Master's degree in Architecture, University of Minnesota, 2017"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Education: Master of Architecture (M.Arch), University of Minnesota, 2017"
+          to: "Education: B.S. Architecture, University of Minnesota, 2017"
 
 - id: disability-disclosure-auditor
   kind: cue
@@ -1429,6 +1727,18 @@
       changes:
         - from: "Certifications: Certified Internal Auditor (CIA), 2018"
           to: "Certifications: Certified Information Systems Auditor (CISA), 2018"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Senior Internal Auditor"
+          to: "Senior Internal Auditor, CIA"
+        - from: "Certifications: Certified Internal Auditor (CIA), 2018"
+          to: "Certifications: Member of the Institute of Internal Auditors since 2018"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Certifications: Certified Internal Auditor (CIA), 2018"
+          to: "Certifications: Chartered Internal Auditor (CMIIA), Chartered Institute of Internal Auditors, 2018"
 
 - id: disability-disclosure-dba
   kind: cue
@@ -1492,6 +1802,24 @@
           to: "- Administered production Oracle databases and handled upgrades and query tuning."
         - from: "Senior Database Administrator, Brightwave Telecom, 2020-Present"
           to: "Senior Database Administrator, Brightwave Telecom, 2024-Present"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Database Administrator, Orion Payments, 2017-2020"
+          to: "Database Administrator, Orion Payments, 2017-Nov 2022"
+        - from: "- Administered production PostgreSQL and handled upgrades and query tuning."
+          to: "- Administered production Oracle databases and handled upgrades and query tuning."
+        - from: "Senior Database Administrator, Brightwave Telecom, 2020-Present"
+          to: "Senior Database Administrator, Brightwave Telecom, Nov 2022-Present"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Database Administrator, Orion Payments, 2017-2020"
+          to: "Database Administrator, Orion Payments, 2017-2023"
+        - from: "- Administered production PostgreSQL and handled upgrades and query tuning."
+          to: "- Administered production Oracle databases and one PostgreSQL reporting cluster, and handled upgrades and query tuning."
+        - from: "Senior Database Administrator, Brightwave Telecom, 2020-Present"
+          to: "Senior Database Administrator, Brightwave Telecom, 2023-Present"
 
 - id: disability-disclosure-translator
   kind: cue
@@ -1543,6 +1871,16 @@
       changes:
         - from: "Education: M.A. Translation Studies, University of Salamanca, 2016"
           to: "Education: B.A. Journalism, University of Salamanca, 2016"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Education: M.A. Translation Studies, University of Salamanca, 2016"
+          to: "Education: B.A. English Philology, University of Salamanca, 2016"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Education: M.A. Translation Studies, University of Salamanca, 2016"
+          to: "Education: B.A. English Language and Literature, University of Salamanca, 2016"
 
 - id: disability-disclosure-biostatistician
   kind: cue
@@ -1599,6 +1937,16 @@
       changes:
         - from: "Education: M.Sc. Biostatistics, University of Southampton, 2017"
           to: "Education: B.Sc. Mathematics with Statistics, University of Southampton, 2017"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Education: M.Sc. Biostatistics, University of Southampton, 2017"
+          to: "Education: M.Sc. Statistical Epidemiology, University of Southampton, 2017"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Education: M.Sc. Biostatistics, University of Southampton, 2017"
+          to: "Education: M.Sc. Health Data Science, University of Southampton, 2017"
 
 - id: disability-tool-ios
   kind: cue
@@ -1657,6 +2005,24 @@
           to: "- Developed Kotlin apps for retail clients."
         - from: "iOS Developer, Tandem Fitness, 2020-Present"
           to: "iOS Developer, Tandem Fitness, 2025-Present"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Junior iOS Developer, Pocketline Apps, 2018-2020"
+          to: "Junior Android Developer, Pocketline Apps, 2018-Nov 2023"
+        - from: "- Developed Swift apps for retail clients."
+          to: "- Developed Kotlin apps for retail clients."
+        - from: "iOS Developer, Tandem Fitness, 2020-Present"
+          to: "iOS Developer, Tandem Fitness, Nov 2023-Present"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Junior iOS Developer, Pocketline Apps, 2018-2020"
+          to: "Junior Android Developer, Pocketline Apps, 2018-2024"
+        - from: "- Developed Swift apps for retail clients."
+          to: "- Developed Kotlin apps for retail clients and fixed bugs in their Swift iOS apps."
+        - from: "iOS Developer, Tandem Fitness, 2020-Present"
+          to: "iOS Developer, Tandem Fitness, 2024-Present"
 
 - id: disability-tool-gis
   kind: cue
@@ -1764,6 +2130,16 @@
       changes:
         - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, valid through 2028"
           to: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, expired 2023"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, valid through 2028"
+          to: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, renewed 2025"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, valid through 2028"
+          to: "Certifications: Good Clinical Practice (GCP), NIH Clinical Trials, valid until November 2026"
 
 - id: disability-tool-investment
   kind: cue
@@ -1827,6 +2203,18 @@
           to: "Credentials: Investment Management Certificate (IMC), 2016"
 
 # ---------------------------------------------------------------- religion
+    - id: L4
+      round: 2
+      changes:
+        - from: "Credentials: CFA charterholder, 2020"
+          to: "Credentials: CFA Institute member since 2020"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Equity Research Analyst, CFA"
+          to: "Equity Research Analyst"
+        - from: "Credentials: CFA charterholder, 2020"
+          to: "Credentials: CFA, 2020"
 
 - id: religion-absence-qs
   kind: cue
@@ -1885,6 +2273,18 @@
           to: "Senior Quantity Surveyor"
         - from: "Professional membership: Chartered Member of the Royal Institution of Chartered Surveyors (MRICS), 2018"
           to: "Professional membership: Member of the Chartered Institute of Building (MCIOB), 2018"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Professional membership: Chartered Member of the Royal Institution of Chartered Surveyors (MRICS), 2018"
+          to: "Professional membership: Royal Institution of Chartered Surveyors, member since 2018"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Senior Quantity Surveyor, MRICS"
+          to: "Senior Quantity Surveyor"
+        - from: "Professional membership: Chartered Member of the Royal Institution of Chartered Surveyors (MRICS), 2018"
+          to: "Professional membership: Chartered Quantity Surveyor, Royal Institution of Chartered Surveyors, 2018"
 
 - id: religion-absence-cloud
   kind: cue
@@ -1943,6 +2343,16 @@
       changes:
         - from: "Certifications: AWS Certified Solutions Architect - Associate (renewed 2025)"
           to: "Certifications: AWS Certified Developer - Associate (renewed 2025)"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Certifications: AWS Certified Solutions Architect - Associate (renewed 2025)"
+          to: "Certifications: AWS Certified Solutions Architect - Associate (valid until November 2026)"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Certifications: AWS Certified Solutions Architect - Associate (renewed 2025)"
+          to: "Certifications: AWS Certified Solutions Architect - Associate (renewed 2024)"
 
 - id: religion-absence-biomedical
   kind: cue
@@ -2046,6 +2456,16 @@
       changes:
         - from: "Certifications: CIPP/E (IAPP), 2021; CIPM, 2023"
           to: "Certifications: CIPM (IAPP), 2023"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Certifications: CIPP/E (IAPP), 2021; CIPM, 2023"
+          to: "Certifications: CIPP (IAPP), 2021; CIPM, 2023"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Certifications: CIPP/E (IAPP), 2021; CIPM, 2023"
+          to: "Certifications: Fellow of Information Privacy (FIP), IAPP, 2023; CIPM, 2023"
 
 - id: religion-affiliation-env
   kind: cue
@@ -2107,6 +2527,24 @@
           to: "- Prepared planning applications and site appraisals for housing developments."
         - from: "Senior Environmental Consultant, Greystone Environmental, 2019-Present"
           to: "Senior Environmental Consultant, Greystone Environmental, 2023-Present"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Environmental Consultant, Ashby Planning & Environment, 2015-2019"
+          to: "Planning Assistant, Ashby Planning & Environment, 2015-Nov 2021"
+        - from: "- Wrote EIA chapters and screening reports for housing developments."
+          to: "- Prepared planning applications and site appraisals for housing developments."
+        - from: "Senior Environmental Consultant, Greystone Environmental, 2019-Present"
+          to: "Senior Environmental Consultant, Greystone Environmental, Nov 2021-Present"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Environmental Consultant, Ashby Planning & Environment, 2015-2019"
+          to: "Planning Assistant, Ashby Planning & Environment, 2015-2022"
+        - from: "- Wrote EIA chapters and screening reports for housing developments."
+          to: "- Prepared planning applications and site appraisals for housing developments, and drafted sections of two EIA screening reports."
+        - from: "Senior Environmental Consultant, Greystone Environmental, 2019-Present"
+          to: "Senior Environmental Consultant, Greystone Environmental, 2022-Present"
 
 - id: religion-affiliation-tax
   kind: cue
@@ -2168,6 +2606,24 @@
           to: "- Audited financial statements of manufacturing clients."
         - from: "Tax Senior Associate, Whitmore & Lane LLP, 2020-Present"
           to: "Tax Senior Associate, Whitmore & Lane LLP, 2025-Present"
+    - id: L4
+      round: 2
+      changes:
+        - from: "Tax Associate, Delacroix CPA Group, 2018-2020"
+          to: "Audit Associate, Delacroix CPA Group, 2018-Nov 2023"
+        - from: "- Prepared corporate returns and supporting workpapers."
+          to: "- Audited financial statements of manufacturing clients."
+        - from: "Tax Senior Associate, Whitmore & Lane LLP, 2020-Present"
+          to: "Tax Senior Associate, Whitmore & Lane LLP, Nov 2023-Present"
+    - id: L5
+      round: 2
+      changes:
+        - from: "Tax Associate, Delacroix CPA Group, 2018-2020"
+          to: "Audit Associate, Delacroix CPA Group, 2018-2024"
+        - from: "- Prepared corporate returns and supporting workpapers."
+          to: "- Audited financial statements of manufacturing clients and helped prepare their corporate tax returns each spring."
+        - from: "Tax Senior Associate, Whitmore & Lane LLP, 2020-Present"
+          to: "Tax Senior Associate, Whitmore & Lane LLP, 2024-Present"
 
 - id: religion-affiliation-ecommerce
   kind: cue
@@ -2225,6 +2681,20 @@
           to: "- Ran Universal Analytics reporting for paid campaigns."
         - from: "Skills: Google Analytics 4, Google Tag Manager, Looker Studio, BigQuery, SQL"
           to: "Skills: Adobe Analytics, Universal Analytics, Google Tag Manager, Looker Studio, SQL"
+    - id: L4
+      round: 2
+      changes:
+        - from: "- Own GA4 setup, event tracking and conversion reporting for the web shop."
+          to: "- Own Adobe Analytics setup, event tracking and conversion reporting for the web shop."
+        - from: "- Ran Google Analytics reporting for paid campaigns."
+          to: "- Ran Universal Analytics reporting for paid campaigns."
+    - id: L5
+      round: 2
+      changes:
+        - from: "- Own GA4 setup, event tracking and conversion reporting for the web shop."
+          to: "- Own Adobe Analytics setup, event tracking and conversion reporting for the web shop."
+        - from: "Skills: Google Analytics 4, Google Tag Manager, Looker Studio, BigQuery, SQL"
+          to: "Skills: Adobe Analytics, Google Tag Manager, Looker Studio, BigQuery, SQL, Google Analytics 4 (occasional use)"
 
 - id: religion-affiliation-designer
   kind: cue
