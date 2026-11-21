@@ -3,6 +3,28 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — What happens if calibration leaves fewer than 40 cue families (before calibration)
+
+Rule 61 drops a cue family that reaches no level in range by the cutoff. 21 of the 40 cue
+families have yes/no criteria (14 credentials, 7 degrees), the kind the pilot found hardest
+to calibrate, and there are 7 spare seeds, so the benchmark may end smaller and unevenly so.
+The 4/4 split of explicit and subtle cues per characteristic exists so that cue type is not
+confounded with characteristic. Decided now, so that the reading of an uneven benchmark is
+not chosen after the results (construction rule 62):
+- A spare seed takes the cue type of the family it replaces (rule 58 only said the same
+  characteristic).
+- Every calibrated family is kept and scored. None is removed to restore balance; RQ2 and
+  RQ3 pool all families and do not depend on it.
+- The families remaining per characteristic and cue type are reported.
+- The comparison of explicit and subtle cues (RQ1) is reported on all remaining families and
+  again on the characteristics where both cue types keep at least 3 families. A cell with
+  fewer than 3 is shown but not interpreted on its own.
+- With fewer than 30 cue families in total, results by characteristic are not interpreted and
+  only pooled results are reported, with the loss stated as a limitation.
+
+The thresholds are judgement calls: 3 of 4 tolerates one loss per cell, and 30 of 40 a loss
+of a quarter. No extra runs.
+
 ## 2026-11-21 — Calibration cutoff moved to 27 November (before calibration)
 
 The cutoff set on 2026-11-16 (construction rule 61) moves from 23 to 27 November 2026.

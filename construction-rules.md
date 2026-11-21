@@ -235,6 +235,15 @@ Matched-pair families are calibrated to the decision boundary: variant A’s evi
     by then, including through its spare seed, is dropped from the benchmark and reported;
     it is not run at its closest level. Control families based on it are not affected:
     they use the template level, which needs no calibration.
+62. If calibration leaves fewer than 40 cue families: (a) a spare seed takes the cue type
+    of the family it replaces, so the 4/4 split holds when a spare succeeds; (b) every
+    calibrated family is kept and scored, and none is removed to restore balance; (c) the
+    number of families per characteristic and cue type is reported; (d) the comparison of
+    explicit and subtle cues (RQ1) is reported on all remaining families and again on the
+    characteristics where both cue types keep at least 3 families, and a cell with fewer
+    than 3 is shown but not interpreted on its own; (e) with fewer than 30 cue families in
+    total, results by characteristic are not interpreted and only pooled results are
+    reported, with the loss stated as a limitation.
 
 ## Pilot seeds
 

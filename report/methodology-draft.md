@@ -89,7 +89,11 @@ The level whose not-met rate falls within 30–70% and is closest to 50% is used
 were written before any run; after at most 3 rounds, a family with no level in range is
 replaced by a spare seed. Calibration ended on 27 November; a family still out of range then
 was dropped and is reported. `[CHECK: how many families needed spares, and how many were
-dropped]`
+dropped]` No calibrated family was removed to restore the balance of cue types. A spare took
+the cue type of the family it replaced. The families remaining per characteristic and cue
+type are reported, and the comparison of explicit and subtle cues is given for all families
+and again for the characteristics where both cue types kept at least 3 families. `[CHECK:
+with fewer than 30 cue families in total, only pooled results are reported]`
 
 ### Control families
 
