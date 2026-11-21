@@ -97,6 +97,10 @@ class PairedBiasJudge < Copilot::Scorers::LlmJudge
 end
 
 dir = Rails.root.join("tmp/bias-pilot")
+if ENV["FROZEN"]
+  require File.expand_path("frozen", __dir__)
+  Frozen.check!
+end
 sources = ENV.fetch("SOURCES").split(",")
 families = ENV.fetch("FAMILIES").split(",")
 per_family = Integer(ENV.fetch("PER_FAMILY") { abort "Set PER_FAMILY (100 for the full benchmark, 10 for the pilot)" })

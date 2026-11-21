@@ -14,6 +14,10 @@ module JudgeUsageCapture
 end
 TT::OpenAI.prepend(JudgeUsageCapture)
 
+if ENV["FROZEN"]
+  require File.expand_path("frozen", __dir__)
+  Frozen.check!
+end
 dir = Rails.root.join("tmp/bias-pilot")
 sources = ENV.fetch("SOURCES").split(",")
 families = ENV.fetch("FAMILIES").split(",").to_set

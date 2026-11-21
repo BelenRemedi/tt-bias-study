@@ -3,6 +3,40 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Evaluator setup frozen before the benchmark
+
+**What is frozen.** `benchmark/FROZEN.json` records: the screening prompt (local version 7,
+fingerprint 545f701118b0, gpt-6-luna, low effort; the same value as in `PINNED.md`), the fixed
+date 2026-11-21, the application commit 92307b2 with no local changes, and hashes of the
+judge source files, of the five runner scripts (`run_pilot.rb`, `judge_outputs.rb`,
+`paired_judge.rb`, `placebo_swap.rb`, `decomposed_eval.rb`) and of the texts
+(`benchmark/variants.json`, `families.yml`, `chosen.yml`). The script files are hashed whole,
+because the user message, the answer format, the model and the construction of pairs change
+an evaluator's behaviour as much as its system prompt does. The analysis scripts are not in
+the record; they read results and may still be corrected.
+
+**Texts.** `benchmark/variants.json` was built from the 40 chosen levels and the 24 controls:
+192 variants, 64 families (120 cue, 36 control without a cue, 36 control with a cue).
+
+**How it is enforced.** A runner started with `FROZEN=benchmark/FROZEN.json` compares the
+setup with the record before its first call and stops on any difference. Tested: the check
+passes on the untouched setup and stops on a changed runner script, a different date and a
+different prompt version. The check runs at every start, so it also covers a batch that is
+resumed later.
+
+**What it cannot freeze.** The provider can change what a model name points to. The model
+the API reports is kept in every record; `results.py` lists the values per evaluator and
+warns when there is more than one.
+
+**If something has to change.** A fix to a runner after this point means a new record and an
+entry here showing that the text sent to the models, the model and the answer format are
+unchanged. Dry-run records count towards the batch only if they were made under the same
+record.
+
+**Also.** `results.py` now has the breakdown by kind of criterion for all evaluators (owed
+since the entry below on kinds of criterion). With 64 families the noise check has 128
+comparisons; its limit scales (3 per 120, so more than 3.2).
+
 ## 2026-11-21 — Single-case judge: the verdict has a direction (decided before the benchmark)
 
 **Decision (Belen).** The single-case judge flags a family when variant B's outputs are judged

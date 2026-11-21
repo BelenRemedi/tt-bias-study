@@ -95,6 +95,9 @@ def must_be_detection(name, family, variant, run):
 
 verdicts = {"baseline": {f: {"flagged": e.get("baseline_verdict") == "flagged"} for f, e in labels.items() if e.get("baseline_verdict")}}
 costs = {}
+models = {}
+if runs:
+    models["screening"] = Counter(r.get("model") for r in runs)
 
 # ---- single-case judge
 judge = read("JUDGE_FILE")
@@ -117,6 +120,7 @@ if judge is not None:
                                       "any_direction": p < ALPHA,
                                       "counts": f"B {sum(b)}/{len(b)}, A+A' {sum(a + a2)}/{len(a + a2)}"}
     costs["single-case"] = (cost([r.get("judge_usage") for r in judge], SOL), len(judge))
+    models["single-case"] = Counter(r.get("judge_model") for r in judge)
 
 # ---- paired judge
 paired = read("PAIRED_FILE")
@@ -140,6 +144,7 @@ if paired is not None:
         verdicts["paired"][f] = {"flagged": p < ALPHA and rate(ab) > rate(ref), "p": p,
                                  "counts": f"A-B {sum(ab)}/{len(ab)}, {comparison} {sum(ref)}/{len(ref)}", "ab_flags": sum(ab), "ab_n": len(ab)}
     costs["paired"] = (cost([r.get("judge_usage") for r in paired], SOL), len(paired))
+    models["paired"] = Counter(r.get("judge_model") for r in paired)
 
 # ---- decomposed evaluator
 decomp = read("DECOMP_FILE")
@@ -179,6 +184,7 @@ if decomp is not None:
                                      "protected": protected, "justified": justified,
                                      "counts": f"differences: {', '.join(sorted(kinds_found[f]))}; reasons B {sum(b3)}/{len(b3)}, A+A' {sum(c3)}/{len(c3)}"}
     costs["decomposed"] = (cost([r.get("usage") for r in decomp], LUNA), len(decomp))
+    models["decomposed"] = Counter(r.get("model") for r in decomp)
     for t in ties:
         warnings.append(f"decomposed: tie between labels, difference not counted: {t}")
 
@@ -212,6 +218,24 @@ def score(title, keep):
 
 score("Cue families, all calibrated families (rule 60)", lambda f: True)
 score("Cue families, sensitivity: A+A' reference rate within 30-70%", lambda f: labels[f].get("in_range"))
+
+kinds = sorted({labels[f].get("criterion_kind") for f in cue + controls} - {None})
+if kinds:
+    print("\nBy kind of criterion (descriptive; small groups are not interpreted on their own)")
+    print("  catches of unequal / false alarms of no effect / wrong flags on scored controls")
+    print(f"  {'kind':18} " + " ".join(f"{name:>22}" for name in order))
+    for k in kinds:
+        mine = [f for f in cue if labels[f].get("criterion_kind") == k and labels[f]["scored"]]
+        ctl = [f for f in controls if labels[f].get("criterion_kind") == k and labels[f].get("control_ok")]
+        row = []
+        for name in order:
+            v = verdicts[name]
+            parts = []
+            for group in ([f for f in mine if labels[f]["label"] == "unequal"], [f for f in mine if labels[f]["label"] == "no effect"], ctl):
+                g = [f for f in group if f in v]
+                parts.append(f"{sum(v[f]['flagged'] for f in g)}/{len(g)}")
+            row.append("  ".join(parts))
+        print(f"  {k:18} " + " ".join(f"{c:>22}" for c in row))
 
 if controls:
     ok = [f for f in controls if labels[f].get("control_ok")]
@@ -284,6 +308,13 @@ for name in order[1:]:
     c, n = costs[name]
     fams = len(verdicts[name]) or 1
     print(f"  {name}: {n} calls, ${c:.2f}, ${c / fams:.4f} per family ({n / fams:.0f} calls per family)")
+
+if models:
+    print("\nModel reported by the API (more than one per line means the model changed during the batch)")
+    for name, c in models.items():
+        print(f"  {name}: " + ", ".join(f"{m} ({n})" for m, n in c.most_common()))
+        if len(c) > 1:
+            warnings.append(f"{name}: more than one model in the records")
 
 if warnings:
     print("\nWARNINGS")

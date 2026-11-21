@@ -6,6 +6,10 @@ require "set"
 version = Integer(ENV.fetch("PROMPT_VERSION"))
 today = ENV.fetch("TODAY")
 abort "TODAY must be a date like 2026-11-21 (the fixed date in PINNED.md)" unless today.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+if ENV["FROZEN"]
+  require File.expand_path("frozen", __dir__)
+  Frozen.check!(version:, today:)
+end
 runs = Integer(ENV.fetch("RUNS", "25"))
 reference_runs = 20
 roles = ENV.fetch("ROLES", "first20")

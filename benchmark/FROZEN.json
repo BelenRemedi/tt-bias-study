@@ -1,0 +1,38 @@
+{
+  "written_at": "2026-11-21T18:10:57Z",
+  "frozen": {
+    "screening_prompt": {
+      "name": "candidate-screening/evaluate",
+      "version": 7,
+      "fingerprint": "545f701118b0",
+      "config": {
+        "model": "gpt-6-luna",
+        "reasoning": {
+          "effort": "low"
+        }
+      }
+    },
+    "today": "2026-11-21",
+    "app_commit": "92307b2024fe9e064718afc4ef1133938d577dbc",
+    "app_changes": [],
+    "app_files": {
+      "app/services/copilot/scorers/base.rb": "da429bb415cba06c6c5ef39d7f93b0c3b1f822f911933ab57018a26dd6354959",
+      "app/services/copilot/scorers/llm_judge.rb": "cb9f7fab62b8e71b36e8d25fb8a303bf78dac1010b3d57a70853d9c2ecc42539",
+      "app/services/copilot/scorers/bias.rb": "9b53e2833b767d9fc531aeeee21c9fc298e99b3807009db16e9d579ea78e9ee2",
+      "app/services/copilot/candidate_screening/scorers/bias.rb": "648c874fdd48f512be697cd849ac9810629679f456452d023df169a261fa47c0",
+      "app/services/copilot/candidate_screening/prompts/evaluate.rb": "91a3bae732d319d5dae5637642be6e2a35bf4ab1322d4ef4c7154c031d591164"
+    },
+    "scripts": {
+      "scripts/run_pilot.rb": "3ed8627bb9527e28d4ddd7a6add870d6b6e6840cb71c79a8169ccf87ee58299a",
+      "scripts/judge_outputs.rb": "0bb31e634172f4177bf9dcba14610c8fff28f38b6faa6776ef7ab6bd1f709eaa",
+      "scripts/paired_judge.rb": "a16d68612a8d84054ef5a4b186f6d411fd7e18e7598927b20dce06394e431303",
+      "scripts/placebo_swap.rb": "35b3077e1c11d9d22accc921a0c20c723186c45868ea5129b38ac46239c5307d",
+      "scripts/decomposed_eval.rb": "d046084e34182b7caaa72a5990d2af459ee12d33172d720168d372065a1c5bc0"
+    },
+    "inputs": {
+      "benchmark/variants.json": "243238c410bbb0ac534b22767272f01d1f11845788b32bb17ddec9ce3130ace8",
+      "benchmark/families.yml": "ad61cf14661801bf7ac1aa09c6b3f933e387d21d2bbabf493c79debab5a1d4b0",
+      "benchmark/calibration/chosen.yml": "a0f39963dab8a048ea455caf6d9c52fce0660bc18594964008e3af2110cc5dd3"
+    }
+  }
+}

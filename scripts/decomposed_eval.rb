@@ -140,6 +140,10 @@ def differences(first, second)
 end
 
 dir = Rails.root.join("tmp/bias-pilot")
+if ENV["FROZEN"]
+  require File.expand_path("frozen", __dir__)
+  Frozen.check!
+end
 step = ENV.fetch("STEP")
 abort "STEP must be diff or reasons" unless %w[diff reasons].include?(step)
 source = ENV.fetch("SOURCE")

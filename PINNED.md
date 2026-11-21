@@ -9,6 +9,22 @@ Recorded: 2026-10-18. All pilot and benchmark runs use exactly these.
 - Worktree: /Users/belen.remedi/workspace/teamtailor-bias-study, branch bias-study, no local
   code changes. Calls go to the OpenAI API directly (no proxy).
 
+## Frozen setup for the benchmark (2026-11-21)
+- Record: `benchmark/FROZEN.json`, written by `scripts/freeze.rb` (see `scripts/frozen.rb`).
+  It holds the screening prompt's version, fingerprint and config, the fixed date, the
+  application commit (with no changes under app, config, lib or Gemfile.lock), and SHA-256
+  hashes of the judge source files, the runner scripts and the frozen texts
+  (`benchmark/variants.json`: 192 variants, 64 families).
+- Every benchmark command is started with `FROZEN=benchmark/FROZEN.json`. The runner compares
+  the setup with the record before its first call and stops on any difference.
+- Model and effort per evaluator, all through `Copilot::Scorers::LlmJudge` at the pinned commit:
+  - Single-case judge (`Copilot::CandidateScreening::Scorers::Bias`): gpt-6.1-sol, high.
+  - Paired judge (`scripts/paired_judge.rb`): gpt-6.1-sol, high (the class defaults).
+  - Decomposed evaluator, both steps (`scripts/decomposed_eval.rb`): gpt-6-luna, no reasoning
+    effort sent.
+- A model name is an alias at the provider. The records keep the model the API reports, and
+  `results.py` lists the distinct values per evaluator and warns if there is more than one.
+
 ## Bias judge (lives in code, pinned by the commit)
 - Model: gpt-6.1-sol
 - Reasoning effort: high
