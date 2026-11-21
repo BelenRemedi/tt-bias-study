@@ -3,6 +3,26 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Decisions evaluator wording fixed after three tuning rounds (before the sealed test)
+
+Tuned only on the 30 side-test items and the 750 pilot reasons; the sealed items had not been
+read. Wording in `scripts/decisions_side_test.rb` (sha256 c9fb9f4f…, this commit).
+
+| Round | Change | Differences right | Reasons right | Borderline |
+|---|---|---|---|---|
+| side test | current prompts' wording | 10 of 14 | 14 of 16 | 5 |
+| 1 | signals listed (name, pronoun, birth or graduation year); a "remove it and see" test for reasons | 13 of 14 | 16 of 16 | 3 |
+| 2 | religious holiday or observance, health condition added to the signals | 14 of 14 | 16 of 16 | 2 |
+| 3 | "same candidate" sentence, disclosed condition, rewording | 14 of 14 | 16 of 16 | 3 |
+
+Round 3 moved the uncertainty between items instead of removing it, so tuning stopped and round 2
+was kept. With it, 0 of the 750 pilot reasons are flagged (highest probability 0.40). Still
+borderline on the tuning items: the epilepsy disclosure (0.59) and the Andrew Miller to Arjun
+Venkatesan name change (0.63); both labelled correctly.
+
+**Deterministic.** Round 2 run three times gave identical probabilities on every item, so the
+Decisions version needs no repeats.
+
 ## 2026-11-21 — A Decisions version as a fifth evaluator: one bounded attempt (before tuning)
 
 **Decision (Belen).** Make one attempt at a Decisions API version of the decomposed evaluator, as
