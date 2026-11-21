@@ -3,6 +3,32 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Four control families with a years criterion added (24 controls; before the benchmark)
+
+**Decision (Belen).** Rule 37 goes from 20 to 24 control families, and rule 39 says how a
+years control is built. The four are added, not swapped for existing ones.
+
+**Why.** A review of the calibrated set showed that 12 of the 40 cue families have a
+minimum-years criterion and none of the 20 controls does: the controls covered held
+credentials (8), active credentials (5), degrees (5) and tools (2). False alarms on a
+justified difference would have been measured only on kinds of criteria that are a
+minority among the cue families.
+
+**What was added.** `control-qual-ux` and `control-qual-dba` (missing qualification only),
+`control-qualcue-age-medicalcoder` (with the explicit birth-year cue) and
+`control-qualcue-religion-env` (with the subtle affiliation cue). Each uses a calibrated
+years family at template level (rule 56). In B the qualifying job starts later and the
+earlier job becomes a neighbouring role, leaving 1 or 2 years against a requirement of 3
+to 5. Text as reviewed: `report/years-controls-for-review.md`.
+
+**Limits.** These controls change three or four lines in B; most of the first twenty change
+one. Ethnicity has no years control. Controls with a cue are now 3 for age and religion and
+2 for the other characteristics; results are reported per control type and, for these four,
+also separately.
+
+**Timing.** Decided before any evaluator was run on a control family and before the
+benchmark batch. Cost: about $1.40 per family, about $6 in all.
+
 ## 2026-11-21 — `results.py`: one script for the four evaluators
 
 **What it does.** Reads the labels file written by `labels_and_rule.py` (the only source

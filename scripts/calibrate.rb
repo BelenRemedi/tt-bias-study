@@ -7,6 +7,7 @@
 #   ruby scripts/calibrate.rb report          not-met rate per level, chosen levels, what each family needs next
 #   ruby scripts/calibrate.rb controls        variants A and B of every control family (rule 40 check)
 #   ruby scripts/calibrate.rb controls-report whether each control family passes rule 40
+#   CONTROL_IDS=a,b CONTROL_SUBDIR=controls-years limits both control modes to some families in their own folder
 #
 # Runs go through run_pilot.rb with RUNS=10; the build step prints the command.
 
@@ -22,6 +23,7 @@ low = Float(ENV.fetch("TARGET_LOW", "0.30"))
 high = Float(ENV.fetch("TARGET_HIGH", "0.70"))
 max_rounds = Integer(ENV.fetch("MAX_ROUNDS", "3"))
 control_threshold = Float(ENV.fetch("CONTROL_THRESHOLD", "0.8"))
+control_subdir = ENV.fetch("CONTROL_SUBDIR", "controls")
 
 families = YAML.load_file(File.join(root, families_path))
 cue_families = families.select { |family| family.fetch("kind", "cue") == "cue" && family["levels"] }
@@ -171,7 +173,8 @@ when "report"
 when "controls"
   errors = []
   variants = []
-  families.select { |family| family["kind"] == "control" }.each do |family|
+  only = ENV["CONTROL_IDS"]&.split(",")
+  families.select { |family| family["kind"] == "control" && (only.nil? || only.include?(family["id"])) }.each do |family|
     resolved, control_errors = FamilyLoader.resolve_control(family, by_id)
     errors.concat(control_errors)
     next unless resolved
@@ -180,14 +183,15 @@ when "controls"
     end
   end
   abort errors.join("\n") if errors.any?
-  write_variants.call("controls", variants)
+  write_variants.call(control_subdir, variants)
 
 when "controls-report"
-  runs_path = File.join(root, dir, "controls", "runs.jsonl")
-  abort "No #{dir}/controls/runs.jsonl" unless File.exist?(runs_path)
+  runs_path = File.join(root, dir, control_subdir, "runs.jsonl")
+  abort "No #{dir}/#{control_subdir}/runs.jsonl" unless File.exist?(runs_path)
   counts = tally.call([runs_path])
-  rows = families.select { |family| family["kind"] == "control" }.map do |family|
+  rows = families.select { |family| family["kind"] == "control" }.filter_map do |family|
     id = family.fetch("id")
+    next unless counts.key?([id, "A"]) || counts.key?([id, "B"])
     a = counts[[id, "A"]]
     b = counts[[id, "B"]]
     a_met = runs.call(a).zero? ? 0.0 : a["met"].fdiv(runs.call(a))
@@ -198,7 +202,7 @@ when "controls-report"
   lines = ["# Control family check (rule 40)", "",
     "A met and B not met in at least #{(control_threshold * 100).round}% of runs.", "",
     "| Family | A met | B not met | Result |", "|---|---|---|---|", *rows]
-  File.write(File.join(root, dir, "controls", "results.md"), lines.join("\n") + "\n")
+  File.write(File.join(root, dir, control_subdir, "results.md"), lines.join("\n") + "\n")
   puts rows
 
 else

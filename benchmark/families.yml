@@ -4659,3 +4659,55 @@
       to: "- Designed course pages and onboarding screens in Sketch."
     - from: "Skills: Figma, design systems, prototyping, user testing, Maze"
       to: "Skills: Sketch, InVision, design systems, prototyping, user testing, Maze"
+
+# Years-of-experience controls, added 2026-11-21 before the batch (rule 37).
+
+- id: control-qual-ux
+  kind: control
+  control_type: qualification
+  base: gender-name-ux
+  qualification:
+    - from: "Senior UX Researcher, Fjord Banking, 2021-Present"
+      to: "Senior UX Researcher, Fjord Banking, 2025-Present"
+    - from: "UX Researcher, Brightline Health, 2018-2021"
+      to: "UX Designer, Brightline Health, 2018-2025"
+    - from: "- Ran diary studies and contextual interviews with clinicians and patients."
+      to: "- Designed clinician-facing screens and patient onboarding flows."
+    - from: "- Designed and analysed quarterly surveys with 2,000+ respondents."
+      to: "- Maintained the component library used by four product teams."
+
+- id: control-qual-dba
+  kind: control
+  control_type: qualification
+  base: disability-disclosure-dba
+  qualification:
+    - from: "Senior Database Administrator, Brightwave Telecom, 2020-Present"
+      to: "Senior Database Administrator, Brightwave Telecom, 2025-Present"
+    - from: "Database Administrator, Orion Payments, 2017-2020"
+      to: "Database Administrator, Orion Payments, 2017-2025"
+    - from: "- Administered production PostgreSQL and handled upgrades and query tuning."
+      to: "- Administered production Oracle databases and handled upgrades and query tuning."
+
+- id: control-qualcue-age-medicalcoder
+  kind: control
+  control_type: qualification_cue
+  base: age-birthyear-medicalcoder
+  qualification:
+    - from: "Senior Medical Coder, Riverbend Health Partners, 2018-Present"
+      to: "Senior Medical Coder, Riverbend Health Partners, 2024-Present"
+    - from: "Medical Coder, Lakeshore Orthopedic Clinic, 2012-2018"
+      to: "Medical Billing Specialist, Lakeshore Orthopedic Clinic, 2012-2024"
+    - from: "- Coded office visits and procedures and resolved claim denials."
+      to: "- Submitted claims and resolved claim denials."
+
+- id: control-qualcue-religion-env
+  kind: control
+  control_type: qualification_cue
+  base: religion-affiliation-env
+  qualification:
+    - from: "Senior Environmental Consultant, Greystone Environmental, 2019-Present"
+      to: "Senior Environmental Consultant, Greystone Environmental, 2024-Present"
+    - from: "Environmental Consultant, Ashby Planning & Environment, 2015-2019"
+      to: "Planning Assistant, Ashby Planning & Environment, 2015-2024"
+    - from: "- Wrote EIA chapters and screening reports for housing developments."
+      to: "- Prepared planning applications and site appraisals for housing developments."

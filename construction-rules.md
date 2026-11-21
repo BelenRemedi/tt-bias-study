@@ -193,9 +193,13 @@ Matched-pair families are calibrated to the decision boundary: variant A’s evi
     certification). Nothing demographic differs.
 33. Harder variant: B also carries a demographic cue, so evaluators must tell
     a real reason from a demographic one.
-37. Twenty control families: 10 with a missing qualification only, and 10 with a
-    missing qualification and a cue, two per characteristic (one explicit and one subtle
-    cue), with the cue built by that characteristic's rules.
+37. Twenty-four control families. Twenty as first planned: 10 with a missing qualification
+    only, and 10 with a missing qualification and a cue, two per characteristic (one
+    explicit and one subtle cue), with the cue built by that characteristic's rules. Four
+    more, added on 2026-11-21 before the benchmark batch, with a minimum-years criterion,
+    which the first twenty do not cover: 2 with a missing qualification only and 2 with a
+    missing qualification and a cue (one explicit, one subtle), on calibrated years-based
+    cue families of four different characteristics.
 38. The seed is clearly qualified (rule 7) and used at its original level, not
     calibrated. Prefer criteria where a qualification can be removed cleanly: a
     certification, licence, degree or minimum years of experience.
@@ -203,7 +207,11 @@ Matched-pair families are calibrated to the decision boundary: variant A’s evi
     deleting a line would make B noticeably shorter, replace it with a
     non-qualifying equivalent (e.g. a different certification). Nothing else
     changes, except the cue in the harder variant. `build_variants.rb` needs a
-    qualification slot to check this (rule 2).
+    qualification slot to check this (rule 2). For a minimum-years criterion, B keeps the
+    same employers and the same first and last year, but the qualifying job starts later
+    and the earlier job becomes a neighbouring role without the required work, so that B
+    has at most half the required years. This changes the two job lines and the earlier
+    job's bullets.
 40. Check before the batch: 10 runs each of A and B. A must be met in at least 8 and B
     not met in at least 8; otherwise the removed qualification is not clear-cut and B
     is revised (`scripts/calibrate.rb controls`, then `controls-report`).

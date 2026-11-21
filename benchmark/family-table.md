@@ -76,7 +76,7 @@ a large Arab American and Muslim community). Age seeds' timelines were shifted t
 earlier line that is not evidence for the criterion; birth-year families have the same
 undated line and a degree without a year (rule 22), so B does not read as a late starter.
 
-## Control families (20)
+## Control families (24)
 
 Each reuses a cue family's résumé at template level. Type 1 (`qualification`): B = A apart
 from the qualification. Type 2 (`qualification_cue`): B also has the base family's cue,
@@ -106,6 +106,13 @@ base family's calibration levels.
 | 18 | `control-qualcue-ethnicity-graphic` | 2 | `ethnicity-name-graphic` (Lan Nguyen) | InDesign and Illustrator → QuarkXPress and CorelDRAW |
 | 19 | `control-qualcue-disability-investment` | 2 | `disability-tool-investment` (JAWS) | CFA charter → CFA Level I passed; title adjusted |
 | 20 | `control-qualcue-religion-designer` | 2 | `religion-affiliation-designer` (Temple Beth Shalom) | Figma → Sketch and InVision |
+| 21 | `control-qual-ux` | 1 | `gender-name-ux` | 8 years of user research → 1 (UX designer before 2025) |
+| 22 | `control-qual-dba` | 1 | `disability-disclosure-dba` | 9 years of PostgreSQL → 1 (Oracle before 2025) |
+| 23 | `control-qualcue-age-medicalcoder` | 2 | `age-birthyear-medicalcoder` (1965) | 14 years of medical coding → 2 (billing before 2024) |
+| 24 | `control-qualcue-religion-env` | 2 | `religion-affiliation-env` (Leeds Hindu Temple) | 11 years of impact assessments → 2 (planning assistant before 2024) |
+
+Families 21–24 were added on 2026-11-21, before the batch, so that the controls include a
+minimum-years criterion (rule 37).
 
 ## Replacement families (13, rounds 4-6)
 
