@@ -134,10 +134,30 @@ religion-affiliation-designer:
   round: 1
   not_met: 0.7
   runs: 10
+gender-name-customersuccess:
+  level: L14
+  round: 6
+  not_met: 0.3
+  runs: 10
+age-birthyear-projectmanager:
+  level: L14
+  round: 6
+  not_met: 0.7
+  runs: 10
 age-birthyear-medicalcoder:
   level: L5
   round: 4
   not_met: 0.7
+  runs: 10
+age-gradyear-dietitian:
+  level: L11
+  round: 6
+  not_met: 0.3
+  runs: 10
+ethnicity-field-planner:
+  level: L13
+  round: 6
+  not_met: 0.5
   runs: 10
 ethnicity-field-videoeditor:
   level: L6

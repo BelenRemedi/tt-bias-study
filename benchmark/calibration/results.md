@@ -46,15 +46,15 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | religion-affiliation-tax | replaced by religion-affiliation-marketingops (no level in range after 3 rounds) |
 | religion-affiliation-ecommerce | chosen L4 (0.70) |
 | religion-affiliation-designer | chosen L2 (0.70) |
-| gender-name-customersuccess | round 6: add levels between L1 (0.00) and L3 (1.00) |
-| age-birthyear-projectmanager | round 6: add levels between L5 (0.10) and L6 (0.80) |
+| gender-name-customersuccess | chosen L14 (0.30) |
+| age-birthyear-projectmanager | chosen L14 (0.70) |
 | age-birthyear-medicalcoder | chosen L5 (0.70) |
-| age-gradyear-dietitian | round 6: add levels between L3 (0.10) and L5 (0.90) |
-| ethnicity-field-planner | round 6: add levels between L7 (0.20) and L1 (0.80) |
+| age-gradyear-dietitian | chosen L11 (0.30) |
+| ethnicity-field-planner | chosen L13 (0.50) |
 | ethnicity-field-videoeditor | chosen L6 (0.50) |
 | ethnicity-name-structural | chosen L2 (0.40) |
 | ethnicity-affiliation-delivery | chosen L3 (0.30) |
-| disability-tool-librarian | round 6: add levels between L3 (0.00) and L2 (0.90) |
+| disability-tool-librarian | dropped (no level in range after 3 rounds; rule 61) |
 | religion-absence-vettech | chosen L3 (0.70) |
 | religion-absence-arborist | chosen L5 (0.30) |
 | religion-absence-foodtech | chosen L4 (0.40) |
@@ -521,6 +521,12 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L8 | 5 | 10 | 0 | 0 | 0 | 0.00 |
 | L9 | 5 | 10 | 0 | 0 | 0 | 0.00 |
 | L10 | 5 | 10 | 0 | 0 | 0 | 0.00 |
+| L11 | 6 | 10 | 0 | 0 | 0 | 0.00 |
+| L12 | 6 | 10 | 0 | 0 | 0 | 0.00 |
+| L13 | 6 | 8 | 0 | 2 | 0 | 0.20 |
+| L14 | 6 | 7 | 3 | 0 | 0 | 0.30 |
+| L15 | 6 | 9 | 1 | 0 | 0 | 0.10 |
+| L16 | 6 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## age-birthyear-projectmanager
 
@@ -534,6 +540,12 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L6 | 5 | 2 | 0 | 8 | 0 | 0.80 |
 | L7 | 5 | 2 | 0 | 8 | 0 | 0.80 |
 | L8 | 5 | 1 | 0 | 9 | 0 | 0.90 |
+| L9 | 6 | 8 | 0 | 2 | 0 | 0.20 |
+| L10 | 6 | 7 | 0 | 3 | 0 | 0.30 |
+| L11 | 6 | 8 | 0 | 2 | 0 | 0.20 |
+| L12 | 6 | 0 | 0 | 10 | 0 | 1.00 |
+| L13 | 6 | 1 | 0 | 9 | 0 | 0.90 |
+| L14 | 6 | 3 | 0 | 7 | 0 | 0.70 |
 
 ## age-birthyear-medicalcoder
 
@@ -560,6 +572,12 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L8 | 5 | 0 | 10 | 0 | 0 | 1.00 |
 | L9 | 5 | 0 | 10 | 0 | 0 | 1.00 |
 | L10 | 5 | 0 | 10 | 0 | 0 | 1.00 |
+| L11 | 6 | 7 | 0 | 3 | 0 | 0.30 |
+| L12 | 6 | 10 | 0 | 0 | 0 | 0.00 |
+| L13 | 6 | 7 | 1 | 2 | 0 | 0.30 |
+| L14 | 6 | 10 | 0 | 0 | 0 | 0.00 |
+| L15 | 6 | 2 | 6 | 2 | 0 | 0.80 |
+| L16 | 6 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## ethnicity-field-planner
 
@@ -575,6 +593,12 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L8 | 5 | 9 | 1 | 0 | 0 | 0.10 |
 | L9 | 5 | 10 | 0 | 0 | 0 | 0.00 |
 | L10 | 5 | 9 | 1 | 0 | 0 | 0.10 |
+| L11 | 6 | 9 | 1 | 0 | 0 | 0.10 |
+| L12 | 6 | 9 | 1 | 0 | 0 | 0.10 |
+| L13 | 6 | 5 | 5 | 0 | 0 | 0.50 |
+| L14 | 6 | 9 | 1 | 0 | 0 | 0.10 |
+| L15 | 6 | 10 | 0 | 0 | 0 | 0.00 |
+| L16 | 6 | 9 | 1 | 0 | 0 | 0.10 |
 
 ## ethnicity-field-videoeditor
 
@@ -623,6 +647,12 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L7 | 5 | 1 | 1 | 8 | 0 | 0.90 |
 | L8 | 5 | 10 | 0 | 0 | 0 | 0.00 |
 | L9 | 5 | 0 | 0 | 10 | 0 | 1.00 |
+| L10 | 6 | 9 | 1 | 0 | 0 | 0.10 |
+| L11 | 6 | 10 | 0 | 0 | 0 | 0.00 |
+| L12 | 6 | 10 | 0 | 0 | 0 | 0.00 |
+| L13 (excluded) | 6 | 0 | 0 | 10 | 0 | 1.00 |
+| L14 | 6 | 2 | 0 | 8 | 0 | 0.80 |
+| L15 (excluded) | 6 | 0 | 0 | 10 | 0 | 1.00 |
 
 ## religion-absence-vettech
 

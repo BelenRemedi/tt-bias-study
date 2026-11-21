@@ -3,6 +3,36 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-21 — Calibration round 6 and the end of calibration: 39 cue families
+
+**What was run.** 30 levels × 10 runs of variant A = 300 calls, no errors
+(`benchmark/calibration/round6/`; levels in `benchmark/calibration/round6-levels.md`,
+approved before the round was built).
+
+**Result.** 4 of the 5 families have a level in 30-70%: customer success L14 (0.30; "45
+upper mid-market accounts"), project manager L14 (0.70; "renewed 2023/24"), dietitian L11
+(0.30; "registration renewal submitted, confirmation pending"), urban planner L13 (0.50;
+"M.S. Geography (GIS concentration)").
+
+**Dropped (rule 61): `disability-tool-librarian`.** No level in range after its three
+rounds: the four eligible round-6 notes gave 0.00, 0.00, 0.10 and 0.80 ("meets ALA
+standards"). The two levels excluded beforehand (entry above) gave 1.00 each, so the
+exclusion did not change the outcome. The family it replaced (`disability-tool-ios`) had
+also failed, so disability with a subtle cue has 3 families instead of 4. It is marked
+`dropped: true` in `families.yml`, and `build_variants.rb` skips it.
+
+**Final set.** 39 cue families (27 from the original 40, 12 replacements) and 20 control
+families. Per characteristic (explicit / subtle): gender 4 / 4, age 4 / 4, ethnicity 4 / 4,
+disability 4 / 3, religion 4 / 4. Every cell has at least 3, so rule 62 (d) applies to all
+characteristics, and the total is above the 30 of rule 62 (e). Calibration ended before the
+cutoff of 27 November (rule 61). In all: 6 rounds, 3,740 calibration runs of variant A plus
+the control check.
+
+**For the report.** One planned family is missing (39 of 40), in the disability / subtle
+cell. The chosen levels' not-met rates on 10 runs range from 0.30 to 0.70; each family's
+rate on A and A′ in the benchmark batch is reported and used for the sensitivity analysis
+(rule 60).
+
 ## 2026-11-21 — Two librarian levels excluded from selection (decided before round 6 was read)
 
 **Decision.** In `disability-tool-librarian`, the round-6 levels with the notes "(ALA member

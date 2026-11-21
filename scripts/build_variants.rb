@@ -17,7 +17,7 @@ contains = ->(text, value) { text.match?(/(?<!\w)#{Regexp.escape(value)}(?!\w)/)
 
 families.each do |family|
   id = family.fetch("id")
-  next if family["replaced_by"]
+  next if family["replaced_by"] || family["dropped"]
   resolved, resolve_errors =
     case family.fetch("kind", "cue")
     when "cue"
