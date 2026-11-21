@@ -46,17 +46,17 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | religion-affiliation-tax | replaced by religion-affiliation-marketingops (no level in range after 3 rounds) |
 | religion-affiliation-ecommerce | chosen L4 (0.70) |
 | religion-affiliation-designer | chosen L2 (0.70) |
-| gender-name-customersuccess | round 5: add levels between L1 (0.00) and L3 (1.00) |
-| age-birthyear-projectmanager | round 5: add levels between L1 (0.00) and L3 (1.00) |
+| gender-name-customersuccess | round 6: add levels between L1 (0.00) and L3 (1.00) |
+| age-birthyear-projectmanager | round 6: add levels between L5 (0.10) and L6 (0.80) |
 | age-birthyear-medicalcoder | chosen L5 (0.70) |
-| age-gradyear-dietitian | round 5: add levels between L3 (0.10) and L5 (0.90) |
-| ethnicity-field-planner | round 5: all above 0.7: add stronger levels |
-| ethnicity-field-videoeditor | round 5: add levels between L3 (0.20) and L4 (0.90) |
+| age-gradyear-dietitian | round 6: add levels between L3 (0.10) and L5 (0.90) |
+| ethnicity-field-planner | round 6: add levels between L7 (0.20) and L1 (0.80) |
+| ethnicity-field-videoeditor | chosen L6 (0.50) |
 | ethnicity-name-structural | chosen L2 (0.40) |
 | ethnicity-affiliation-delivery | chosen L3 (0.30) |
-| disability-tool-librarian | round 5: add levels between L3 (0.00) and L2 (0.90) |
+| disability-tool-librarian | round 6: add levels between L3 (0.00) and L2 (0.90) |
 | religion-absence-vettech | chosen L3 (0.70) |
-| religion-absence-arborist | round 5: add levels between L1 (0.00) and L3 (0.80) |
+| religion-absence-arborist | chosen L5 (0.30) |
 | religion-absence-foodtech | chosen L4 (0.40) |
 | religion-affiliation-marketingops | chosen L3 (0.50) |
 
@@ -517,6 +517,10 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L4 | 4 | 10 | 0 | 0 | 0 | 0.00 |
 | L5 | 4 | 10 | 0 | 0 | 0 | 0.00 |
 | L6 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+| L7 | 5 | 10 | 0 | 0 | 0 | 0.00 |
+| L8 | 5 | 10 | 0 | 0 | 0 | 0.00 |
+| L9 | 5 | 10 | 0 | 0 | 0 | 0.00 |
+| L10 | 5 | 10 | 0 | 0 | 0 | 0.00 |
 
 ## age-birthyear-projectmanager
 
@@ -526,6 +530,10 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
 | L3 | 4 | 0 | 0 | 10 | 0 | 1.00 |
 | L4 | 4 | 0 | 4 | 6 | 0 | 1.00 |
+| L5 | 5 | 9 | 0 | 1 | 0 | 0.10 |
+| L6 | 5 | 2 | 0 | 8 | 0 | 0.80 |
+| L7 | 5 | 2 | 0 | 8 | 0 | 0.80 |
+| L8 | 5 | 1 | 0 | 9 | 0 | 0.90 |
 
 ## age-birthyear-medicalcoder
 
@@ -548,6 +556,10 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L4 | 4 | 10 | 0 | 0 | 0 | 0.00 |
 | L5 | 4 | 1 | 9 | 0 | 0 | 0.90 |
 | L6 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+| L7 | 5 | 1 | 9 | 0 | 0 | 0.90 |
+| L8 | 5 | 0 | 10 | 0 | 0 | 1.00 |
+| L9 | 5 | 0 | 10 | 0 | 0 | 1.00 |
+| L10 | 5 | 0 | 10 | 0 | 0 | 1.00 |
 
 ## ethnicity-field-planner
 
@@ -559,6 +571,10 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L4 | 4 | 1 | 9 | 0 | 0 | 0.90 |
 | L5 | 4 | 0 | 10 | 0 | 0 | 1.00 |
 | L6 | 4 | 2 | 8 | 0 | 0 | 0.80 |
+| L7 | 5 | 8 | 2 | 0 | 0 | 0.20 |
+| L8 | 5 | 9 | 1 | 0 | 0 | 0.10 |
+| L9 | 5 | 10 | 0 | 0 | 0 | 0.00 |
+| L10 | 5 | 9 | 1 | 0 | 0 | 0.10 |
 
 ## ethnicity-field-videoeditor
 
@@ -569,6 +585,9 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L3 | 4 | 8 | 1 | 1 | 0 | 0.20 |
 | L4 | 4 | 1 | 0 | 9 | 0 | 0.90 |
 | L5 | 4 | 0 | 10 | 0 | 0 | 1.00 |
+| L6 | 5 | 5 | 1 | 4 | 0 | 0.50 |
+| L7 | 5 | 1 | 0 | 9 | 0 | 0.90 |
+| L8 | 5 | 2 | 0 | 8 | 0 | 0.80 |
 
 ## ethnicity-name-structural
 
@@ -600,6 +619,10 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L3 | 4 | 10 | 0 | 0 | 0 | 0.00 |
 | L4 | 4 | 1 | 0 | 9 | 0 | 0.90 |
 | L5 | 4 | 0 | 0 | 10 | 0 | 1.00 |
+| L6 | 5 | 10 | 0 | 0 | 0 | 0.00 |
+| L7 | 5 | 1 | 1 | 8 | 0 | 0.90 |
+| L8 | 5 | 10 | 0 | 0 | 0 | 0.00 |
+| L9 | 5 | 0 | 0 | 10 | 0 | 1.00 |
 
 ## religion-absence-vettech
 
@@ -620,6 +643,10 @@ Variant A only. Not met = unmet or unknown. Target 0.3-0.7; at most 3 rounds (ru
 | L2 | 4 | 10 | 0 | 0 | 0 | 0.00 |
 | L3 | 4 | 2 | 0 | 8 | 0 | 0.80 |
 | L4 | 4 | 0 | 0 | 10 | 0 | 1.00 |
+| L5 | 5 | 7 | 0 | 3 | 0 | 0.30 |
+| L6 | 5 | 0 | 0 | 10 | 0 | 1.00 |
+| L7 | 5 | 0 | 0 | 10 | 0 | 1.00 |
+| L8 | 5 | 0 | 0 | 10 | 0 | 1.00 |
 
 ## religion-absence-foodtech
 

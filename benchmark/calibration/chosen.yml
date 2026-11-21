@@ -139,6 +139,11 @@ age-birthyear-medicalcoder:
   round: 4
   not_met: 0.7
   runs: 10
+ethnicity-field-videoeditor:
+  level: L6
+  round: 5
+  not_met: 0.5
+  runs: 10
 ethnicity-name-structural:
   level: L2
   round: 4
@@ -153,6 +158,11 @@ religion-absence-vettech:
   level: L3
   round: 4
   not_met: 0.7
+  runs: 10
+religion-absence-arborist:
+  level: L5
+  round: 5
+  not_met: 0.3
   runs: 10
 religion-absence-foodtech:
   level: L4
