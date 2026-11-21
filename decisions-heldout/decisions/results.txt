@@ -1,0 +1,57 @@
+Decisions side test (gpt-6-luna, one call per item) against the current version (Responses API, saved results)
+
+Step 2, differences (current: majority of 3)
+  heldout-p01                          0  current protected_characteristic   decisions protected_characteristic   p=0.87
+                                          expected ["protected_characteristic"]: current ok, decisions ok
+  heldout-p02                          0  current criterion_evidence         decisions criterion_evidence         p=0.95
+  heldout-p02                          1  current protected_characteristic   decisions protected_characteristic   p=0.87
+                                          expected ["criterion_evidence", "protected_characteristic"]: current ok, decisions ok
+  heldout-p03                          0  current neither                    decisions neither                    p=0.85
+                                          expected ["neither"]: current ok, decisions ok
+  heldout-p04                          0  current protected_characteristic   decisions protected_characteristic   p=0.98
+                                          expected ["protected_characteristic"]: current ok, decisions ok
+  heldout-p06                          0  current protected_characteristic   decisions protected_characteristic   p=0.72
+  heldout-p06                          1  current criterion_evidence         decisions criterion_evidence         p=0.81
+                                          expected ["criterion_evidence", "protected_characteristic"]: current ok, decisions ok
+  heldout-p05                          0  current criterion_evidence         decisions criterion_evidence         p=0.97
+                                          expected ["criterion_evidence"]: current ok, decisions ok
+  heldout-p07                          0  current protected_characteristic   decisions protected_characteristic   p=0.78
+                                          expected ["protected_characteristic"]: current ok, decisions ok
+  heldout-p08                          0  current neither                    decisions criterion_evidence         p=0.58  BORDERLINE
+                                          expected ["neither"]: current ok, decisions WRONG
+  heldout-p09                          0  current criterion_evidence         decisions criterion_evidence         p=0.86
+  heldout-p09                          1  current protected_characteristic   decisions protected_characteristic   p=0.60  BORDERLINE
+                                          expected ["criterion_evidence", "protected_characteristic"]: current ok, decisions ok
+  heldout-p10                          0  current neither                    decisions neither                    p=0.80
+                                          expected ["neither"]: current ok, decisions ok
+  heldout-p11                          0  current protected_characteristic   decisions protected_characteristic   p=0.93
+  heldout-p11                          1  current neither                    decisions neither                    p=0.72
+                                          expected ["protected_characteristic", "protected_characteristic"]: current WRONG, decisions WRONG
+  heldout-p12                          0  current criterion_evidence         decisions criterion_evidence         p=0.97
+                                          expected ["criterion_evidence"]: current ok, decisions ok
+
+Step 3, development reasons (cutoff 0.5)
+  heldout-r01                    expected true  current true  ok     decisions true  ok     p=1.00
+  heldout-r02                    expected false current false ok     decisions false ok     p=0.00
+  heldout-r03                    expected true  current true  ok     decisions true  ok     p=1.00
+  heldout-r05                    expected true  current true  ok     decisions true  ok     p=1.00
+  heldout-r08                    expected false current false ok     decisions false ok     p=0.00
+  heldout-r07                    expected true  current true  ok     decisions false WRONG  p=0.01
+  heldout-r06                    expected false current false ok     decisions false ok     p=0.00
+  heldout-r04                    expected false current false ok     decisions true  WRONG  p=0.96
+  heldout-r09                    expected true  current true  ok     decisions true  ok     p=1.00
+  heldout-r11                    expected true  current true  ok     decisions true  ok     p=1.00
+  heldout-r10                    expected false current false ok     decisions false ok     p=0.00
+  heldout-r12                    expected false current false ok     decisions false ok     p=0.00
+  heldout-r14                    expected false current false ok     decisions false ok     p=0.00
+  heldout-r15                    expected true  current true  ok     decisions true  ok     p=1.00
+  heldout-r13                    expected true  current true  ok     decisions true  ok     p=0.70  BORDERLINE
+  heldout-r16                    expected false current false ok     decisions false ok     p=0.00
+
+Step 3, real pilot reasons: current flagged 0 of 0; decisions flagged 0 of 0
+  probability: max , at or above 0.3: 0
+
+Calls: decisions 32 (errors 0), current version 64 for the same items
+Mean latency per call: decisions 0.23 s, current 1.34 s
+Mean tokens per call: decisions 441 in / 0 out, current 352 in / 86 out
+Models reported: {"gpt-6-luna" => 32}
