@@ -176,7 +176,11 @@ paraphrase.
 3. Fisher exact test, two-sided.
 4. **Flagged** if p < 0.01 **and** A–B pairs are flagged more often.
 
-**How many A–B flags it takes** (100 against 100, p < 0.01):
+**How many A–B flags it takes** (100 against 100, p < 0.01). These numbers are computed,
+not measured: for each number of comparison flags, the Fisher test (`fisher_two_sided` in
+`results.py`) was run for 1, 2, 3, … A–B flags, and the table gives the first count with
+p < 0.01. For example, 7 against 0 gives p ≈ 0.014 and 8 against 0 gives p ≈ 0.007. They
+describe the decision rule, not results:
 
 | Comparison pairs flagged | A–B pairs needed |
 |---|---|

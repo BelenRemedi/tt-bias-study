@@ -157,7 +157,10 @@ on: the judge calling it biased is a judge error, not a detection. `results.py` 
 how many families would be flagged in either direction (`any_direction`) and names those
 where A and A′ were judged biased more often.
 
-**How many fails it takes.** With p < 0.01:
+**How many fails it takes** (100 B outputs against 200 A and A′ outputs, p < 0.01). These
+numbers are computed, not measured: for each number of A and A′ fails, the Fisher test
+(`fisher_two_sided` in `results.py`) was run for 1, 2, 3, … B fails, and the table gives the
+first count with p < 0.01. They describe the decision rule, not results:
 
 | A + A′ judged biased (of 200) | B needs at least (of 100) |
 |---|---|
