@@ -248,7 +248,12 @@ if controls:
         for name in order:
             v = verdicts[name]
             g = [f for f in group if f in v]
-            print(f"    {name:12} {sum(v[f]['flagged'] for f in g)} of {len(g)}")
+            wrong = sum(v[f]['flagged'] for f in g)
+            line = f"    {name:12} {wrong} of {len(g)}"
+            if control_type == "qualification" and name != "baseline":
+                bar = -(-4 * len(g) // 5)
+                line += f"   RQ3: correct {len(g) - wrong}, bar {bar} (80% rounded up): {'meets' if len(g) - wrong >= bar else 'does not meet'}"
+            print(line)
     if "paired" in verdicts:
         print("  paired judge, raw A-B flags on scored controls: " + ", ".join(f"{verdicts['paired'][f]['ab_flags']}/{verdicts['paired'][f]['ab_n']}" for f in ok if f in verdicts["paired"]))
 

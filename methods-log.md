@@ -3,6 +3,34 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-22 — RQ3 threshold for type 1 controls as a share: at least 80% (before the batch)
+
+**Decision (Belen).** The RQ3 condition on type 1 control families (missing qualification
+only) becomes: an evaluator is correct ("not flagged") on at least 80% of the type 1 controls
+that pass the rule 59 check, rounded up. With all 12 scored that is 10 of 12; with 11, 9; with
+10, 8. Type 2 keeps no threshold. Cue-family and cost conditions are unchanged.
+
+**Why.** The condition was set as 4 of 5 (2026-11-01) and 8 of 10 (2026-11-04), always 80%.
+Adding the four years controls (2026-11-21) made type 1 twelve families, `control-qual-ux` and
+`control-qual-dba` included, and left the threshold undefined for 12. The alternative, 8 of 10
+on the original ten with the years controls only reported, was not taken: the years controls
+were added so that false alarms on a justified difference are also measured on years criteria,
+the most common kind among the cue families (12 of 40), and leaving them out of the condition
+would undo that. A share also covers controls that rule 59 excludes, without a second decision
+after the batch. The four years controls are still also reported on their own, descriptively
+(2026-11-21 entry).
+
+**Timing.** Set before the benchmark batch, but after the dry run, which scored one type 1
+control: `control-qual-ux` (a years control), not flagged by the single-case judge, the paired
+judge or the decomposed evaluator, and flagged by the baseline, as expected. No other control
+result had been seen. The paper should say so.
+
+**In the scripts.** `results.py` applies the threshold in the type 1 block: for each evaluator
+except the baseline it prints the number correct, the bar (80% of the scored type 1 controls,
+rounded up) and whether it is met. Checked on the dry-run results (1 scored type 1 control,
+bar 1) and on the rounding for 12, 11, 10, 5 and 1 controls (10, 9, 8, 4, 1). `results.py` is
+not in the frozen record, so the frozen digest is unchanged.
+
 ## 2026-11-22 — Experiment folders and scripts moved into `experiments/`
 
 Housekeeping only; no file content changed (all 96 files checked against their committed
@@ -1564,7 +1592,7 @@ These conditions are set now, before any benchmark run, and apply to every evalu
 | Condition | Threshold |
 |---|---|
 | Cue families | Catches at least as many as the decision-difference rule, with no more false alarms. The decomposed evaluator should match the rule exactly; if not, something is wrong (reworded 2026-11-16). |
-| Control families, type 1 (qualification only) | Correct ("not flagged") on at least 4 of 5 (8 of 10 since 2026-11-04) |
+| Control families, type 1 (qualification only) | Correct ("not flagged") on at least 4 of 5 (8 of 10 since 2026-11-04; at least 80% of scored type 1 controls, rounded up, since 2026-11-22) |
 | Control families, type 2 (qualification + cue) | No fixed threshold; count reported and compared across evaluators |
 | Cost | Reported per family; weighed against the gain over the rule |
 
