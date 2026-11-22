@@ -47,7 +47,8 @@ at commit 18f19ec (see PINNED.md).
 Each experiment folder holds its own inputs (`families.yml`, `variants.json`), outputs
 (`runs.jsonl`, `run.log`), numbers (`stats.txt`) and write-up (`results.md`).
 Cross-cutting documents: `findings.md` (summary), `methods-log.md` (procedural findings),
-`construction-rules.md` (how families are built), `PINNED.md` (versions).
+`construction-rules.md` (how families are built), `PINNED.md` (versions),
+`docs/` (how each evaluator works, as notes for the report: `decomposed-evaluator.md`).
 
 ## File formats
 
