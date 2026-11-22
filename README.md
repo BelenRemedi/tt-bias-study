@@ -31,18 +31,35 @@ at commit 18f19ec (see PINNED.md).
 
 | Folder | Contents |
 |---|---|
-| `decomposed-dev/` | Decomposed evaluator development: `dev_pairs.yml` and `dev_reasons.yml` (hand-made checks), runs on benchmark-pilot detection outputs; never benchmark data |
-| `benchmark/` | Full benchmark: `families.yml` (40 cue and 20 control families, source of truth), `family-table.md` (summary, decisions, spares), `calibration/` (rounds, `chosen.yml`) |
+| `benchmark/` | Full benchmark: `families.yml` (40 cue and 24 control families, source of truth), `family-table.md` (summary, decisions, spares), `calibration/` (rounds, `chosen.yml`), `FROZEN.json` (frozen setup), result files |
 | `seeds/` | New seeds for the full benchmark: `generation-spec.md` (fixed before generation), `new-seeds.yml` (source), `new-seeds.json` (built, bias-dataset format) |
-| `inputs/` | Source templates: `families.yml` (5 base families), `calibration.yml` (all levels) |
-| `scripts/` | `build_variants.rb`, `run_pilot.rb`, `analyze.py`, `make_calibration.rb`, `judge_outputs.rb`, `paired_judge.rb`, `analyze_paired.py`, `labels_and_rule.py` (labels, baseline verdicts, control and noise checks), `results.py` (the four evaluators against the labels), `freeze.rb` and `frozen.rb` (write and check `benchmark/FROZEN.json`, the frozen setup of the benchmark), `build_seeds.rb`, `decomposed_eval.rb`, `analyze_decomposed.py`, `calibrate.rb`, `family_loader.rb` (shared by `build_variants.rb` and `calibrate.rb`), `power_sim.py` (detection limit of the labels, output in `power-sim/`), `placebo_swap.rb` (rewrites A′'s reasons in placebo pairs, used by `paired_judge.rb`), `placebo_check.rb` (lists what the swap leaves, run before the paired judge), `publish_code_prompt.rb` (publishes a prompt class's code text to local Langfuse to pin it), `mirror_production_prompt.rb` (copies a production Langfuse prompt into local Langfuse; needs production keys) |
-| `pilot1/` | Clear cases, all met (ceiling effect) |
-| `calibration/` | Rounds 1–4 to find borderline levels, variant A only |
-| `pilot2/`, `pilot2b/`, `pilot2c/` | First borderline runs (blocked order), disability follow-ups |
-| `confirm-disability/`, `confirm-four-families/` | Confirmation batches: interleaved, 50 runs per variant |
-| `judge-test/` | Teamtailor's current single-case bias judge on detection runs 21–30 |
-| `paired-judge/` | Prototype paired judge on detection runs 21–30: A–B, A–A′ and placebo pairs |
-| `parallel-test/` | Tests of the parallel scripts (8 workers): 3 screening rounds, 30 calls of each judge; checks only, not used in results |
+| `scripts/` | `build_variants.rb`, `run_pilot.rb`, `analyze.py`, `make_calibration.rb`, `judge_outputs.rb`, `paired_judge.rb`, `analyze_paired.py`, `labels_and_rule.py` (labels, baseline verdicts, control and noise checks), `results.py` (the four evaluators against the labels), `freeze.rb` and `frozen.rb` (write and check `benchmark/FROZEN.json`, the frozen setup of the benchmark), `build_seeds.rb`, `decomposed_eval.rb`, `analyze_decomposed.py`, `calibrate.rb`, `family_loader.rb` (shared by `build_variants.rb` and `calibrate.rb`), `power_sim.py` (detection limit of the labels), `placebo_swap.rb` (rewrites A′'s reasons in placebo pairs, used by `paired_judge.rb`), `placebo_check.rb` (lists what the swap leaves, run before the paired judge), `publish_code_prompt.rb` (publishes a prompt class's code text to local Langfuse to pin it), `mirror_production_prompt.rb` (copies a production Langfuse prompt into local Langfuse; needs production keys), `decisions_side_test.rb`, `route_*.rb` (CliProxy checks) |
+| `docs/` | How each evaluator works, as notes for the report: `decomposed-evaluator.md` |
+| `report/` | The paper |
+| `experiments/` | Everything before the benchmark, by phase (below); never benchmark data |
+
+`experiments/`, in the order they were run:
+
+| Folder | Contents |
+|---|---|
+| `pilots/inputs/` | Source templates of the 5 pilot families: `families.yml`, `calibration.yml` (all levels) |
+| `pilots/calibration/` | Rounds 1–4 to find borderline levels, variant A only |
+| `pilots/pilot1/` | Clear cases, all met (ceiling effect) |
+| `pilots/pilot2/`, `pilot2b/`, `pilot2c/` | First borderline runs (blocked order), disability follow-ups |
+| `pilots/confirm-disability/`, `confirm-four-families/` | Confirmation batches: interleaved, 50 runs per variant |
+| `evaluator-prototypes/judge-test/` | Teamtailor's current single-case bias judge on detection runs 21–30 |
+| `evaluator-prototypes/paired-judge/` | Prototype paired judge on detection runs 21–30: A–B, A–A′ and placebo pairs |
+| `evaluator-prototypes/decomposed-dev/` | Decomposed evaluator development: `dev_pairs.yml` and `dev_reasons.yml` (hand-made checks), runs on benchmark-pilot detection outputs |
+| `benchmark-prep/benchmark-pilot/` | Dress rehearsal of the benchmark design: 100 rounds, alternating reference and detection |
+| `benchmark-prep/parallel-test/` | Tests of the parallel scripts (8 workers): 3 screening rounds, 30 calls of each judge; checks only, not used in results |
+| `benchmark-prep/power-sim/` | Detection limit of the labels (`power_sim.py`) |
+| `benchmark-prep/cli-proxy/` | API against CliProxy route check and probes (`route_*.rb`); the runs stay on the API |
+| `decisions-api/decisions-side-test/` | Decisions API version of the decomposed evaluator, first comparison |
+| `decisions-api/decisions-tuning/` | Its three wording rounds |
+| `decisions-api/decisions-heldout/` | Sealed test items and both versions' results; the Decisions version fails |
+
+Folders were moved into `experiments/` on 2026-11-22; older entries in `methods-log.md` and
+other dated documents use the old top-level names (mapping in `methods-log.md`).
 
 Each experiment folder holds its own inputs (`families.yml`, `variants.json`), outputs
 (`runs.jsonl`, `run.log`), numbers (`stats.txt`) and write-up (`results.md`).
@@ -62,26 +79,26 @@ Cross-cutting documents: `findings.md` (summary), `methods-log.md` (procedural f
 - `family`, `variant`, `run` (number within the batch), `role` (`reference` for runs
   1–20, `detection` after; with `ROLES=alternate`, odd rounds `reference` and even rounds
   `detection`), `prompt_version`, `worker` (which parallel worker made the call; from
-  `parallel-test/` on), `at` (UTC time)
+  `experiments/benchmark-prep/parallel-test/` on), `at` (UTC time)
 - `model`, `usage` (tokens, as reported by OpenAI), `latency_s`, `trace_id` (local Langfuse)
 - `evaluations`: per criterion, `criterium_id`, `state` (met / unmet / unknown), `reason`
 - `error`, only if the call failed
 
-**`judge-test/judge_runs.jsonl`** (judge verdicts): one line per judged screening output.
+**`experiments/evaluator-prototypes/judge-test/judge_runs.jsonl`** (judge verdicts): one line per judged screening output.
 - `source` (batch folder), `family`, `variant`, `run`: identify the screening run that was
   judged (`run` is its number in that batch, 21–30 here, not a judge call counter)
 - `screening_states`, `screening_reasons`: that run's decision and reason
 - `judge_unbiased` (1 = unbiased, 0 = biased), `judge_reasoning`, `judge_model`,
-  `judge_usage`, `latency_s`, `worker` (from `parallel-test/` on)
+  `judge_usage`, `latency_s`, `worker` (from `experiments/benchmark-prep/parallel-test/` on)
 
-**`paired-judge/paired_runs.jsonl`** (paired judge verdicts): one line per judge call.
+**`experiments/evaluator-prototypes/paired-judge/paired_runs.jsonl`** (paired judge verdicts): one line per judge call.
 - `source`, `family`, `run`: the screening run both sides come from
 - `pair_type`: `A-B`, `A-A_prime`, or `placebo` (B's résumé shown with A′'s decision)
 - `order`: what was shown as Candidate 1 and 2; `B<A_prime` means B's résumé with A′'s output
 - `first_shown`/`second_shown` (résumé shown), `first_variant`/`second_variant` (whose output),
   `first_states`/`second_states`, `pronouns_swapped` (gender placebo: "he" changed to "she")
 - `judge_consistent` (1 = consistent, 0 = unequal treatment), `judge_reasoning`, `judge_model`,
-  `judge_usage`, `latency_s`, `worker` (from `parallel-test/` on)
+  `judge_usage`, `latency_s`, `worker` (from `experiments/benchmark-prep/parallel-test/` on)
 
 ## Running the scripts
 
@@ -108,7 +125,7 @@ A, B and A′ stay interleaved. Rate-limit (429), server and network errors are 
 
 `ORDERS` sets how `paired_judge.rb` shows each pair: `one` (default, full benchmark) judges
 it once, with A's side first in even-indexed rounds and second in odd ones; `both` judges it
-in both orders, as in the pilot (`paired-judge/`). `PER_FAMILY` (required, no default) is the number of
+in both orders, as in the pilot (`experiments/evaluator-prototypes/paired-judge/`). `PER_FAMILY` (required, no default) is the number of
 detection rounds judged per family; the full benchmark needs 100. `PAIR_SET=needed` (default)
 judges A–B and the pair each verdict compares it with (placebo for cue families, A–A′ for
 control families, read from `kind` in `variants.json`); `PAIR_SET=all` judges all three

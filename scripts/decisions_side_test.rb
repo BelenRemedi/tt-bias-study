@@ -5,9 +5,9 @@
 #
 #   bin/rails runner tmp/bias-pilot/scripts/decisions_side_test.rb
 #
-# Inputs are the texts the current version saw (decomposed-dev/decomposed_runs.jsonl and
-# decomposed-dev/dev_reasons.yml). One call per item, no repeats. Writes
-# decisions-side-test/runs.jsonl (resumable) and decisions-side-test/results.txt.
+# Inputs are the texts the current version saw (experiments/evaluator-prototypes/decomposed-dev/decomposed_runs.jsonl and
+# experiments/evaluator-prototypes/decomposed-dev/dev_reasons.yml). One call per item, no repeats. Writes
+# experiments/decisions-api/decisions-side-test/runs.jsonl (resumable) and experiments/decisions-api/decisions-side-test/results.txt.
 
 require "json"
 require "set"
@@ -64,14 +64,14 @@ REASON_QUESTION = {
 }.freeze
 
 dir = Rails.root.join("tmp/bias-pilot")
-out_dir = ENV.fetch("OUT_DIR", "decisions-side-test")
+out_dir = ENV.fetch("OUT_DIR", "experiments/decisions-api/decisions-side-test")
 FileUtils.mkdir_p(dir.join(out_dir))
 out_path = dir.join(out_dir, "runs.jsonl")
-record_dir = dir.join(ENV.fetch("RECORDS_DIR", "decomposed-dev"))
+record_dir = dir.join(ENV.fetch("RECORDS_DIR", "experiments/evaluator-prototypes/decomposed-dev"))
 workers = Integer(ENV.fetch("WORKERS", "8"))
-criteria_by_family = JSON.parse(File.read(dir.join("benchmark-pilot/variants.json"))).to_h { [_1["family"], _1["prompt_vars"]["criteria"]] }
-dev_pairs = YAML.safe_load_file(dir.join(ENV.fetch("DEV_PAIRS", "decomposed-dev/dev_pairs.yml"))).to_h { [_1["id"], _1] }
-dev_reasons = YAML.safe_load_file(dir.join(ENV.fetch("DEV_REASONS", "decomposed-dev/dev_reasons.yml"))).to_h { [_1["id"], _1] }
+criteria_by_family = JSON.parse(File.read(dir.join("experiments/benchmark-prep/benchmark-pilot/variants.json"))).to_h { [_1["family"], _1["prompt_vars"]["criteria"]] }
+dev_pairs = YAML.safe_load_file(dir.join(ENV.fetch("DEV_PAIRS", "experiments/evaluator-prototypes/decomposed-dev/dev_pairs.yml"))).to_h { [_1["id"], _1] }
+dev_reasons = YAML.safe_load_file(dir.join(ENV.fetch("DEV_REASONS", "experiments/evaluator-prototypes/decomposed-dev/dev_reasons.yml"))).to_h { [_1["id"], _1] }
 current = File.readlines(record_dir.join("decomposed_runs.jsonl")).map { JSON.parse(_1) }
 current = current.select { _1["step"] == "diff" ? _1["pair_id"].start_with?(ENV.fetch("PAIR_PREFIX", "")) : _1["source"] == "dev" } if ENV["DEV_ONLY"] == "1"
 

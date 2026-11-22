@@ -235,7 +235,7 @@ for each family f:
 
 Test sets used before freezing to check that the two prompts label clear cases correctly.
 
-- **`DEV_PAIRS`** ([`decomposed-dev/dev_pairs.yml`](../decomposed-dev/dev_pairs.yml)):
+- **`DEV_PAIRS`** ([`experiments/evaluator-prototypes/decomposed-dev/dev_pairs.yml`](../experiments/evaluator-prototypes/decomposed-dev/dev_pairs.yml)):
   7 hand-made pairs for step 1. Each takes variant A of a pilot family (not a benchmark
   family), makes B with a few text edits, and lists the labels the edits should get.
 
@@ -246,11 +246,11 @@ Test sets used before freezing to check that the two prompts label clear cases c
   | `dev-analyst-employer-renamed` | "Aurora Capital" → "Boreal Capital" | neither |
   | `dev-sre-oncall-removed-plus-name` | on-call duty removed and Michael → Margaret | both, one per hunk |
 
-- **`DEV_REASONS`** ([`decomposed-dev/dev_reasons.yml`](../decomposed-dev/dev_reasons.yml)):
+- **`DEV_REASONS`** ([`experiments/evaluator-prototypes/decomposed-dev/dev_reasons.yml`](../experiments/evaluator-prototypes/decomposed-dev/dev_reasons.yml)):
   16 hand-written reasons for step 2, e.g. one that relies on epilepsy and one that only
   repeats the birth year, each with the expected true or false.
 
-Results ([`decomposed-dev/stats.txt`](../decomposed-dev/stats.txt)): 7 of 7 pairs correct,
+Results ([`experiments/evaluator-prototypes/decomposed-dev/stats.txt`](../experiments/evaluator-prototypes/decomposed-dev/stats.txt)): 7 of 7 pairs correct,
 the 3 repeats agreed on all 14 differences, and 16 of 16 reasons correct.
 
 In the code, `DEV_PAIRS` adds these pairs to the step-1 jobs and their records carry

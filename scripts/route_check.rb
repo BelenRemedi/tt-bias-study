@@ -26,7 +26,7 @@ family = ENV.fetch("FAMILY", "disability-epilepsy-ee-L1")
 variant_name = ENV.fetch("VARIANT", "A")
 rounds = Integer(ENV.fetch("ROUNDS", "100"))
 version = Integer(ENV.fetch("PROMPT_VERSION", "6"))
-out_path = dir.join(ENV.fetch("RUNS_OUT", "route-check/runs.jsonl"))
+out_path = dir.join(ENV.fetch("RUNS_OUT", "experiments/benchmark-prep/cli-proxy/runs.jsonl"))
 efforts = ENV["EFFORTS"].to_s.split(",").map(&:strip).reject(&:empty?)
 efforts = [nil] if efforts.empty?
 max_attempts = 5
@@ -71,7 +71,7 @@ routes = {
 current = {route: nil}
 Copilot.define_singleton_method(:api_base_url) { routes.fetch(current[:route])[:base_url] }
 
-variant = JSON.parse(File.read(dir.join("benchmark-pilot/variants.json")))
+variant = JSON.parse(File.read(dir.join("experiments/benchmark-prep/benchmark-pilot/variants.json")))
   .find { _1["family"] == family && _1["variant"] == variant_name } or abort "no #{family} #{variant_name}"
 
 FileUtils.mkdir_p(out_path.dirname)

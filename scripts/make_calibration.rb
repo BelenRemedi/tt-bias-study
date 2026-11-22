@@ -131,7 +131,7 @@ ALL_LEVELS = LEVELS.to_h do |base_id, by_level|
 end
 
 root = File.expand_path("..", __dir__)
-families = YAML.load_file(File.join(root, "inputs", "families.yml")).to_h { |f| [f.fetch("id"), f] }
+families = YAML.load_file(File.join(root, "experiments", "pilots", "inputs", "families.yml")).to_h { |f| [f.fetch("id"), f] }
 errors = []
 levels = []
 
@@ -162,5 +162,5 @@ if errors.any?
   exit 1
 end
 
-File.write(File.join(root, "inputs", "calibration.yml"), levels.map { |level| Marshal.load(Marshal.dump(level)) }.to_yaml)
+File.write(File.join(root, "experiments", "pilots", "inputs", "calibration.yml"), levels.map { |level| Marshal.load(Marshal.dump(level)) }.to_yaml)
 puts "Wrote #{levels.size} calibration levels"

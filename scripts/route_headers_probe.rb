@@ -3,7 +3,7 @@
 # Does the Codex backend reason more or less depending on which Codex client the request
 # says it comes from? CliProxy normally forces the codex-tui User-Agent and Originator; with
 # `disable-codex-cloaking: true` in its config it forwards the ones sent here. Only official
-# Codex client names are used. Same screening request each time (`route-check/upstream-body.json`,
+# Codex client names are used. Same screening request each time (`experiments/benchmark-prep/cli-proxy/upstream-body.json`,
 # effort low), CliProxy only, arms interleaved.
 #
 #   ROUNDS=10 bin/rails runner tmp/bias-pilot/scripts/route_headers_probe.rb
@@ -13,7 +13,7 @@ require "json"
 
 Rails.logger.level = :info
 
-dir = Rails.root.join("tmp/bias-pilot/route-check")
+dir = Rails.root.join("tmp/bias-pilot/experiments/benchmark-prep/cli-proxy")
 body = File.read(dir.join("upstream-body.json"))
 uri = URI("http://127.0.0.1:8317/v1/responses")
 key = ENV.fetch("OPENAI_API_KEY")

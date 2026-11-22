@@ -3,7 +3,7 @@
 # Applies the placebo swap to A′'s real reasons and lists what still points to A's cue.
 # No API calls. Run before the paired judge, on the batch the judge will use.
 #
-#   SOURCE=benchmark-pilot ruby scripts/placebo_check.rb
+#   SOURCE=experiments/benchmark-prep/benchmark-pilot ruby scripts/placebo_check.rb
 #
 # SOURCE is a folder with variants.json and runs.jsonl. ROLE (default detection) and
 # FAMILIES (comma-separated, default all cue families) narrow it down.

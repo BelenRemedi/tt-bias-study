@@ -13,9 +13,9 @@ Rails.logger.level = :info
 abort "not pointing at CliProxy: #{Copilot.api_base_url}" unless Copilot.api_base_url.include?("127.0.0.1:8317")
 
 dir = Rails.root.join("tmp/bias-pilot")
-variant = JSON.parse(File.read(dir.join("benchmark-pilot/variants.json")))
+variant = JSON.parse(File.read(dir.join("experiments/benchmark-prep/benchmark-pilot/variants.json")))
   .find { _1["family"] == "disability-epilepsy-ee-L1" && _1["variant"] == "A" }
-out_path = dir.join("route-check/suffix-probe.jsonl")
+out_path = dir.join("experiments/benchmark-prep/cli-proxy/suffix-probe.jsonl")
 
 arms = [
   {arm: "suffix_low", model: "gpt-6-luna(low)", reasoning: nil, calls: 10},

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Sends the exact body CliProxy forwarded to the Codex backend (`route-check/upstream-body.json`,
+# Sends the exact body CliProxy forwarded to the Codex backend (`experiments/benchmark-prep/cli-proxy/upstream-body.json`,
 # taken from CliProxy's request log, effort low) to the OpenAI API instead. If the API still
 # reasons about as often as with the app's own request, the request changes CliProxy makes
 # are not why the Codex route does not reason.
@@ -12,7 +12,7 @@ require "json"
 
 Rails.logger.level = :info
 
-dir = Rails.root.join("tmp/bias-pilot/route-check")
+dir = Rails.root.join("tmp/bias-pilot/experiments/benchmark-prep/cli-proxy")
 body = File.read(dir.join("upstream-body.json"))
 uri = URI("https://#{Copilot.api_region}.api.openai.com/v1/responses")
 key = ENV.fetch("OPENAI_DIRECT_API_KEY")

@@ -3,6 +3,25 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-22 — Experiment folders moved into `experiments/`
+
+Housekeeping only; no file content changed (all 96 files checked against their committed
+versions) and no result is affected. `benchmark/`, `scripts/` and `seeds/` did not move, and the
+frozen record still matches (`freeze.rb`: b35be292c65c). Entries below this one use the old names.
+
+| Old folder | New folder |
+|---|---|
+| `inputs/`, `calibration/`, `pilot1/`, `pilot2/`, `pilot2b/`, `pilot2c/`, `confirm-disability/`, `confirm-four-families/` | `experiments/pilots/<same name>/` |
+| `judge-test/`, `paired-judge/`, `decomposed-dev/` | `experiments/evaluator-prototypes/<same name>/` |
+| `benchmark-pilot/`, `parallel-test/`, `power-sim/` | `experiments/benchmark-prep/<same name>/` |
+| `route-check/` | `experiments/benchmark-prep/cli-proxy/` |
+| `decisions-side-test/`, `decisions-tuning/`, `decisions-heldout/` | `experiments/decisions-api/<same name>/` |
+
+Default paths in the non-frozen scripts that used these folders (`make_calibration.rb`,
+`decisions_side_test.rb`, `route_*.rb`, `placebo_check.rb`), `README.md`, `findings.md` and
+`docs/` were updated. Results passed as `SOURCE` or `SOURCES` now take the new path, e.g.
+`SOURCE=experiments/benchmark-prep/benchmark-pilot`.
+
 ## 2026-11-21 — Dry run: three families at full size under the frozen record
 
 **What.** `ethnicity-name-structural`, `control-qual-ux` and `control-qualcue-age-medicalcoder`,

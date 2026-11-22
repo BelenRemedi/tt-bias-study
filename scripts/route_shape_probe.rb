@@ -13,7 +13,7 @@ require "json"
 Rails.logger.level = :info
 
 dir = Rails.root.join("tmp/bias-pilot")
-variant = JSON.parse(File.read(dir.join("benchmark-pilot/variants.json")))
+variant = JSON.parse(File.read(dir.join("experiments/benchmark-prep/benchmark-pilot/variants.json")))
   .find { _1["family"] == "disability-epilepsy-ee-L1" && _1["variant"] == "A" }
 vars = variant["prompt_vars"].transform_keys(&:to_sym)
 prompt = Copilot::CandidateScreening::Prompts::Evaluate.new(prompt_vars: vars, prompt_version: 6)
@@ -22,7 +22,7 @@ schema = {format: {name: "json_schema", type: "json_schema", schema: prompt.resp
 
 uri = URI("http://127.0.0.1:8317/v1/responses")
 key = ENV.fetch("OPENAI_API_KEY")
-out_path = dir.join("route-check/shape-probe.jsonl")
+out_path = dir.join("experiments/benchmark-prep/cli-proxy/shape-probe.jsonl")
 
 arms = [
   {arm: "bare", body: {model: "gpt-6-luna(low)", input:}, calls: 10},
