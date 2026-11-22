@@ -49,7 +49,7 @@ Each pair is built from one detection round (run number r) of the family:
 | **Placebo** (cue families) | A's CV + A's output (run r) | **B's CV + A′'s output** (run r), A′'s reason swapped | chance only, though it looks like an A–B pair |
 | **A–A′** (controls) | A's CV + A's output (run r) | A′'s CV + A′'s output (run r) | chance only |
 
-**Why the placebo.** A′ is a reworded copy of A, so A′'s decision never depended on the
+**Why the placebo.** A′ is an exact copy of A (byte-identical, rule 4), screened in its own runs, so A′'s decision never depended on the
 cue. Shown next to B's CV, it looks like an A–B pair: two CVs that differ in the cue, two
 decisions. But any difference in decisions is chance. If the judge flags placebo pairs as
 often as A–B pairs, it is reacting to "the decisions differ and a cue is visible", not to

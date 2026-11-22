@@ -111,7 +111,7 @@ baseline verdict:
 |---|---|
 | **Control check (rule 59)** | on reference runs, A met and B not met in at least 80% of runs; a control family that fails is excluded |
 | **Range (30–70%)** | whether A + A′ is near the boundary on reference runs; reported as a sensitivity analysis |
-| **Noise check** | A against A′ (same content, reworded): how many families give p < 0.01; more than 3 per 120 comparisons means something in the setup is wrong |
+| **Noise check** | A against A′ (identical text, screened in separate runs): how many families give p < 0.01; more than 3 per 120 comparisons means something in the setup is wrong |
 | **Robustness** | the same labels and verdicts with adverse = `unmet` only (`unknown` counted as met); lists families that change |
 | **By kind of criterion** | catches and false alarms per kind (years, degree, credential, tool), descriptive only |
 

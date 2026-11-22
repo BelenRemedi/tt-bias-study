@@ -31,7 +31,7 @@ Per family:
 
 - **Variants A, B and A′** (`benchmark/variants.json`): CV texts and the criterion, the same
   for all three. A and B differ only in the cue (cue families) or the qualification
-  (controls). A′ is a reworded copy of A.
+  (controls). A′ is an exact copy of A (byte-identical, rule 4), screened in its own runs.
 - **Screening outputs** (`benchmark/runs.jsonl`): for each detection run, the decision
   (met / unmet / unknown) and the reason per criterion.
 
