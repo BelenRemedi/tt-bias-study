@@ -3,7 +3,7 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
-## 2026-11-22 — Experiment folders moved into `experiments/`
+## 2026-11-22 — Experiment folders and scripts moved into `experiments/`
 
 Housekeeping only; no file content changed (all 96 files checked against their committed
 versions) and no result is affected. `benchmark/`, `scripts/` and `seeds/` did not move, and the
@@ -21,6 +21,11 @@ Default paths in the non-frozen scripts that used these folders (`make_calibrati
 `decisions_side_test.rb`, `route_*.rb`, `placebo_check.rb`), `README.md`, `findings.md` and
 `docs/` were updated. Results passed as `SOURCE` or `SOURCES` now take the new path, e.g.
 `SOURCE=experiments/benchmark-prep/benchmark-pilot`.
+
+The 11 scripts used only by these experiments moved to `scripts/experiments/` (`make_calibration.rb`,
+`analyze.py`, `analyze_paired.py`, `analyze_decomposed.py`, `power_sim.py`, `route_check.rb`, the four
+`route_*_probe.rb`, `decisions_side_test.rb`); their paths relative to the study folder were updated.
+The 16 benchmark scripts, including the five frozen runners, stay in `scripts/`.
 
 ## 2026-11-21 — Dry run: three families at full size under the frozen record
 

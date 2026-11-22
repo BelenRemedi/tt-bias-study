@@ -5,7 +5,7 @@
 # compiled screening input straight to CliProxy with a minimal body, effort as a model
 # suffix the way Teamtailor/agentailor does it.
 #
-#   bin/rails runner tmp/bias-pilot/scripts/route_shape_probe.rb
+#   bin/rails runner tmp/bias-pilot/scripts/experiments/route_shape_probe.rb
 
 require "net/http"
 require "json"

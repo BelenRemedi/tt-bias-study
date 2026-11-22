@@ -6,7 +6,7 @@
 # Codex client names are used. Same screening request each time (`experiments/benchmark-prep/cli-proxy/upstream-body.json`,
 # effort low), CliProxy only, arms interleaved.
 #
-#   ROUNDS=10 bin/rails runner tmp/bias-pilot/scripts/route_headers_probe.rb
+#   ROUNDS=10 bin/rails runner tmp/bias-pilot/scripts/experiments/route_headers_probe.rb
 
 require "net/http"
 require "json"

@@ -3,8 +3,8 @@
 # Same screening input sent through the OpenAI API and through CliProxy, interleaved
 # round by round in one batch (methods log 2026-11-14 and 2026-11-16).
 #
-#   ROUNDS=100 bin/rails runner tmp/bias-pilot/scripts/route_check.rb
-#   REPORT=1 bin/rails runner tmp/bias-pilot/scripts/route_check.rb   counts per effort and route
+#   ROUNDS=100 bin/rails runner tmp/bias-pilot/scripts/experiments/route_check.rb
+#   REPORT=1 bin/rails runner tmp/bias-pilot/scripts/experiments/route_check.rb   counts per effort and route
 #   EFFORTS=low,medium,high ...   every round runs each effort on both routes. The API gets the
 #                                 effort in the `reasoning` field; CliProxy gets it as a model
 #                                 suffix ("gpt-6-luna(low)") and no field, the way

@@ -3,7 +3,7 @@
 # Side test: the decomposed evaluator's two model steps through OpenAI's Decisions API, on the
 # items the current version was developed on. Not part of the benchmark or the frozen setup.
 #
-#   bin/rails runner tmp/bias-pilot/scripts/decisions_side_test.rb
+#   bin/rails runner tmp/bias-pilot/scripts/experiments/decisions_side_test.rb
 #
 # Inputs are the texts the current version saw (experiments/evaluator-prototypes/decomposed-dev/decomposed_runs.jsonl and
 # experiments/evaluator-prototypes/decomposed-dev/dev_reasons.yml). One call per item, no repeats. Writes

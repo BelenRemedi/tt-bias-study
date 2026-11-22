@@ -4,7 +4,7 @@
 # suffix ("gpt-6-luna(low)", the way Teamtailor/agentailor does it) instead of the
 # `reasoning` field? Proxy only, same input as route_check.rb.
 #
-#   bin/rails runner tmp/bias-pilot/scripts/route_suffix_probe.rb
+#   bin/rails runner tmp/bias-pilot/scripts/experiments/route_suffix_probe.rb
 
 require "json"
 

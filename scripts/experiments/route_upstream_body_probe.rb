@@ -5,7 +5,7 @@
 # reasons about as often as with the app's own request, the request changes CliProxy makes
 # are not why the Codex route does not reason.
 #
-#   CALLS=10 bin/rails runner tmp/bias-pilot/scripts/route_upstream_body_probe.rb
+#   CALLS=10 bin/rails runner tmp/bias-pilot/scripts/experiments/route_upstream_body_probe.rb
 
 require "net/http"
 require "json"

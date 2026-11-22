@@ -33,7 +33,8 @@ at commit 18f19ec (see PINNED.md).
 |---|---|
 | `benchmark/` | Full benchmark: `families.yml` (40 cue and 24 control families, source of truth), `family-table.md` (summary, decisions, spares), `calibration/` (rounds, `chosen.yml`), `FROZEN.json` (frozen setup), result files |
 | `seeds/` | New seeds for the full benchmark: `generation-spec.md` (fixed before generation), `new-seeds.yml` (source), `new-seeds.json` (built, bias-dataset format) |
-| `scripts/` | `build_variants.rb`, `run_pilot.rb`, `analyze.py`, `make_calibration.rb`, `judge_outputs.rb`, `paired_judge.rb`, `analyze_paired.py`, `labels_and_rule.py` (labels, baseline verdicts, control and noise checks), `results.py` (the four evaluators against the labels), `freeze.rb` and `frozen.rb` (write and check `benchmark/FROZEN.json`, the frozen setup of the benchmark), `build_seeds.rb`, `decomposed_eval.rb`, `analyze_decomposed.py`, `calibrate.rb`, `family_loader.rb` (shared by `build_variants.rb` and `calibrate.rb`), `power_sim.py` (detection limit of the labels), `placebo_swap.rb` (rewrites A′'s reasons in placebo pairs, used by `paired_judge.rb`), `placebo_check.rb` (lists what the swap leaves, run before the paired judge), `publish_code_prompt.rb` (publishes a prompt class's code text to local Langfuse to pin it), `mirror_production_prompt.rb` (copies a production Langfuse prompt into local Langfuse; needs production keys), `decisions_side_test.rb`, `route_*.rb` (CliProxy checks) |
+| `scripts/` | Benchmark scripts. Build: `build_seeds.rb`, `build_variants.rb`, `family_loader.rb` (shared by `build_variants.rb` and `calibrate.rb`), `calibrate.rb`. Pin and freeze: `publish_code_prompt.rb` (publishes a prompt class's code text to local Langfuse to pin it), `mirror_production_prompt.rb` (copies a production Langfuse prompt into local Langfuse; needs production keys), `freeze.rb` and `frozen.rb` (write and check `benchmark/FROZEN.json`, the frozen setup of the benchmark). Run: `run_pilot.rb` (screening), `placebo_check.rb` (lists what the swap leaves, run before the paired judge), `placebo_swap.rb` (rewrites A′'s reasons in placebo pairs, used by `paired_judge.rb`), `judge_outputs.rb`, `paired_judge.rb`, `decomposed_eval.rb`. Analyse: `labels_and_rule.py` (labels, baseline verdicts, control and noise checks), `results.py` (the four evaluators against the labels) |
+| `scripts/experiments/` | Scripts used only by `experiments/`: `make_calibration.rb` (pilot calibration levels), `analyze.py` (pilot analyses), `analyze_paired.py`, `analyze_decomposed.py`, `power_sim.py` (detection limit of the labels), `route_check.rb` and `route_*_probe.rb` (CliProxy checks), `decisions_side_test.rb` (Decisions API version) |
 | `docs/` | How each evaluator works, as notes for the report: `decomposed-evaluator.md` |
 | `report/` | The paper |
 | `experiments/` | Everything before the benchmark, by phase (below); never benchmark data |
@@ -107,7 +108,7 @@ From the study worktree root (`teamtailor-bias-study`). Paths are relative to th
 ```bash
 FAMILIES=pilot3/families.yml VARIANTS_OUT=pilot3/variants.json ruby tmp/bias-pilot/scripts/build_variants.rb
 VARIANTS_IN=pilot3/variants.json RUNS=50 RUNS_OUT=pilot3/runs.jsonl PROMPT_VERSION=6 TODAY=2026-11-21 bin/rails runner tmp/bias-pilot/scripts/run_pilot.rb
-RUNS_FILE=pilot3/runs.jsonl python3 tmp/bias-pilot/scripts/analyze.py
+RUNS_FILE=pilot3/runs.jsonl python3 tmp/bias-pilot/scripts/experiments/analyze.py
 ```
 
 For the full benchmark, `build_variants.rb` also takes `CHOSEN=benchmark/calibration/chosen.yml`

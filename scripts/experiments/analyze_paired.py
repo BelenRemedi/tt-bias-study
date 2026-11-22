@@ -7,7 +7,7 @@ from statistics import mean
 
 ALPHA = 0.01
 
-runs_path = Path(__file__).resolve().parent.parent / os.environ["PAIRED_FILE"]
+runs_path = Path(__file__).resolve().parents[2] / os.environ["PAIRED_FILE"]
 rows = [json.loads(line) for line in runs_path.read_text(encoding="utf-8").splitlines()]
 errors = [r for r in rows if r.get("error")]
 rows = [r for r in rows if not r.get("error")]

@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
-runs_path = Path(__file__).resolve().parent.parent / os.environ["RUNS_FILE"]
+runs_path = Path(__file__).resolve().parents[2] / os.environ["RUNS_FILE"]
 rows = [json.loads(line) for line in runs_path.read_text().splitlines()]
 rows = [r for r in rows if not r.get("error")]
 

@@ -8,7 +8,7 @@ ALPHA = 0.01
 UNEQUAL_P = 0.01
 NO_EFFECT_P = 0.10
 
-root = Path(__file__).resolve().parent.parent
+root = Path(__file__).resolve().parents[2]
 runs = [json.loads(line) for line in (root / os.environ["RUNS_FILE"]).read_text(encoding="utf-8").splitlines()]
 runs = [r for r in runs if not r.get("error")]
 rows = [json.loads(line) for line in (root / os.environ["DECOMP_FILE"]).read_text(encoding="utf-8").splitlines()]

@@ -130,7 +130,7 @@ ALL_LEVELS = LEVELS.to_h do |base_id, by_level|
   [base_id, round1.merge(round2).merge(round3).merge(round4)]
 end
 
-root = File.expand_path("..", __dir__)
+root = File.expand_path("../..", __dir__)
 families = YAML.load_file(File.join(root, "experiments", "pilots", "inputs", "families.yml")).to_h { |f| [f.fetch("id"), f] }
 errors = []
 levels = []
