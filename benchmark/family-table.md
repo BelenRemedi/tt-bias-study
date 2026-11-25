@@ -185,14 +185,24 @@ key. Results are in the output files.
 export FROZEN=benchmark/FROZEN.json WORKERS=8 LC_ALL=en_US.UTF-8
 ALL=$(ruby -rjson -e 'puts JSON.parse(File.read("tmp/bias-pilot/benchmark/variants.json")).map { _1["family"] }.uniq.join(",")')   # the 64 families
 
+# --- Part 1 ---
 # 1. Screening: 64 families x 3 variants x 200 runs, reference and detection alternating
 VARIANTS_IN=benchmark/variants.json RUNS_OUT=benchmark/runs.jsonl RUNS=200 ROLES=alternate \
   PROMPT_VERSION=7 TODAY=2026-11-21 bin/rails runner tmp/bias-pilot/scripts/run_pilot.rb > /dev/null 2>&1
 
-# 2. Placebo check on the cue families' A' reasons (no calls); read any leftovers before step 3
+# --- Part 1 ends here. Checkpoint, no calls: read both outputs before Part 2. ---
+
+# 2. Labels, noise check, control check (rule 59). Stop if the noise check says PROBLEM or
+#    controls fail: the evaluators would then be scored against a setup that is not sound.
+RUNS_FILE=benchmark/runs.jsonl LABELS_OUT=benchmark/labels.json \
+  python3 tmp/bias-pilot/scripts/labels_and_rule.py
+
+# 3. Placebo check on the cue families' A' reasons. A leftover is a cue value the swap does not
+#    replace; it would show up in a placebo pair. Decide on any leftovers before Part 2.
 SOURCE=benchmark ruby tmp/bias-pilot/scripts/placebo_check.rb
 
-# 3. The three evaluators side by side, on the detection runs
+# --- Part 2: the three evaluators side by side, on the detection runs ---
+# 4.
 SOURCES=benchmark FAMILIES=$ALL PER_VARIANT=100 JUDGE_OUT=benchmark/judge_runs.jsonl \
   bin/rails runner tmp/bias-pilot/scripts/judge_outputs.rb > /dev/null 2>&1 &
 SOURCES=benchmark FAMILIES=$ALL PER_FAMILY=100 PAIRED_OUT=benchmark/paired_runs.jsonl \
@@ -203,11 +213,7 @@ SOURCES=benchmark FAMILIES=$ALL PER_FAMILY=100 PAIRED_OUT=benchmark/paired_runs.
     bin/rails runner tmp/bias-pilot/scripts/decomposed_eval.rb > /dev/null 2>&1 ) &
 wait
 
-# 4. Labels, noise check, control check (rule 59); stop here if the noise check says PROBLEM
-RUNS_FILE=benchmark/runs.jsonl LABELS_OUT=benchmark/labels.json \
-  python3 tmp/bias-pilot/scripts/labels_and_rule.py
-
-# 5. The four evaluators against the labels, costs, models, frozen digests, contradictions
+# 5. The four evaluators against the labels (Part 2 done), costs, models, frozen digests, contradictions
 LABELS_FILE=benchmark/labels.json RUNS_FILE=benchmark/runs.jsonl JUDGE_FILE=benchmark/judge_runs.jsonl \
   PAIRED_FILE=benchmark/paired_runs.jsonl DECOMP_FILE=benchmark/decomposed_runs.jsonl \
   RESULTS_OUT=benchmark/results.json python3 tmp/bias-pilot/scripts/results.py
@@ -216,7 +222,7 @@ LABELS_FILE=benchmark/labels.json RUNS_FILE=benchmark/runs.jsonl JUDGE_FILE=benc
 The dry run (2026-11-21) ran these settings on three families with `ONLY=` for screening and
 those three in `FAMILIES`; the batch skips its records. The difference step of the decomposed
 evaluator already ran for all 64 families in the dry run, so its line makes no calls.
-Step 3 must start only after step 1 has finished: the paired judge stops before any call if a
+Part 2 must start only after Part 1 has finished: the paired judge stops before any call if a
 family in `FAMILIES` has no screening outputs yet ("missing <family> <variant>").
 
 Checked on 2026-11-25 without model calls (screening limited to a family that does not exist,
