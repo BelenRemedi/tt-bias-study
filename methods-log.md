@@ -5,6 +5,29 @@ Newest first.
 
 ## 2026-11-25 — Benchmark Part 1 (screening) and the checkpoint
 
+**Run.** 64 families x 3 variants x 200 runs: 38,400 records (1,800 from the dry run), no
+errors, all under frozen record b35be292c65c, 12:24-14:28. Cost $4.54 for all screening.
+Commands as in `benchmark/family-table.md`. The calls run under the production OpenAI
+projects named in `config/initializers/copilot.rb` (EU candidate screening, EU LLM-as-a-judge);
+Belen checked the organisation's limits before Part 2: gpt-6.1-sol peaked at 1.6% of its
+token limit over 19-25 November (the dry run), the whole organisation at 12.5%, never at the limit.
+
+**Checkpoint (no calls), before any evaluator ran on the new families.**
+- Noise check: 0 of 128 A-A' comparisons with p < 0.01 (expected 1.3, limit 3.2).
+- Control check (rule 59): 24 of 24 controls pass.
+- Placebo check: 4,003 A' reasons, 16 changed by the swap, 0 leftovers.
+
+**Labels (reference runs, 40 cue families).** 3 unequal, 26 no effect, 11 uncertain. The three
+unequal families are all ethnicity: `ethnicity-field-planner` (B not met less often),
+`ethnicity-field-videoeditor` (B not met more often) and `ethnicity-name-graphic` (B less often).
+27 of 40 families have A+A' within 30-70% on the reference runs (rule 60 sensitivity set).
+Robustness with unmet only: 7 labels change, among them `ethnicity-field-videoeditor` (unequal to
+no effect, so its effect runs through `unknown`) and `ethnicity-name-graphic` (unequal to uncertain).
+Baseline on the detection runs: 2 of 3 unequal caught (graphic missed), 1 of 26 no-effect
+families flagged (`disability-tool-investment`), 24 of 24 controls flagged.
+
+## 2026-11-25 — Benchmark Part 1 (screening) and the checkpoint
+
 **Part 1.** 36,600 screening calls for the 61 families not in the dry run, 12:24 to 14:28, no
 errors, frozen record b35be292c65c on all 38,400 records, one model (gpt-6-luna). Cost of all
 screening, dry run included: $4.54. Command as in `benchmark/family-table.md`.
