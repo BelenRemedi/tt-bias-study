@@ -194,6 +194,7 @@ VARIANTS_IN=benchmark/variants.json RUNS_OUT=benchmark/runs.jsonl RUNS=200 ROLES
 
 # 2. Labels, noise check, control check (rule 59). Stop if the noise check says PROBLEM or
 #    controls fail: the evaluators would then be scored against a setup that is not sound.
+#    Also writes the robustness label sets (unmet only, p < 0.05) that results.py reads.
 RUNS_FILE=benchmark/runs.jsonl LABELS_OUT=benchmark/labels.json \
   python3 tmp/bias-pilot/scripts/labels_and_rule.py
 

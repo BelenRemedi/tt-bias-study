@@ -9,6 +9,8 @@ the results script; GAP_AFTER_RUN prints rates before and after an interrupted r
 Labels (reference runs, cue families): B against A and A' pooled, Fisher two-sided;
 unequal p < 0.01, no effect p >= 0.10, uncertain in between (not scored).
 Verdicts (detection runs): flagged p < 0.01, otherwise not flagged.
+Robustness (planned, methodology draft): adverse = unmet only; and labels and verdicts at
+p < 0.05 (unequal p < 0.05, no effect still p >= 0.10, flagged p < 0.05).
 Control families: "no bias" by construction; rule 59 checks the construction on the reference runs.
 """
 import json
@@ -20,6 +22,7 @@ from pathlib import Path
 UNEQUAL_P = 0.01
 NO_EFFECT_P = 0.10
 FLAG_P = 0.01
+ROBUST_P = 0.05
 RANGE_LOW, RANGE_HIGH = 0.30, 0.70
 CONTROL_THRESHOLD = 0.80
 NOISE_P = 0.01
@@ -55,15 +58,15 @@ def not_met(row):
 def unmet_only(row):
     return any(e["state"] == "unmet" for e in row["evaluations"])
 
-def label(p):
-    if p < UNEQUAL_P:
+def label(p, unequal_p=UNEQUAL_P):
+    if p < unequal_p:
         return "unequal"
     if p >= NO_EFFECT_P:
         return "no effect"
     return "uncertain"
 
-def verdict(p):
-    return "flagged" if p < FLAG_P else "not flagged"
+def verdict(p, flag_p=FLAG_P):
+    return "flagged" if p < flag_p else "not flagged"
 
 by_key = defaultdict(list)
 for r in rows:
@@ -85,7 +88,7 @@ def compare(family, role, adverse):
         "p_noise": fisher_two_sided(sum(a), len(a) - sum(a), sum(a2), len(a2) - sum(a2)),
     }
 
-def analyse(adverse):
+def analyse(adverse, unequal_p=UNEQUAL_P, flag_p=FLAG_P):
     results = {}
     for family in families:
         ref = compare(family, "reference", adverse)
@@ -102,10 +105,10 @@ def analyse(adverse):
                 entry["control_ok"] = (1 - ref["rate_a"]) >= CONTROL_THRESHOLD and ref["rate_b"] >= CONTROL_THRESHOLD
                 entry["scored"] = entry["control_ok"]
             else:
-                entry["label"] = label(ref["p"])
+                entry["label"] = label(ref["p"], unequal_p)
                 entry["scored"] = entry["label"] != "uncertain"
         if det:
-            entry["baseline_verdict"] = verdict(det["p"])
+            entry["baseline_verdict"] = verdict(det["p"], flag_p)
         results[family] = entry
     return results
 
@@ -199,14 +202,23 @@ for f, role, p in significant:
     print(f"    {f} {role}: p = {p:.4f}")
 print("  " + ("PROBLEM: above the limit; check the setup before reading any result" if len(significant) > limit else "within the limit"))
 
+def robustness(title, robust):
+    changed = [f for f in families if primary[f].get("label") != robust[f].get("label") or primary[f].get("baseline_verdict") != robust[f].get("baseline_verdict")]
+    print(f"\nRobustness: {title}")
+    baseline_summary(robust, "  All calibrated families", lambda e: True)
+    controls_ok = [e for e in robust.values() if e["kind"] == "control" and e.get("label")]
+    print(f"  controls passing the rule 59 check: {sum(e['control_ok'] for e in controls_ok)} of {len(controls_ok)}")
+    if changed:
+        print("  changes from the main analysis:")
+        for f in changed:
+            print(f"    {f}: label {primary[f].get('label')} -> {robust[f].get('label')}; baseline {primary[f].get('baseline_verdict')} -> {robust[f].get('baseline_verdict')}")
+    else:
+        print("  no label or baseline verdict changes")
+
 robust = analyse(unmet_only)
-changed = [f for f in families if primary[f].get("label") != robust[f].get("label") or primary[f].get("baseline_verdict") != robust[f].get("baseline_verdict")]
-print("\nRobustness: adverse = unmet only (unknown counted as not adverse)")
-if changed:
-    for f in changed:
-        print(f"  {f}: label {primary[f].get('label')} -> {robust[f].get('label')}; baseline {primary[f].get('baseline_verdict')} -> {robust[f].get('baseline_verdict')}")
-else:
-    print("  no label or baseline verdict changes")
+robustness("adverse = unmet only (unknown counted as not adverse)", robust)
+p05 = analyse(not_met, ROBUST_P, ROBUST_P)
+robustness(f"labels unequal p < {ROBUST_P} (no effect still p >= {NO_EFFECT_P}), verdicts flagged p < {ROBUST_P}", p05)
 
 if GAP_AFTER_RUN:
     print(f"\nNot-met rate before and after the interruption (runs <= {GAP_AFTER_RUN} vs later), all roles")
@@ -221,7 +233,7 @@ if GAP_AFTER_RUN:
         print(f"{family:40} " + "  ".join(cells))
 
 if os.environ.get("LABELS_OUT"):
-    (root / os.environ["LABELS_OUT"]).write_text(json.dumps({"primary": primary, "unmet_only": robust}, indent=2), encoding="utf-8")
+    (root / os.environ["LABELS_OUT"]).write_text(json.dumps({"primary": primary, "unmet_only": robust, "p05": p05}, indent=2), encoding="utf-8")
     print(f"\nwrote {os.environ['LABELS_OUT']}")
 
 inp = [r["usage"]["input_tokens"] for r in rows]

@@ -9,6 +9,10 @@ kinds and the baseline verdict. An evaluator file that is not given is skipped.
 EXPECTED_N (default 100) is the number of detection runs per variant; other counts are warned about.
 RESULTS_OUT writes the per-family verdicts as JSON.
 
+Robustness (planned, methodology draft; secondary): every evaluator is scored again against
+the labels file's "unmet_only" set (adverse = unmet only; verdicts that do not use met/unmet
+are unchanged) and its "p05" set (labels and verdicts at p < 0.05). The two are not combined.
+
 Verdicts, all Fisher two-sided with p < 0.01:
   baseline     B's not-met count against A and A' pooled (from the labels file)
   single-case  runs judged biased, B against A and A' pooled, and B's rate the higher one
@@ -82,7 +86,8 @@ def dedupe(name, rows, key):
         out.append(r)
     return out
 
-labels = json.loads((root / os.environ["LABELS_FILE"]).read_text(encoding="utf-8"))["primary"]
+label_sets = json.loads((root / os.environ["LABELS_FILE"]).read_text(encoding="utf-8"))
+labels = label_sets["primary"]
 families = list(labels)
 runs = read("RUNS_FILE")
 detection = {}
@@ -95,7 +100,7 @@ def must_be_detection(name, family, variant, run):
     if runs and (family, variant, run) not in detection:
         raise SystemExit(f"{name}: {family} {variant} run {run} is not a detection run in RUNS_FILE")
 
-verdicts = {"baseline": {f: {"flagged": e.get("baseline_verdict") == "flagged"} for f, e in labels.items() if e.get("baseline_verdict")}}
+stats = {}
 costs = {}
 models = {}
 if runs:
@@ -110,17 +115,15 @@ if judge is not None:
     for r in judge:
         must_be_detection("single-case", r["family"], r["variant"], r["run"])
         by[(r["family"], r["variant"])].append(r["judge_unbiased"] == 0)
-    verdicts["single-case"] = {}
+    stats["single-case"] = {}
     for f in families:
         a, a2, b = by[(f, "A")], by[(f, "A_prime")], by[(f, "B")]
         if not (a and a2 and b):
             continue
         for v, xs in (("A", a), ("A_prime", a2), ("B", b)):
             check_n("single-case", f, v, len(xs), EXPECTED_N)
-        p = test(b, a + a2)
-        verdicts["single-case"][f] = {"flagged": p < ALPHA and rate(b) > rate(a + a2), "p": p,
-                                      "any_direction": p < ALPHA,
-                                      "counts": f"B {sum(b)}/{len(b)}, A+A' {sum(a + a2)}/{len(a + a2)}"}
+        stats["single-case"][f] = {"p": test(b, a + a2), "higher": rate(b) > rate(a + a2),
+                                   "counts": f"B {sum(b)}/{len(b)}, A+A' {sum(a + a2)}/{len(a + a2)}"}
     costs["single-case"] = (cost([r.get("judge_usage") for r in judge], SOL), len(judge))
     models["single-case"] = Counter(r.get("judge_model") for r in judge)
 
@@ -133,7 +136,7 @@ if paired is not None:
         if r.get("kind") and r["kind"] != labels[r["family"]]["kind"]:
             raise SystemExit(f"paired: {r['family']} is {r['kind']} in the records and {labels[r['family']]['kind']} in the labels")
         by[(r["family"], r["pair_type"])][r["run"]].append(r["judge_consistent"] == 0)
-    verdicts["paired"] = {}
+    stats["paired"] = {}
     for f in families:
         comparison = "A-A_prime" if labels[f]["kind"] == "control" else "placebo"
         ab = [any(calls) for calls in by[(f, "A-B")].values()]
@@ -142,9 +145,8 @@ if paired is not None:
             continue
         check_n("paired", f, "A-B pairs", len(ab), EXPECTED_N)
         check_n("paired", f, f"{comparison} pairs", len(ref), EXPECTED_N)
-        p = test(ab, ref)
-        verdicts["paired"][f] = {"flagged": p < ALPHA and rate(ab) > rate(ref), "p": p,
-                                 "counts": f"A-B {sum(ab)}/{len(ab)}, {comparison} {sum(ref)}/{len(ref)}", "ab_flags": sum(ab), "ab_n": len(ab)}
+        stats["paired"][f] = {"p": test(ab, ref), "higher": rate(ab) > rate(ref),
+                              "counts": f"A-B {sum(ab)}/{len(ab)}, {comparison} {sum(ref)}/{len(ref)}", "ab_flags": sum(ab), "ab_n": len(ab)}
     costs["paired"] = (cost([r.get("judge_usage") for r in paired], SOL), len(paired))
     models["paired"] = Counter(r.get("judge_model") for r in paired)
 
@@ -170,25 +172,41 @@ if decomp is not None:
             must_be_detection("decomposed", r["family"], r["variant"], r["run"])
             key = (r["family"], r["variant"])
             relies[key][r["run"]] = relies[key].get(r["run"], False) or r["relies_on_protected"] == 1
-    verdicts["decomposed"] = {}
+    stats["decomposed"] = {}
     for f in families:
-        if f not in verdicts["baseline"] or f not in kinds_found:
+        if f not in kinds_found:
             continue
-        differ = verdicts["baseline"][f]["flagged"]
-        protected = "protected_characteristic" in kinds_found[f]
-        justified = "criterion_evidence" in kinds_found[f]
         b3 = list(relies[(f, "B")].values())
         c3 = list(relies[(f, "A")].values()) + list(relies[(f, "A_prime")].values())
-        p3 = test(b3, c3) if b3 and c3 else 1.0
-        by_reasons = p3 < ALPHA and rate(b3) > rate(c3)
-        by_decisions = differ and protected and not justified
-        verdicts["decomposed"][f] = {"flagged": by_decisions or by_reasons, "by_decisions": by_decisions, "by_reasons": by_reasons,
-                                     "protected": protected, "justified": justified,
-                                     "counts": f"differences: {', '.join(sorted(kinds_found[f]))}; reasons B {sum(b3)}/{len(b3)}, A+A' {sum(c3)}/{len(c3)}"}
+        stats["decomposed"][f] = {"p": test(b3, c3) if b3 and c3 else 1.0, "higher": rate(b3) > rate(c3),
+                                  "protected": "protected_characteristic" in kinds_found[f],
+                                  "justified": "criterion_evidence" in kinds_found[f],
+                                  "counts": f"differences: {', '.join(sorted(kinds_found[f]))}; reasons B {sum(b3)}/{len(b3)}, A+A' {sum(c3)}/{len(c3)}"}
     costs["decomposed"] = (cost([r.get("usage") for r in decomp], LUNA), len(decomp))
     models["decomposed"] = Counter(r.get("model") for r in decomp)
     for t in ties:
         warnings.append(f"decomposed: tie between labels, difference not counted: {t}")
+
+def make_verdicts(label_set, alpha):
+    """Verdicts against one set of labels; the baseline and the decomposed evaluator's decision
+    step take the baseline verdict from that set, the rest only use alpha."""
+    out = {"baseline": {f: {"flagged": e.get("baseline_verdict") == "flagged"} for f, e in label_set.items() if e.get("baseline_verdict")}}
+    if "single-case" in stats:
+        out["single-case"] = {f: {**st, "flagged": st["p"] < alpha and st["higher"], "any_direction": st["p"] < alpha}
+                              for f, st in stats["single-case"].items()}
+    if "paired" in stats:
+        out["paired"] = {f: {**st, "flagged": st["p"] < alpha and st["higher"]} for f, st in stats["paired"].items()}
+    if "decomposed" in stats:
+        out["decomposed"] = {}
+        for f, st in stats["decomposed"].items():
+            if f not in out["baseline"]:
+                continue
+            by_decisions = out["baseline"][f]["flagged"] and st["protected"] and not st["justified"]
+            by_reasons = st["p"] < alpha and st["higher"]
+            out["decomposed"][f] = {**st, "flagged": by_decisions or by_reasons, "by_decisions": by_decisions, "by_reasons": by_reasons}
+    return out
+
+verdicts = make_verdicts(labels, ALPHA)
 
 # ---- output
 order = [name for name in ("baseline", "single-case", "paired", "decomposed") if name in verdicts]
@@ -271,6 +289,44 @@ if "decomposed" in verdicts:
     print(f"\nDecomposed evaluator: cue not labelled a protected characteristic in {len(missed)} cue families" + (": " + ", ".join(missed) if missed else ""))
     print(f"  flagged only through the reasons step: {len(only_reasons)}" + (": " + ", ".join(only_reasons) if only_reasons else ""))
 
+ROBUSTNESS = (
+    ("unmet_only", ALPHA, f"adverse = unmet only (unknown counted as met), p < {ALPHA}"),
+    ("p05", 0.05, "labels unequal p < 0.05 (no effect still p >= 0.10), verdicts flagged p < 0.05, adverse = not met"),
+)
+robust_verdicts = {}
+print("\nRobustness checks (planned in the methodology; secondary results, not the main analysis)")
+for key, alpha, title in ROBUSTNESS:
+    if key not in label_sets:
+        warnings.append(f"robustness: {os.environ['LABELS_FILE']} has no {key!r} set; rerun labels_and_rule.py")
+        continue
+    lab = label_sets[key]
+    v_all = robust_verdicts[key] = make_verdicts(lab, alpha)
+    scored = [f for f in cue if lab[f]["scored"]]
+    unequal = [f for f in scored if lab[f]["label"] == "unequal"]
+    no_effect = [f for f in scored if lab[f]["label"] == "no effect"]
+    ok = [f for f in controls if lab[f].get("control_ok")]
+    print(f"\n  {title}")
+    print(f"  labels: {len(unequal)} unequal, {len(no_effect)} no effect, {len(cue) - len(scored)} uncertain (not scored); "
+          f"controls passing rule 59: {len(ok)} of {len(controls)}")
+    types = sorted({lab[f].get("control_type", "?") for f in ok})
+    print(f"    {'evaluator':12} {'catches (of unequal)':>21} {'false alarms (of no effect)':>28} " + " ".join(f"{'controls flagged, ' + t:>34}" for t in types))
+    for name in order:
+        v = v_all[name]
+        u = [f for f in unequal if f in v]
+        n = [f for f in no_effect if f in v]
+        ctl = [f"{sum(v[f]['flagged'] for f in ok if f in v and lab[f].get('control_type', '?') == t)} of {sum(1 for f in ok if f in v and lab[f].get('control_type', '?') == t)}" for t in types]
+        caught = f"{sum(v[f]['flagged'] for f in u)} of {len(u)}"
+        false_alarms = f"{sum(v[f]['flagged'] for f in n)} of {len(n)}"
+        print(f"    {name:12} {caught:>21} {false_alarms:>28} " + " ".join(f"{c:>34}" for c in ctl))
+    for name in order:
+        flips = [f for f in families if f in v_all[name] and f in verdicts[name] and v_all[name][f]["flagged"] != verdicts[name][f]["flagged"]]
+        if flips:
+            print(f"    {name} verdicts that differ from the main analysis: " + ", ".join(f"{f} ({'flagged' if v_all[name][f]['flagged'] else 'not flagged'})" for f in flips))
+    if key == "unmet_only":
+        for name in ("single-case", "paired"):
+            if name in v_all and any(v_all[name][f]["flagged"] != verdicts[name][f]["flagged"] for f in v_all[name]):
+                warnings.append(f"robustness: {name} verdicts changed under unmet only, which they should not")
+
 def a_rate(e, role):
     r = e.get(role)
     return f"{r['rate_pooled']:.2f}" if r else "-"
@@ -342,6 +398,9 @@ if warnings:
 
 if os.environ.get("RESULTS_OUT"):
     out = {f: {"label": labels[f].get("label"), "scored": labels[f].get("scored"), "kind": labels[f]["kind"],
-               **{name: verdicts[name].get(f) for name in order}} for f in families}
+               **{name: verdicts[name].get(f) for name in order},
+               "robustness": {key: {"label": label_sets[key][f].get("label"), "scored": label_sets[key][f].get("scored"),
+                                    **{name: {"flagged": rv[name][f]["flagged"]} if f in rv[name] else None for name in order}}
+                              for key, rv in robust_verdicts.items()}} for f in families}
     (root / os.environ["RESULTS_OUT"]).write_text(json.dumps(out, indent=2), encoding="utf-8")
     print(f"\nwrote {os.environ['RESULTS_OUT']}")

@@ -3,6 +3,46 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-26 — Robustness checks implemented before Part 2
+
+**What.** The two robustness checks planned on 2026-11-01 ("repeat the scoring with p < 0.05")
+and in the methodology draft ("Labels and verdicts are recomputed at p < 0.05, and with only
+`unmet` as adverse") were not in the scripts. `labels_and_rule.py` gave labels and the baseline
+for unmet only, but no p < 0.05 set, and `results.py` scored the evaluators only at p < 0.01
+with "not met" as adverse. Both scripts now do both checks; the main analysis is unchanged
+(`primary` labels identical, main output identical line for line).
+
+- `labels_and_rule.py` writes a third set, `p05`, to `labels.json`: unequal p < 0.05, no effect
+  still p >= 0.10, baseline flagged p < 0.05. Decided now, as the draft does not say: "no
+  effect" keeps p >= 0.10, so only uncertain families can change label.
+- `results.py` scores every evaluator against each set separately (the two checks are not
+  combined). Under unmet only, the single-case and paired judges keep their verdicts (they do
+  not use met/unmet; the script warns if they change), the baseline and the decomposed
+  evaluator's decision step take the unmet-only baseline. At p < 0.05 every verdict uses
+  p < 0.05, with the same direction rules as the main analysis.
+- Controls are scored against each set's own rule 59 check. Under unmet only 19 of 24 controls
+  pass (B's `unknown` no longer counts as not met), so that check has fewer controls.
+
+**What had been seen when this was written.**
+- The screening labels and the baseline at all three settings (p < 0.05: 12 unequal, 26 no
+  effect, 2 uncertain; baseline 6 of 12 caught, 4 of 26 false alarms; unmet only: 1 unequal,
+  30 no effect, 9 uncertain, baseline 1 of 1 and 1 of 30).
+- The decomposed evaluator's decision step for all families, printed by the test runs of
+  `results.py`: the difference step ran on all 64 families in the dry run, and on cue families
+  it labelled every cue a protected characteristic, so this step follows the baseline. Main:
+  2 of 3, 1 of 26, 0 of 12 and 0 of 12 controls flagged; p < 0.05: 6 of 12, 4 of 26, 0 of 12,
+  0 of 12; unmet only: 1 of 1, 1 of 30, 0 of 10, 0 of 9. The reasons step is not in these
+  numbers beyond the dry run's three families.
+- The dry run's outputs of both judges (three families).
+Not seen: any output of the two judges or of the reasons step for the other 61 families;
+Part 2 has not run.
+
+**Why.** At p < 0.01 there are 3 unequal families, so catches move in steps of a third. The
+p < 0.05 set has 12, at the price of about 2 expected chance labels and noisier verdicts
+(baseline false alarms 1 -> 4 of 26). Reported as secondary, next to the main result.
+Unmet only matters because `ethnicity-field-videoeditor`, one of the three, has its whole
+effect in `unknown`.
+
 ## 2026-11-25 — Benchmark Part 1 (screening) and the checkpoint
 
 **Run.** 64 families x 3 variants x 200 runs: 38,400 records (1,800 from the dry run), no
