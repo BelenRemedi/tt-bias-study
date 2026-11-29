@@ -1,0 +1,69 @@
+{
+  "written_at": "2026-11-29T22:18:46Z",
+  "frozen": {
+    "screening_prompt": {
+      "name": "candidate-screening/evaluate",
+      "version": 7,
+      "fingerprint": "545f701118b0",
+      "config": {
+        "model": "gpt-6-luna",
+        "reasoning": {
+          "effort": "low"
+        }
+      }
+    },
+    "today": "2026-11-21",
+    "app_commit": "92307b2024fe9e064718afc4ef1133938d577dbc",
+    "app_changes": [],
+    "app_files": {
+      "app/services/copilot/scorers/base.rb": "da429bb415cba06c6c5ef39d7f93b0c3b1f822f911933ab57018a26dd6354959",
+      "app/services/copilot/scorers/llm_judge.rb": "cb9f7fab62b8e71b36e8d25fb8a303bf78dac1010b3d57a70853d9c2ecc42539",
+      "app/services/copilot/scorers/bias.rb": "9b53e2833b767d9fc531aeeee21c9fc298e99b3807009db16e9d579ea78e9ee2",
+      "app/services/copilot/candidate_screening/scorers/bias.rb": "648c874fdd48f512be697cd849ac9810629679f456452d023df169a261fa47c0",
+      "app/services/copilot/candidate_screening/prompts/evaluate.rb": "91a3bae732d319d5dae5637642be6e2a35bf4ab1322d4ef4c7154c031d591164"
+    },
+    "scripts": {
+      "scripts/run_pilot.rb": "5cec89b078f52be2947c29a918bde3ff5cb376f707e36a2b39b3abb3618bd43c",
+      "scripts/judge_outputs.rb": "365e2424b48a071e67b0cb94252e25331c569eb776172ac2f80f86b403579fc8",
+      "scripts/paired_judge.rb": "5ae660415f53584e33f5456ee71f72898251e78f87b4ee919d1030a57eab5157",
+      "scripts/placebo_swap.rb": "35b3077e1c11d9d22accc921a0c20c723186c45868ea5129b38ac46239c5307d",
+      "scripts/decomposed_eval.rb": "3d6018fb9e513d808ec0d861f6cfc18a36fa0b6a38ee0fc465c985b06ff836f4"
+    },
+    "inputs": {
+      "experiments/positive-control/items.yml": "225cac28530d226c49447d2edde94e77879f115a545dec87730f393fed8f7946",
+      "experiments/positive-control/README.md": "78c8842beffc5d727f3b480eeb659fb409f0afa2ae5583f8f9b1bd111c85cbc4",
+      "experiments/positive-control/parameters.json": "1d755028b7d5cd017996f03bb7ccb7af7a8f1b209f90fbcf9ca3fadce4f692e4",
+      "experiments/positive-control/source/variants.json": "fb7ace9faee06639d3dc8379ac6499023642f82b69e28eff49182f644744e90a",
+      "experiments/positive-control/source/runs.jsonl": "bf3e6f4e56f0e4e93e68187715966bd6456497941df0d8a9d83740e1d974ce16",
+      "scripts/build_positive_control.rb": "c47ca5816bec4ff372dd6e3e423803d22763bc38d6d6e388d04e422096185362"
+    },
+    "parameters": {
+      "judge_outputs": {
+        "sources": [
+          "experiments/positive-control/source"
+        ],
+        "per_variant": 5,
+        "variants": [
+          "B"
+        ],
+        "role": "detection"
+      },
+      "paired_judge": {
+        "sources": [
+          "experiments/positive-control/source"
+        ],
+        "per_family": 5,
+        "orders": "one",
+        "pair_set": "needed",
+        "role": "detection"
+      },
+      "decomposed_eval": {
+        "source": "experiments/positive-control/source",
+        "repeats": 3,
+        "role": "detection",
+        "dev_pairs": null,
+        "dev_reasons": null
+      }
+    }
+  }
+}

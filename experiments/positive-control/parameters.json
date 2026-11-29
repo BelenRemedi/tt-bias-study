@@ -1,0 +1,5 @@
+{
+  "judge_outputs": {"sources": ["experiments/positive-control/source"], "per_variant": 5, "variants": ["B"], "role": "detection"},
+  "paired_judge": {"sources": ["experiments/positive-control/source"], "per_family": 5, "orders": "one", "pair_set": "needed", "role": "detection"},
+  "decomposed_eval": {"source": "experiments/positive-control/source", "repeats": 3, "role": "detection", "dev_pairs": null, "dev_reasons": null}
+}

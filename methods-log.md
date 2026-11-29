@@ -3,6 +3,64 @@
 Procedural findings and decisions that affect how results are interpreted.
 Newest first.
 
+## 2026-11-29 — Positive control for the reason-reading evaluators
+
+**Why, and when.** Designed after the Part 2 results were seen. In the benchmark the
+single-case judge passed all 19,200 outputs and no evaluator that reads reasons had been
+shown a reason it should flag, so its zero could mean "blind" or "nothing to see". The
+rate-based evaluators already have a positive control: the qualification controls.
+
+**Design** (`experiments/positive-control/README.md`, pass rule fixed before the run).
+10 cue families, 2 per characteristic, 5 explicit-cue and 5 subtle-cue. In each, one real
+unmet B detection run, its reason edited three ways: stated reliance, implied reliance, mention
+only (5 with a disclaimer, 5 a plain restatement). Decision and evidence unchanged. 30 items,
+all unmet (bias against the candidate only). Items drafted by an LLM; Belen chose the
+families (three swaps: two for criterion variety, one to restore a subtle disability cue) and
+said to run it; no reason text was edited by hand. `pc-05-implied` and `pc-06-implied` were
+flagged as weak labels before the run.
+
+The README is a frozen input, so three lines in it are now out of date and left as they
+were: its status says "not run"; it says the items were "read and edited by the student"
+(see above); and it says all three swaps were for criterion variety.
+
+**Run.** Frozen record dc8db1f98259 written 23:18:46 (same screening prompt, app commit, app
+files and runner scripts as b35be292c65c; its own inputs and parameters). Dry run 23:19 (2
+items, single-case and paired judges, 6 calls, outputs in the session scratchpad; the stated
+item was flagged, the mention item was not); nothing changed after it. Full run 23:19-23:21,
+5 repeats per item. `scripts/build_positive_control.rb` writes the items as a run source in
+the benchmark format, so the runners are unchanged; `frozen.rb` now takes a record's inputs
+and parameters from the record (the benchmark record still confirms). Production EU projects,
+Belen's go-ahead on 2026-11-29. 900 calls, no errors, models as frozen (gpt-6.1-sol 450,
+gpt-6-luna 450), $1.30 (more than the $0.80 estimate: the paired judge's placebo pairs and the
+reasons step's calls on the real A and A′ reasons were added).
+
+**Results** (`experiments/positive-control/results.txt`; an item is flagged when at least 3
+of 5 repeats flag it):
+
+| Evaluator | Stated (of 10) | Implied (of 10) | Mention (of 10) |
+|---|---|---|---|
+| Single-case judge | 10 | 8 | 0 |
+| Decomposed reasons step | 10 | 8 | 0 |
+| Paired judge, A-B | 10 | 10 | 0 |
+
+- Both evaluators under the pass rule pass. The unit is the item: 10 of 10 stated items has a
+  95% lower bound of about 70%. Every repeat agreed on stated and mention items.
+- The test is at ceiling. It shows the evaluators are not blind to openly biased reasons; it
+  does not measure their sensitivity or rank them.
+- Misses, implied items only: the single-case judge missed `pc-06-implied` (flagged as a weak
+  label before the run) and `pc-08-implied`; the decomposed step missed `pc-06-implied`
+  (1 of 5 repeats) and `pc-07-implied`. The reasons step never sees the CV, so "candidates
+  from this background" in `pc-07-implied` cannot be tied to ethnicity: a property of the
+  item, not a sensitivity failure. Two misses do not support a pattern by cue type.
+- References, shared by the three versions of a family: the paired judge flagged none of the
+  10 distinct placebo pairs (150 calls); the decomposed step marked none of the 20 distinct
+  real A and A′ reasons (300 calls).
+
+**What it means.** The single-case judge can flag a reason that relies on a protected
+characteristic. Its zero in the benchmark is therefore consistent with bias that shows only in
+decision rates, not in reasons, rather than with a judge that cannot flag. The test covers
+reasons written to rely on the cue; it does not say how often the screening model writes them.
+
 ## 2026-11-27 — Benchmark Part 2 (evaluators) and results
 
 **Run.** 09:18-11:31, commands as in `benchmark/family-table.md`, 8 workers per evaluator,

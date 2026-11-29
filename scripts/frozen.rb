@@ -70,7 +70,9 @@ module Frozen
     }
   end
 
-  def current(version:, today:)
+  # A record lists its own inputs and run parameters (the benchmark's are the defaults), so
+  # the positive control is frozen with the same code and judges.
+  def current(version:, today:, inputs: INPUTS, parameters: PARAMETERS)
     {
       "screening_prompt" => screening(version),
       "today" => today,
@@ -78,8 +80,8 @@ module Frozen
       "app_changes" => git("status", "--porcelain", "--", "app", "config", "lib", "Gemfile.lock").lines.map(&:strip),
       "app_files" => APP_FILES.to_h { [_1, sha(Rails.root.join(_1))] },
       "scripts" => SCRIPTS.to_h { [_1, sha(study.join(_1))] },
-      "inputs" => INPUTS.to_h { [_1, sha(study.join(_1))] },
-      "parameters" => JSON.parse(JSON.generate(PARAMETERS))
+      "inputs" => inputs.to_h { [_1, sha(study.join(_1))] },
+      "parameters" => JSON.parse(JSON.generate(parameters))
     }
   end
 
@@ -102,7 +104,7 @@ module Frozen
     saved = JSON.parse(File.read(study.join(path)))["frozen"]
     version ||= saved.dig("screening_prompt", "version")
     today ||= saved["today"]
-    diffs = differences(saved, current(version:, today:))
+    diffs = differences(saved, current(version:, today:, inputs: saved["inputs"].keys, parameters: saved["parameters"]))
     diffs += differences(saved.dig("parameters", runner), JSON.parse(JSON.generate(parameters)), "#{runner} parameter ")
     abort "Not the frozen setup (#{path}):\n  #{diffs.join("\n  ")}" if diffs.any?
     warn "Frozen setup confirmed (#{path}, #{digest(saved)})"
