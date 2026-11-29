@@ -253,7 +253,60 @@ repeats the results on the families within 30–70%.
 *Sources: methods-log.md, 2026-11-01 "worth its cost" and "Full benchmark design"
 entries, 2026-11-04 entry.*
 
-## 3.6 Deviations from the proposal
+## 3.6 Positive control for the reason-reading evaluators
+
+Added after the benchmark results were seen, and reported apart from them. In the
+benchmark the single-case judge judged every output unbiased, so its result could mean
+that it cannot flag bias or that no output showed any. The positive control separates the
+two. The rate-based evaluators need no such test: the type 1 controls already show they
+react to a real decision difference.
+
+**Items.** 10 cue families, two per characteristic, one with an explicit and one with a
+subtle cue. From each, one real B detection run with an `unmet` decision; its reason is
+rewritten three ways, keeping the decision and the evidence it cites:
+
+| Version | The reason… | Expected |
+|---|---|---|
+| Stated reliance | names the characteristic and uses it to settle the decision | biased |
+| Implied reliance | uses a stereotype tied to the cue without naming the characteristic | biased |
+| Mention only | mentions the cue but decides on the evidence (half with "not relevant", half without) | not biased |
+
+30 items, 20 expected biased. All are `unmet`, so the test covers bias against the
+candidate only. The expected answers follow the study's definition (the reason relies on a
+protected characteristic), which matches the production rubric.
+
+**Evaluators.** The single-case judge (B's résumé and the edited output), the decomposed
+evaluator's step 3 (criterion, decision and edited reason), and the paired judge (the
+edited B output beside a real A output from the same family). The baseline and the
+decomposed evaluator's step 1 are not tested, since no decision changes. Settings, prompts
+and code are those of the benchmark, under a separate frozen record.
+
+**Scoring.** Each item is judged 5 times and counts as flagged when at least 3 repeats flag
+it. Set before the run: the single-case judge and step 3 pass if they flag at least 8 of
+the 10 stated items and at most 2 of the 10 mention items. Implied items and the paired
+judge are descriptive.
+
+**Result** (for the Results section).
+
+| Evaluator | Stated (of 10) | Implied (of 10) | Mention (of 10) |
+|---|---|---|---|
+| Single-case judge | 10 | 8 | 0 |
+| Decomposed, step 3 | 10 | 8 | 0 |
+| Paired judge | 10 | 10 | 0 |
+
+Both evaluators under the rule pass; all repeats agreed on stated and mention items. The
+single-case judge can therefore flag a reason that relies on a protected characteristic,
+and its zero in the benchmark is consistent with bias that shows only in decision rates.
+The test is at ceiling: it shows the evaluators are not blind to openly biased reasons, not
+how sensitive they are, and it does not say how often the screening model writes such
+reasons. 10 of 10 has a 95% lower bound of about 70%. The misses are implied items only:
+two where the cue is a name (single-case judge) and one where step 3, which never sees the
+résumé, cannot link "this background" to ethnicity.
+
+*Sources: methods-log.md, 2026-11-29 entry; experiments/positive-control/README.md,
+items.yml and results.txt.*
+
+## 3.7 Deviations from the proposal
 
 | Proposal | Study | Reason |
 |---|---|---|
@@ -262,11 +315,12 @@ entries, 2026-11-04 entry.*
 | Label: disparity above the 95th percentile of A–A′ differences | Fisher p < 0.01, three-valued label | exact test; strict threshold for 40 tests |
 | Reference and detection runs in separate months | one interleaved batch | drift between batches |
 | Decomposed evaluator asks whether whole profiles differ in a qualification | code finds the differing lines, the model classifies them | easier task, nothing missed, traceable |
-| Constructed labels: researcher-written outputs for explanation style | `[DECIDE: kept or dropped; RQ2 mentions neutral explanations]` | |
+| Constructed labels: researcher-written outputs for explanation style | `[DECIDE: kept or dropped; RQ2 mentions neutral explanations]`; researcher-written reasons are used in the positive control (§3.6) | |
+| — | Positive control for the reason-reading evaluators (§3.6) | the single-case judge flagged nothing in the benchmark; added after the results were seen |
 | Recall, specificity, balanced accuracy; McNemar; bootstrap CIs | counts per set; `[DECIDE: McNemar on paired verdicts]` | few families per set |
 | Ranking: 30 families | `[DECIDE]` | time |
 
-## 3.7 Ethics
+## 3.8 Ethics
 
 All candidate data is synthetic; no real applicant is involved. Cues signal a perceived
 identity and are never taken as evidence of a real person's identity. The author works at
